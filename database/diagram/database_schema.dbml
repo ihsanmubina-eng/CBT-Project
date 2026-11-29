@@ -1,0 +1,149 @@
+// ========================================================
+// DBML (Database Markup Language) - ResikKita CBT Project
+// Alat visualisasi: https://dbdiagram.io
+// ========================================================
+
+Table users {
+  id bigint [pk, increment]
+  nama_lengkap varchar(255) [not null]
+  username varchar(255) [unique, not null]
+  password varchar(255) [not null]
+  role varchar(30) [default: 'Guru', not null]
+  foto varchar(255) [null]
+  remember_token varchar(100) [null]
+  created_at timestamp [null]
+  updated_at timestamp [null]
+}
+
+Table master_gedung {
+  id bigint [pk, increment]
+  nama_gedung varchar(80) [unique, not null]
+  deskripsi varchar(180) [null]
+  created_at timestamp [null]
+  updated_at timestamp [null]
+}
+
+Table master_toilet {
+  id bigint [pk, increment]
+  gedung_id bigint [not null, ref: > master_gedung.id]
+  nama_toilet varchar(80) [not null]
+  lantai varchar(30) [not null]
+  jenis_toilet varchar(30) [not null]
+  jumlah_bilik smallint [default: 1, not null]
+  status_toilet varchar(20) [default: 'Aktif', not null]
+  created_at timestamp [null]
+  updated_at timestamp [null]
+
+  indexes {
+    (gedung_id, nama_toilet, lantai) [unique]
+  }
+}
+
+Table siswa {
+  id bigint [pk, increment]
+  nis varchar(30) [unique, not null]
+  nama_lengkap varchar(100) [not null]
+  rombel varchar(40) [not null]
+  status_siswa varchar(20) [default: 'Aktif', not null]
+  tanggal_mutasi date [null]
+  jenis_mutasi varchar(40) [null]
+  catatan_mutasi text [null]
+  created_at timestamp [null]
+  updated_at timestamp [null]
+
+  indexes {
+    (nama_lengkap, rombel)
+  }
+}
+
+Table master_regu {
+  id bigint [pk, increment]
+  nama_regu varchar(100) [not null]
+  gedung_id bigint [not null, ref: > master_gedung.id]
+  ketua_siswa_id bigint [null, ref: > siswa.id]
+  keterangan text [null]
+  created_at timestamp [null]
+  updated_at timestamp [null]
+}
+
+Table token_akses {
+  id bigint [pk, increment]
+  kode_token varchar(30) [unique, not null]
+  tanggal date [not null]
+  minggu_ke tinyint [not null]
+  berlaku_mulai time [not null]
+  berlaku_sampai time [not null]
+  dibuat_oleh bigint [not null, ref: > users.id]
+  status varchar(20) [default: 'Aktif', not null]
+  created_at timestamp [null]
+  updated_at timestamp [null]
+
+  indexes {
+    (tanggal, status)
+  }
+}
+
+Table jadwal_piket {
+  id bigint [pk, increment]
+  hari varchar(12) [not null]
+  minggu_ke tinyint [not null]
+  regu_id bigint [null, ref: > master_regu.id]
+  nama_regu tinyint [not null]
+  toilet_id bigint [not null, ref: > master_toilet.id]
+  status_jadwal varchar(20) [default: 'Aktif', not null]
+  created_at timestamp [null]
+  updated_at timestamp [null]
+
+  indexes {
+    (status_jadwal, hari, minggu_ke, nama_regu)
+  }
+}
+
+Table detail_jadwal {
+  id bigint [pk, increment]
+  jadwal_id bigint [not null, ref: > jadwal_piket.id]
+  siswa_id bigint [not null, ref: > siswa.id]
+  status_penugasan varchar(20) [default: 'Aktif', not null]
+  created_at timestamp [null]
+  updated_at timestamp [null]
+
+  indexes {
+    (jadwal_id, siswa_id) [unique]
+  }
+}
+
+Table kehadiran_siswa {
+  id bigint [pk, increment]
+  tanggal date [not null]
+  siswa_id bigint [not null, ref: > siswa.id]
+  status_kehadiran varchar(20) [default: 'Hadir', not null]
+  created_at timestamp [null]
+  updated_at timestamp [null]
+
+  indexes {
+    (tanggal, siswa_id) [unique]
+  }
+}
+
+Table histori_pengerjaan {
+  id bigint [pk, increment]
+  tanggal date [not null]
+  jadwal_id bigint [not null, ref: > jadwal_piket.id]
+  token_id bigint [not null, ref: > token_akses.id]
+  toilet_id bigint [not null, ref: > master_toilet.id]
+  pelapor_id bigint [null, ref: > siswa.id]
+  status_kebersihan varchar(40) [not null]
+  status_kehadiran varchar(20) [default: 'Hadir', not null]
+  catatan text [null]
+  status_kunci varchar(20) [default: 'Terkunci', not null]
+  dikoreksi_oleh bigint [null, ref: > users.id]
+  alasan_koreksi text [null]
+  waktu_koreksi datetime [null]
+  created_at timestamp [null]
+  updated_at timestamp [null]
+
+  indexes {
+    (jadwal_id, pelapor_id) [unique]
+    (tanggal, status_kebersihan)
+  }
+}
