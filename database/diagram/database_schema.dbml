@@ -1,6 +1,7 @@
 // ========================================================
 // DBML (Database Markup Language) - ResikKita CBT Project
-// Alat visualisasi: https://dbdiagram.io
+// Skema Normalisasi (Saran Pak Atjep Rahmat)
+// Visualizer: https://dbdiagram.io
 // ========================================================
 
 Table users {
@@ -83,19 +84,19 @@ Table token_akses {
   }
 }
 
+// 1. Disesuaikan: nama_regu dihapus karena sudah berelasi via regu_id -> master_regu.id
 Table jadwal_piket {
   id bigint [pk, increment]
   hari varchar(12) [not null]
   minggu_ke tinyint [not null]
-  regu_id bigint [null, ref: > master_regu.id]
-  nama_regu tinyint [not null]
+  regu_id bigint [not null, ref: > master_regu.id]
   toilet_id bigint [not null, ref: > master_toilet.id]
   status_jadwal varchar(20) [default: 'Aktif', not null]
   created_at timestamp [null]
   updated_at timestamp [null]
 
   indexes {
-    (status_jadwal, hari, minggu_ke, nama_regu)
+    (status_jadwal, hari, minggu_ke, regu_id)
   }
 }
 
@@ -112,28 +113,28 @@ Table detail_jadwal {
   }
 }
 
+// 3. Disesuaikan: Presensi terhubung ke detail_jadwal_id (tidak bentrok dengan laporan)
 Table kehadiran_siswa {
   id bigint [pk, increment]
   tanggal date [not null]
-  siswa_id bigint [not null, ref: > siswa.id]
+  detail_jadwal_id bigint [not null, ref: > detail_jadwal.id]
   status_kehadiran varchar(20) [default: 'Hadir', not null]
   created_at timestamp [null]
   updated_at timestamp [null]
 
   indexes {
-    (tanggal, siswa_id) [unique]
+    (tanggal, detail_jadwal_id) [unique]
   }
 }
 
+// 2. Disesuaikan: toilet_id dihapus (diambil via jadwal_id), status_kehadiran dihapus (ada di kehadiran_siswa)
 Table histori_pengerjaan {
   id bigint [pk, increment]
   tanggal date [not null]
   jadwal_id bigint [not null, ref: > jadwal_piket.id]
   token_id bigint [not null, ref: > token_akses.id]
-  toilet_id bigint [not null, ref: > master_toilet.id]
   pelapor_id bigint [null, ref: > siswa.id]
   status_kebersihan varchar(40) [not null]
-  status_kehadiran varchar(20) [default: 'Hadir', not null]
   catatan text [null]
   status_kunci varchar(20) [default: 'Terkunci', not null]
   dikoreksi_oleh bigint [null, ref: > users.id]
