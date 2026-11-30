@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Manual Book Website ResikKita - SMK Wikrama Bogor</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 15mm 15mm 15mm 15mm;
+    @bottom-center {
+      content: "Manual Book Website ResikKita – Tim IT SMK Wikrama 2026";
+      font-size: 8pt;
+      color: #64748b;
+      font-family: 'Noto Sans', sans-serif;
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Noto Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 10pt;
+    line-height: 1.55;
+    color: #1e293b;
+    background-color: #ffffff;
+  }
+
+  .page {
+    page-break-after: always;
+    position: relative;
+    padding-bottom: 25px;
+  }
+
+  .page:last-child {
+    page-break-after: avoid;
+  }
+
+  /* Header & Footer elements */
+  .running-header {
+    border-bottom: 1.5px solid #0284c7;
+    padding-bottom: 5px;
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 8pt;
+    color: #0369a1;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .running-footer {
+    position: fixed;
+    bottom: 5mm;
+    left: 15mm;
+    right: 15mm;
+    border-top: 1px solid #cbd5e1;
+    padding-top: 4px;
+    font-size: 8pt;
+    color: #64748b;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* Cover Styling */
+  .cover-container {
+    text-align: center;
+    padding: 40px 20px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 245mm;
+  }
+
+  .institution-badge {
+    font-size: 11pt;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .institution-sub {
+    font-size: 9pt;
+    color: #475569;
+    margin-bottom: 25px;
+  }
+
+  .logo-crest {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 25px auto;
+    background: linear-gradient(135deg, #0284c7, #0369a1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 32pt;
+    font-weight: 900;
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
+  }
+
+  .cover-title {
+    font-size: 20pt;
+    font-weight: 900;
+    color: #0f172a;
+    line-height: 1.25;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+
+  .cover-subtitle {
+    font-size: 12pt;
+    color: #0284c7;
+    font-weight: 700;
+    margin-bottom: 30px;
+  }
+
+  .cover-divider {
+    width: 80px;
+    height: 4px;
+    background: #0284c7;
+    margin: 0 auto 35px auto;
+    border-radius: 2px;
+  }
+
+  .identity-card {
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 18px 24px;
+    max-width: 420px;
+    margin: 0 auto 30px auto;
+    text-align: left;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+  }
+
+  .identity-row {
+    display: flex;
+    margin-bottom: 6px;
+    font-size: 9.5pt;
+  }
+  .identity-row:last-child {
+    margin-bottom: 0;
+  }
+  .identity-label {
+    width: 140px;
+    font-weight: 600;
+    color: #475569;
+  }
+  .identity-val {
+    font-weight: 700;
+    color: #0f172a;
+  }
+
+  .cover-footer {
+    font-size: 9pt;
+    color: #64748b;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 15px;
+  }
+
+  /* Typography */
+  h1 {
+    font-size: 15pt;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 12px;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 5px;
+  }
+
+  h2 {
+    font-size: 12pt;
+    font-weight: 800;
+    color: #0369a1;
+    margin-top: 16px;
+    margin-bottom: 8px;
+  }
+
+  h3 {
+    font-size: 10.5pt;
+    font-weight: 700;
+    color: #1e293b;
+    margin-top: 12px;
+    margin-bottom: 6px;
+  }
+
+  p {
+    margin-bottom: 9px;
+    text-align: justify;
+  }
+
+  ul, ol {
+    margin-left: 20px;
+    margin-bottom: 12px;
+  }
+
+  li {
+    margin-bottom: 4px;
+  }
+
+  .badge-ref {
+    display: inline-block;
+    background: #e11d48;
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 7.5pt;
+    width: 16px;
+    height: 16px;
+    line-height: 16px;
+    text-align: center;
+    border-radius: 50%;
+    margin: 0 2px;
+    vertical-align: middle;
+  }
+
+  /* Screenshots */
+  .screenshot-box {
+    margin: 6px 0 10px 0;
+    text-align: center;
+    page-break-inside: avoid;
+  }
+
+  .screenshot-box img {
+    max-width: 100%;
+    height: auto;
+    max-height: 95mm;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+  }
+
+  .screenshot-caption {
+    font-size: 8pt;
+    color: #64748b;
+    font-style: italic;
+    margin-top: 5px;
+  }
+
+  /* Table styling */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 8.5pt;
+  }
+
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 6px 10px;
+    text-align: left;
+  }
+
+  th {
+    background-color: #f1f5f9;
+    font-weight: 700;
+    color: #0f172a;
+  }
+
+  tr:nth-child(even) td {
+    background-color: #f8fafc;
+  }
+
+  /* Table of Contents */
+  .toc-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+    font-size: 9.5pt;
+  }
+  .toc-title {
+    font-weight: 600;
+  }
+  .toc-dots {
+    flex-grow: 1;
+    border-bottom: 1px dotted #94a3b8;
+    margin: 0 8px 4px 8px;
+  }
+  .toc-page {
+    font-weight: 700;
+    color: #0369a1;
+  }
+  .toc-sub {
+    padding-left: 18px;
+    font-size: 9pt;
+  }
+  .toc-sub2 {
+    padding-left: 36px;
+    font-size: 8.5pt;
+    color: #475569;
+  }
+
+  .signature-box {
+    margin-top: 30px;
+    float: right;
+    text-align: center;
+    width: 220px;
+    font-size: 9.5pt;
+  }
+  .signature-space {
+    height: 50px;
+  }
+</style>
+</head>
+<body>
+
+<!-- HALAMAN 1: COVER -->
+<div class="page">
+  <div class="cover-container">
+    <div>
+      <div class="institution-badge">Yayasan Prawitama &bull; SMK Wikrama Bogor</div>
+      <div class="institution-sub">Kompetensi Keahlian Pengembangan Perangkat Lunak dan Gim (PPLG)</div>
+      <div class="logo-crest">W</div>
+      <div class="cover-title">MANUAL BOOK WEBSITE RESIKKITA</div>
+      <div class="cover-subtitle">Sistem Informasi Monitoring Kebersihan Toilet & Jadwal Piket Siswa</div>
+      <div class="cover-divider"></div>
+      <p style="text-align:center; max-width:550px; margin:0 auto; font-size:9.5pt; color:#475569;">
+        Buku Panduan Pengguna ini disusun sebagai standarisasi operasional dalam mengoperasikan sistem ResikKita pada Penilaian Sumatif Akhir Semester (PSAS) Tahun Ajaran 2026/2027.
+      </p>
+    </div>
+
+    <div class="identity-card">
+      <div class="identity-row">
+        <span class="identity-label">Nama Pengembang</span>
+        <span class="identity-val">: Ihsan Mubina</span>
+      </div>
+      <div class="identity-row">
+        <span class="identity-label">NIS</span>
+        <span class="identity-val">: 12510985</span>
+      </div>
+      <div class="identity-row">
+        <span class="identity-label">Rombel</span>
+        <span class="identity-val">: PPLG XI-3</span>
+      </div>
+      <div class="identity-row">
+        <span class="identity-label">Mata Pelajaran</span>
+        <span class="identity-val">: Rekayasa Perangkat Lunak</span>
+      </div>
+      <div class="identity-row">
+        <span class="identity-label">Tahun Ajaran</span>
+        <span class="identity-val">: 2026/2027</span>
+      </div>
+    </div>
+
+    <div class="cover-footer">
+      <strong>SMK WIKRAMA BOGOR</strong><br>
+      Jl. Raya Wangun Kel. Sindangsari Kec. Bogor Timur, Kota Bogor &bull; 2026
+    </div>
+  </div>
+</div>
+
+<!-- HALAMAN 2: KATA PENGANTAR -->
+<div class="page">
+  <div class="running-header">
+    <span>Buku Panduan Pengguna &bull; ResikKita</span>
+    <span>Kata Pengantar</span>
+  </div>
+
+  <h1 style="text-align:center; border:none; margin-top:20px; margin-bottom:25px;">KATA PENGANTAR</h1>
+
+  <p>Puji dan syukur senantiasa kita panjatkan kehadirat Allah SWT atas limpahan rahmat, taufik, serta hidayah-Nya, sehingga <strong>Buku Panduan Pengguna (User Manual) Aplikasi ResikKita - Sistem Informasi Monitoring Kebersihan Toilet & Manajemen Jadwal Piket Sekolah</strong> ini dapat diselesaikan dengan baik dan lancar.</p>
+
+  <p>ResikKita merupakan sistem informasi berbasis web yang dikembangkan khusus untuk mendukung kebutuhan tata kelola kebersihan lingkungan di SMK Wikrama Bogor. Sistem ini hadir sebagai solusi atas proses pemantauan kebersihan dan penjadwalan piket siswa yang sebelumnya masih dilakukan secara manual menggunakan lembaran kertas atau papan pengumuman yang rentan rusak, sulit diaudit, dan tidak memberikan visualisasi status kebersihan secara realtime kepada seluruh warga sekolah.</p>
+
+  <p>Melalui aplikasi ResikKita, siswa petugas piket dapat memasukkan laporan hasil kerja kebersihan secara praktis menggunakan token akses harian, guru pembimbing dapat memantau serta memverifikasi presensi kehadiran siswa perorangan secara adil, dan pihak manajemen sekolah maupun publik dapat memantau kondisi fasilitas toilet kapan saja secara transparan.</p>
+
+  <p>Buku Panduan Pengguna ini disusun sebagai acuan praktis bagi seluruh pengguna dalam mengoperasikan sistem ResikKita. Panduan ini mencakup penjelasan mengenai fitur-fitur utama sistem, seperti Login Multi-Role, Manajemen Master Gedung & Toilet, Master Regu, Manajemen Data Siswa & Mutasi, Penjadwalan Piket & Absensi Perorangan, Generator Token Akses Harian, Rekap Riwayat Laporan & Koreksi, Profil Pengguna, Portal Petugas Siswa, serta Halaman Monitoring Publik.</p>
+
+  <p>Akhir kata, semoga Buku Panduan Pengguna ResikKita ini dapat memberikan manfaat yang nyata dan membantu seluruh civitas sekolah dalam mewujudkan lingkungan belajar yang senantiasa bersih, higienis, dan nyaman.</p>
+
+  <div class="signature-box">
+    Bogor, 30 November 2026<br>
+    Pengembang Sistem,<br>
+    <div class="signature-space"></div>
+    <strong>Ihsan Mubina</strong><br>
+    NIS: 12510985
+  </div>
+</div>
+
+<!-- HALAMAN 3: DAFTAR ISI -->
+<div class="page">
+  <div class="running-header">
+    <span>Buku Panduan Pengguna &bull; ResikKita</span>
+    <span>Daftar Isi</span>
+  </div>
+
+  <h1 style="text-align:center; border:none; margin-top:15px; margin-bottom:25px;">DAFTAR ISI</h1>
+
+  <div class="toc-row">
+    <span class="toc-title">KATA PENGANTAR</span>
+    <span class="toc-dots"></span>
+    <span class="toc-page">2</span>
+  </div>
+  <div class="toc-row">
+    <span class="toc-title">DAFTAR ISI</span>
+    <span class="toc-dots"></span>
+    <span class="toc-page">3</span>
+  </div>
+  <div class="toc-row">
+    <span class="toc-title">Aplikasi ResikKita</span>
+    <span class="toc-dots"></span>
+    <span class="toc-page">4</span>
+  </div>
+  <div class="toc-row">
+    <span class="toc-title">User / Pengguna Aplikasi</span>
+    <span class="toc-dots"></span>
+    <span class="toc-page">4</span>
+  </div>
+  <div class="toc-row">
+    <span class="toc-title">Alur Program (Flowchart)</span>
+    <span class="toc-dots"></span>
+    <span class="toc-page">5</span>
+  </div>
+  <div class="toc-row" style="margin-top:10px;">
+    <span class="toc-title">Interface Aplikasi</span>
+    <span class="toc-dots"></span>
+    <span class="toc-page">6</span>
+  </div>
+  <div class="toc-row toc-sub">
+    <span>1. Register & Autentikasi Sistem</span>
+    <span class="toc-dots"></span>
+    <span class="toc-page">6</span>
+  </div>
+  <div class="toc-row toc-sub">
+    <span>2. Login User (Login Staf & Login Siswa Petugas)</span>
+    <span class="toc-dots"></span>
+    <span class="toc-page">6</span>
+  </div>
+  <div class="toc-row toc-sub">
+    <span>3. Logout Sistem</span>
+    <span class="toc-dots"></span>
+    <span class="toc-page">7</span>
+  </div>
+  <div class="toc-row toc-sub">
+    <span>4. User Administrator & Guru</span>
+    <span class="toc-dots"></span>
+    <span class="toc-page">8</span>
+  </div>
+  <div class="toc-row toc-sub2">
+    <span>a. Dashboard Utama Admin & Generator Token</span>
+    <span class="toc-dots"></span>
+    <span class="toc-page">8</span>
+  </div>
+  <div class="toc-row toc-sub2">
+    <span>b. Data Master Gedung</span>
+    <span class="toc-dots"></span>
+    <span class="toc-page">9</span>
+  </div>
+  <div class="toc-row toc-sub2">
+    <span>c. Data Master Toilet</span>
+    <span class="toc-dots"></span>
+    <span class="toc-page">10</span>
+  </div>
+  <div class="toc-row toc-sub2">
+    <span>d. Data Master Regu Kebersihan</span>
+    <span class="toc-dots"></span>
+    <span class="toc-page">11</span>
+  </div>
+  <div class="toc-row toc-sub2">
+    <span>e. Data Siswa & Manajemen Mutasi</span>
+    <span class="toc-dots"></span>
+    <span class="toc-page">12</span>
+  </div>
+  <div class="toc-row toc-sub2">
+    <span>f. Jadwal Piket & Absensi Perorangan (1 per 1 Siswa)</span>
+    <span class="toc-dots"></span>
+    <span class="toc-page">13</span>
+  </div>
+  <div class="toc-row toc-sub2">
+    <span>g. Rekap Riwayat Laporan & Fitur Koreksi Data</span>
+    <span class="toc-dots"></span>
+    <span class="toc-page">14</span>
+  </div>
+  <div class="toc-row toc-sub2">
+    <span>h. Profil Pengguna & Keamanan Akun</span>
+    <span class="toc-dots"></span>
+    <span class="toc-page">15</span>
+  </div>
+  <div class="toc-row toc-sub">
+    <span>5. User Siswa Petugas (Piket)</span>
+    <span class="toc-dots"></span>
+    <span class="toc-page">16</span>
+  </div>
+  <div class="toc-row toc-sub2">
+    <span>a. Dashboard Tugas Regu Hari Ini</span>
+    <span class="toc-dots"></span>
+    <span class="toc-page">16</span>
+  </div>
+  <div class="toc-row toc-sub2">
+    <span>b. Formulir Inspeksi Toilet & Presensi Kehadiran</span>
+    <span class="toc-dots"></span>
+    <span class="toc-page">17</span>
+  </div>
+  <div class="toc-row toc-sub">
+    <span>6. User Publik (Warga Sekolah)</span>
+    <span class="toc-dots"></span>
+    <span class="toc-page">18</span>
+  </div>
+  <div class="toc-row toc-sub2">
+    <span>a. Halaman Monitoring Toilet Publik (/pantau)</span>
+    <span class="toc-dots"></span>
+    <span class="toc-page">18</span>
+  </div>
+  <div class="toc-row toc-sub2">
+    <span>b. Ekspor Laporan Excel & CSV</span>
+    <span class="toc-dots"></span>
+    <span class="toc-page">18</span>
+  </div>
+  <div class="toc-row" style="margin-top:10px;">
+    <span class="toc-title">Troubleshooting (Penyelesaian Masalah)</span>
+    <span class="toc-dots"></span>
+    <span class="toc-page">19</span>
+  </div>
+  <div class="toc-row">
+    <span class="toc-title">Penutup</span>
+    <span class="toc-dots"></span>
+    <span class="toc-page">19</span>
+  </div>
+</div>
+
+<!-- HALAMAN 4: APLIKASI & ROLES -->
+<div class="page">
+  <div class="running-header">
+    <span>Buku Panduan Pengguna &bull; ResikKita</span>
+    <span>Aplikasi & Pengguna</span>
+  </div>
+
+  <h1>Aplikasi ResikKita</h1>
+  <p><strong>ResikKita</strong> adalah sistem informasi berbasis web yang dikembangkan untuk mendukung manajemen kebersihan lingkungan sekolah secara terstruktur, transparan, dan terintegrasi di SMK Wikrama Bogor. Aplikasi ini hadir sebagai instrumen digitalisasi fasilitas sanitasi sekolah melalui pemantauan jadwal piket siswa, pencatatan presensi perorangan yang adil, serta pelaporan status toilet secara langsung di lapangan.</p>
+  
+  <p>Sistem ini dirancang untuk mendokumentasikan seluruh tahapan pemeliharaan kebersihan: mulai dari penetapan jadwal per gedung dan lantai, penerbitan token akses harian oleh guru pembimbing, pengisian evaluasi kondisi toilet oleh siswa yang bertugas, verifikasi dan koreksi oleh guru piket, hingga penyajian grafik statistik kebersihan secara terbuka melalui dashboard pemantauan publik.</p>
+
+  <p>Dengan hadirnya ResikKita, budaya peduli lingkungan sekolah dapat ditingkatkan melalui pembagian tugas yang merata, transparansi informasi fasilitas toilet, dan kemudahan audit rekapitulasi data yang dapat diekspor kapan saja ke format spreadsheet (Excel/CSV).</p>
+
+  <h1 style="margin-top:30px;">User / Pengguna Aplikasi</h1>
+  <p>Aplikasi ResikKita memiliki 4 tingkatan hak akses pengguna (*roles*):</p>
+  
+  <ol>
+    <li><strong>User Administrator:</strong> Memiliki wewenang penuh terhadap operasional sistem, meliputi pengelolaan master data (gedung, toilet, regu, siswa), pengaturan penugasan jadwal piket, penerbitan token harian, audit koreksi laporan, manajemen akun pengguna staf, dan ekspor data laporan.</li>
+    <li><strong>User Guru Piket:</strong> Berwenang menerbitkan token akses harian, memantau pelaksanaan piket harian, memverifikasi presensi kehadiran siswa perorangan, dan melakukan koreksi terhadap status kebersihan toilet apabila ditemukan ketidaksesuaian laporan siswa dengan kondisi fisik nyata.</li>
+    <li><strong>User Siswa Petugas (Piket):</strong> Mengakses portal penugasan khusus menggunakan kombinasi kode token harian aktif dan nomor regu tanpa memerlukan akun permanen, untuk melaporkan kondisi toilet yang ditugaskan serta mencatat kehadiran mandiri.</li>
+    <li><strong>User Publik (Warga Sekolah & Tamu):</strong> Mengakses antarmuka monitoring kebersihan publik <code>/pantau</code> secara langsung tanpa login (*read-only*) untuk melihat ketersediaan toilet bersih di setiap gedung.</li>
+  </ol>
+</div>
+
+<!-- HALAMAN 5: ALUR PROGRAM -->
+<div class="page">
+  <div class="running-header">
+    <span>Buku Panduan Pengguna &bull; ResikKita</span>
+    <span>Alur Program (Flowchart)</span>
+  </div>
+
+  <h1>Alur Program</h1>
+  <p>Alur program / Flowchart pada aplikasi ResikKita digambarkan secara komprehensif pada bagan alir berikut:</p>
+
+  <div class="screenshot-box" style="margin-top:20px;">
+    <img src="/home/ihsan/Downloads/3_Projects_Work/CBT/CBT-Project/BERKAS_PENGUMPULAN_PSAS/assets/alur_program_flowchart.png" alt="Bagan Alir Program ResikKita" style="max-height:165mm;">
+    <div class="screenshot-caption">Gambar: Diagram Alur Program (Flowchart) Sistem ResikKita</div>
+  </div>
+</div>
+
+<!-- HALAMAN 6: LOGIN -->
+<div class="page">
+  <div class="running-header">
+    <span>Buku Panduan Pengguna &bull; ResikKita</span>
+    <span>Interface Aplikasi &bull; Autentikasi</span>
+  </div>
+
+  <h1>Interface Aplikasi</h1>
+
+  <h2>1. Register & Autentikasi Pengguna</h2>
+  <p>Pada sistem ResikKita, pendaftaran akun staf dikelola secara terpusat oleh Administrator melalui menu <strong>Manajemen Pengguna</strong> guna mencegah registrasi tidak resmi. Siswa bertugas tidak memerlukan akun permanen, melainkan menggunakan mekanisme <em>Token Akses Harian</em>.</p>
+
+  <h2>2. Login User</h2>
+  <p>Halaman login digunakan untuk masuk ke dalam sistem. Terdapat dua antarmuka login yang terintegrasi dalam satu tampilan:</p>
+
+  <h3>a. Halaman Login Staf / Guru</h3>
+  <p>Digunakan oleh staf pendidik dan admin untuk mengelola sistem. Langkah login staf:</p>
+  <ul>
+    <li>Buka browser Google Chrome dan kunjungi alamat <code>http://localhost:8000/login</code>.</li>
+    <li>Klik tab <strong>Admin / Guru</strong> <span class="badge-ref">1</span> untuk mengaktifkan form login staf.</li>
+    <li>Masukkan <strong>Username</strong> akun Anda <span class="badge-ref">2</span> (contoh: <code>admin</code>).</li>
+    <li>Masukkan <strong>Kata Sandi</strong> akun Anda <span class="badge-ref">3</span> (contoh: <code>admin123</code>).</li>
+    <li>Klik tombol <strong>Masuk ke Panel</strong> <span class="badge-ref">4</span> untuk menuju Dasbor Utama Admin.</li>
+  </ul>
+
+  <div class="screenshot-box">
+    <img src="/home/ihsan/Downloads/3_Projects_Work/CBT/CBT-Project/BERKAS_PENGUMPULAN_PSAS/assets/annotated_01_halaman_login_staf.png" alt="Login Staf">
+    <div class="screenshot-caption">Gambar 1: Antarmuka Login Staf dan Guru</div>
+  </div>
+</div>
+
+<!-- HALAMAN 7: LOGIN SISWA & LOGOUT -->
+<div class="page">
+  <div class="running-header">
+    <span>Buku Panduan Pengguna &bull; ResikKita</span>
+    <span>Interface Aplikasi &bull; Login Siswa & Logout</span>
+  </div>
+
+  <h3>b. Halaman Login Petugas (Siswa Piket)</h3>
+  <p>Digunakan oleh siswa yang bertugas piket hari ini menggunakan kode token harian. Langkah login siswa:</p>
+  <ul>
+    <li>Klik tab <strong>Piket Siswa</strong> <span class="badge-ref">1</span> pada halaman login.</li>
+    <li>Masukkan <strong>Kode Token Harian</strong> <span class="badge-ref">2</span> yang diberikan guru (contoh: <code>PKT-SENIN</code>).</li>
+    <li>Pilih <strong>Nomor Regu</strong> <span class="badge-ref">3</span> sesuai penugasan kelompok Anda (contoh: <code>Regu 1</code>).</li>
+    <li>Klik tombol <strong>Buka Tugas Regu</strong> <span class="badge-ref">4</span>. Sistem akan memvalidasi keaktifan token pada tanggal dan jam saat ini.</li>
+  </ul>
+
+  <div class="screenshot-box">
+    <img src="/home/ihsan/Downloads/3_Projects_Work/CBT/CBT-Project/BERKAS_PENGUMPULAN_PSAS/assets/annotated_02_halaman_login_petugas.png" alt="Login Siswa">
+    <div class="screenshot-caption">Gambar 2: Antarmuka Login Siswa Petugas Piket</div>
+  </div>
+
+  <h2>3. Logout Sistem</h2>
+  <p>Untuk keluar dari aplikasi, klik ikon profil pada pojok kanan atas bilah navigasi, lalu pilih <strong>Keluar (Logout)</strong>. Sesi akan dihapus seketika dan token CSRF diregenerasi untuk menjaga keamanan sistem.</p>
+</div>
+
+<!-- HALAMAN 8: DASHBOARD ADMIN -->
+<div class="page">
+  <div class="running-header">
+    <span>Buku Panduan Pengguna &bull; ResikKita</span>
+    <span>User Admin &bull; Dashboard Utama</span>
+  </div>
+
+  <h2>4. User Administrator & Guru</h2>
+  <p>Panel Admin dan Guru digunakan untuk mengelola seluruh data operasional sekolah:</p>
+
+  <h3>a. Dashboard Utama Admin & Generator Token</h3>
+  <p>Menampilkan rangkuman statistik sanitasi sekolah secara realtime pada hari berjalan:</p>
+  <ul>
+    <li><strong>Kartu Ringkasan KPI <span class="badge-ref">1</span>:</strong> Menampilkan total toilet, jumlah toilet bersih, toilet yang perlu pembersihan, toilet rusak, dan persentase kepatuhan jadwal piket.</li>
+    <li><strong>Generator Token Harian <span class="badge-ref">2</span>:</strong> Fitur untuk menerbitkan kode token akses harian bagi siswa piket beserta batas jam berlakunya.</li>
+    <li><strong>Tabel Riwayat Laporan Terkini <span class="badge-ref">3</span>:</strong> Memantau laporan kebersihan yang baru saja dikirimkan oleh siswa secara langsung di lapangan.</li>
+  </ul>
+
+  <div class="screenshot-box">
+    <img src="/home/ihsan/Downloads/3_Projects_Work/CBT/CBT-Project/BERKAS_PENGUMPULAN_PSAS/assets/annotated_03_dashboard_utama_admin.png" alt="Dashboard Utama Admin">
+    <div class="screenshot-caption">Gambar 3: Dasbor Utama Administrator & Guru</div>
+  </div>
+</div>
+
+<!-- HALAMAN 9: MASTER GEDUNG -->
+<div class="page">
+  <div class="running-header">
+    <span>Buku Panduan Pengguna &bull; ResikKita</span>
+    <span>User Admin &bull; Master Gedung</span>
+  </div>
+
+  <h3>b. Data Master Gedung</h3>
+  <p>Menu <strong>Master Gedung</strong> digunakan untuk mendata seluruh lokasi gedung fisik sekolah di SMK Wikrama Bogor:</p>
+  <ul>
+    <li>Klik tombol <strong>Tambah Gedung</strong> <span class="badge-ref">1</span> untuk menambahkan data gedung baru.</li>
+    <li>Gunakan tombol <strong>Unduh Template & Import Massal</strong> <span class="badge-ref">2</span> untuk mengimpor puluhan data gedung via berkas spreadsheet CSV.</li>
+    <li><strong>Tabel Daftar Gedung <span class="badge-ref">3</span></strong> menyajikan nama gedung, deskripsi, dan jumlah unit toilet yang dinaungi.</li>
+    <li>Gunakan tombol <strong>Edit & Hapus</strong> <span class="badge-ref">4</span> pada baris terkait untuk memperbarui atau menghapus gedung.</li>
+  </ul>
+
+  <div class="screenshot-box">
+    <img src="/home/ihsan/Downloads/3_Projects_Work/CBT/CBT-Project/BERKAS_PENGUMPULAN_PSAS/assets/annotated_04_manajemen_master_gedung.png" alt="Master Gedung">
+    <div class="screenshot-caption">Gambar 4: Halaman Manajemen Master Gedung</div>
+  </div>
+</div>
+
+<!-- HALAMAN 10: MASTER TOILET -->
+<div class="page">
+  <div class="running-header">
+    <span>Buku Panduan Pengguna &bull; ResikKita</span>
+    <span>User Admin &bull; Master Toilet</span>
+  </div>
+
+  <h3>c. Data Master Toilet</h3>
+  <p>Menu <strong>Master Toilet</strong> digunakan untuk mengelola unit toilet di setiap gedung dan lantai sekolah:</p>
+  <ul>
+    <li>Klik tombol <strong>Tambah Toilet</strong> <span class="badge-ref">1</span> untuk mendaftarkan toilet baru (memilih gedung, menentukan lantai, jenis toilet, dan jumlah bilik).</li>
+    <li>Gunakan <strong>Filter Gedung</strong> <span class="badge-ref">2</span> untuk menyaring daftar toilet berdasarkan gedung tertentu.</li>
+    <li><strong>Tabel Data Toilet <span class="badge-ref">3</span></strong> menampilkan lantai, jenis toilet (Putra/Putri/Guru), jumlah bilik, dan status aktif.</li>
+    <li>Klik tombol <strong>Aksi Edit & Hapus</strong> <span class="badge-ref">4</span> untuk memperbarui data unit atau menonaktifkan toilet yang sedang dalam perbaikan.</li>
+  </ul>
+
+  <div class="screenshot-box">
+    <img src="/home/ihsan/Downloads/3_Projects_Work/CBT/CBT-Project/BERKAS_PENGUMPULAN_PSAS/assets/annotated_05_manajemen_master_toilet.png" alt="Master Toilet">
+    <div class="screenshot-caption">Gambar 5: Halaman Manajemen Master Toilet</div>
+  </div>
+</div>
+
+<!-- HALAMAN 11: MASTER REGU -->
+<div class="page">
+  <div class="running-header">
+    <span>Buku Panduan Pengguna &bull; ResikKita</span>
+    <span>User Admin &bull; Master Regu</span>
+  </div>
+
+  <h3>d. Data Master Regu Kebersihan</h3>
+  <p>Menu <strong>Master Regu</strong> digunakan untuk mengelompokkan siswa ke dalam tim piket tetap per gedung binaan:</p>
+  <ul>
+    <li>Klik tombol <strong>Tambah Regu Baru</strong> <span class="badge-ref">1</span> untuk membuat regu, memilih gedung penugasan, dan menentukan Ketua Regu dari unsur siswa.</li>
+    <li><strong>Tabel Data Regu <span class="badge-ref">2</span></strong> menampilkan nomor regu, gedung binaan, dan identitas ketua siswa penanggung jawab.</li>
+    <li>Gunakan tombol <strong>Edit & Hapus</strong> <span class="badge-ref">3</span> untuk memperbarui komposisi regu piket.</li>
+  </ul>
+
+  <div class="screenshot-box">
+    <img src="/home/ihsan/Downloads/3_Projects_Work/CBT/CBT-Project/BERKAS_PENGUMPULAN_PSAS/assets/annotated_06_manajemen_master_regu.png" alt="Master Regu">
+    <div class="screenshot-caption">Gambar 6: Halaman Manajemen Master Regu Kebersihan</div>
+  </div>
+</div>
+
+<!-- HALAMAN 12: DATA SISWA -->
+<div class="page">
+  <div class="running-header">
+    <span>Buku Panduan Pengguna &bull; ResikKita</span>
+    <span>User Admin &bull; Data Siswa & Mutasi</span>
+  </div>
+
+  <h3>e. Data Siswa & Manajemen Mutasi</h3>
+  <p>Menu <strong>Data Siswa</strong> digunakan untuk mengelola direktori siswa dan mencatat mutasi/kelulusan secara non-destruktif:</p>
+  <ul>
+    <li>Klik tombol <strong>Tambah Siswa / Import Massal</strong> <span class="badge-ref">1</span> untuk menambahkan siswa satu per satu atau import via file Excel/CSV.</li>
+    <li>Gunakan kolom <strong>Pencarian Cepat</strong> <span class="badge-ref">2</span> untuk mencari siswa berdasarkan NIS atau Nama Lengkap.</li>
+    <li>Gunakan <strong>Filter Rombel</strong> <span class="badge-ref">3</span> untuk memfilter siswa berdasarkan kelas (contoh: <code>PPLG XI-3</code>).</li>
+    <li>Klik tombol <strong>Mutasi Siswa</strong> <span class="badge-ref">4</span> untuk mengarsipkan siswa yang pindah atau lulus tanpa merusak riwayat piket masa lalu.</li>
+  </ul>
+
+  <div class="screenshot-box">
+    <img src="/home/ihsan/Downloads/3_Projects_Work/CBT/CBT-Project/BERKAS_PENGUMPULAN_PSAS/assets/annotated_07_manajemen_data_siswa.png" alt="Data Siswa">
+    <div class="screenshot-caption">Gambar 7: Halaman Data Siswa dan Manajemen Mutasi</div>
+  </div>
+</div>
+
+<!-- HALAMAN 13: JADWAL PIKET -->
+<div class="page">
+  <div class="running-header">
+    <span>Buku Panduan Pengguna &bull; ResikKita</span>
+    <span>User Admin &bull; Jadwal Piket & Absensi</span>
+  </div>
+
+  <h3>f. Jadwal Piket & Absensi Perorangan (1 per 1 Siswa)</h3>
+  <p>Fitur unggulan untuk mengatur rotasi jadwal piket dan penilaian presensi kehadiran individu secara adil:</p>
+  <ul>
+    <li>Gunakan <strong>Filter Hari & Minggu</strong> <span class="badge-ref">1</span> untuk melihat jadwal pada hari dan rotasi minggu tertentu.</li>
+    <li>Klik tombol <strong>Tambah Penugasan</strong> <span class="badge-ref">2</span> untuk menetapkan toilet kepada regu dan memilih siswa yang bertugas.</li>
+    <li><strong>Baris Siswa Terpisah <span class="badge-ref">3</span></strong> memastikan setiap siswa tampil mandiri untuk mencegah penilaian subjektif.</li>
+    <li><strong>Selector Presensi & Tombol Simpan <span class="badge-ref">4</span></strong> memungkinkan guru menandai status kehadiran (Hadir/Izin/Sakit/Alpa) perorangan secara independen.</li>
+  </ul>
+
+  <div class="screenshot-box">
+    <img src="/home/ihsan/Downloads/3_Projects_Work/CBT/CBT-Project/BERKAS_PENGUMPULAN_PSAS/assets/annotated_08_jadwal_piket_dan_absensi.png" alt="Jadwal Piket">
+    <div class="screenshot-caption">Gambar 8: Halaman Penjadwalan Piket & Absensi Perorangan</div>
+  </div>
+</div>
+
+<!-- HALAMAN 14: RIWAYAT LAPORAN & KOREKSI -->
+<div class="page">
+  <div class="running-header">
+    <span>Buku Panduan Pengguna &bull; ResikKita</span>
+    <span>User Admin &bull; Riwayat & Koreksi</span>
+  </div>
+
+  <h3>g. Rekap Riwayat Laporan & Fitur Koreksi Data</h3>
+  <p>Memfasilitasi audit dan verifikasi silang terhadap laporan pengerjaan siswa oleh guru pembimbing:</p>
+  <ul>
+    <li>Tentukan rentang tanggal evaluasi pada <strong>Filter Tanggal</strong> <span class="badge-ref">1</span>.</li>
+    <li><strong>Tabel Riwayat Laporan <span class="badge-ref">2</span></strong> memuat tanggal, toilet, siswa pelapor, dan kondisi yang dilaporkan.</li>
+    <li>Klik tombol <strong>Koreksi</strong> <span class="badge-ref">3</span> untuk mengubah status kebersihan riil jika laporan siswa tidak sesuai kondisi fisik lapangan, lengkap dengan catatan alasan koreksi.</li>
+  </ul>
+
+  <div class="screenshot-box">
+    <img src="/home/ihsan/Downloads/3_Projects_Work/CBT/CBT-Project/BERKAS_PENGUMPULAN_PSAS/assets/annotated_09_rekap_riwayat_dan_koreksi.png" alt="Riwayat Laporan">
+    <div class="screenshot-caption">Gambar 9: Halaman Rekap Riwayat Laporan dan Koreksi Guru</div>
+  </div>
+</div>
+
+<!-- HALAMAN 15: PROFIL PENGGUNA -->
+<div class="page">
+  <div class="running-header">
+    <span>Buku Panduan Pengguna &bull; ResikKita</span>
+    <span>User Admin &bull; Profil & Keamanan</span>
+  </div>
+
+  <h3>h. Profil Pengguna & Keamanan Akun</h3>
+  <p>Memungkinkan staf memperbarui informasi profil dan kata sandi akun sistem:</p>
+  <ul>
+    <li>Gunakan form <strong>Unggah Foto Profil</strong> <span class="badge-ref">1</span> untuk memasang foto formal staf sebagai avatar akun.</li>
+    <li>Form <strong>Identitas Akun</strong> <span class="badge-ref">2</span> digunakan untuk memperbarui Nama Lengkap dan Username login.</li>
+    <li>Form <strong>Ganti Kata Sandi</strong> <span class="badge-ref">3</span> mewajibkan verifikasi kata sandi lama sebelum memasang kata sandi baru demi keamanan data.</li>
+  </ul>
+
+  <div class="screenshot-box">
+    <img src="/home/ihsan/Downloads/3_Projects_Work/CBT/CBT-Project/BERKAS_PENGUMPULAN_PSAS/assets/annotated_10_profil_dan_keamanan_akun.png" alt="Profil Pengguna">
+    <div class="screenshot-caption">Gambar 10: Halaman Pengaturan Profil dan Keamanan Akun</div>
+  </div>
+</div>
+
+<!-- HALAMAN 16: PORTAL PETUGAS -->
+<div class="page">
+  <div class="running-header">
+    <span>Buku Panduan Pengguna &bull; ResikKita</span>
+    <span>User Siswa Petugas &bull; Tugas Hari Ini</span>
+  </div>
+
+  <h2>5. User Siswa Petugas (Piket)</h2>
+
+  <h3>a. Dashboard Tugas Regu Hari Ini</h3>
+  <p>Setelah login dengan token, siswa melihat daftar toilet yang menjadi tanggung jawab regunya pada hari tersebut:</p>
+  <ul>
+    <li><strong>Status Token & Regu <span class="badge-ref">1</span>:</strong> Mengonfirmasi token aktif dan nomor regu yang bertugas.</li>
+    <li><strong>Kartu Toilet Ditugaskan <span class="badge-ref">2</span>:</strong> Menampilkan lokasi gedung, lantai, dan nama toilet yang harus dibersihkan.</li>
+    <li><strong>Daftar Anggota Regu <span class="badge-ref">3</span>:</strong> Memuat nama-nama siswa yang dijadwalkan hadir.</li>
+    <li>Klik tombol <strong>Periksa Toilet</strong> <span class="badge-ref">4</span> untuk membuka form evaluasi kondisi kebersihan dan presensi kehadiran.</li>
+  </ul>
+
+  <div class="screenshot-box">
+    <img src="/home/ihsan/Downloads/3_Projects_Work/CBT/CBT-Project/BERKAS_PENGUMPULAN_PSAS/assets/annotated_11_portal_petugas_hari_ini.png" alt="Dashboard Petugas">
+    <div class="screenshot-caption">Gambar 11: Dasbor Tugas Siswa Petugas Piket</div>
+  </div>
+</div>
+
+<!-- HALAMAN 17: FORMULIR INSPEKSI -->
+<div class="page">
+  <div class="running-header">
+    <span>Buku Panduan Pengguna &bull; ResikKita</span>
+    <span>User Siswa Petugas &bull; Formulir Inspeksi</span>
+  </div>
+
+  <h3>b. Formulir Inspeksi Toilet & Presensi Kehadiran</h3>
+  <p>Digunakan untuk menginput laporan kebersihan dan verifikasi kehadiran secara serempak:</p>
+  <ul>
+    <li>Pilih nama siswa yang sedang mengisi pada <strong>Dropdown Siswa Pemeriksa</strong> <span class="badge-ref">1</span>.</li>
+    <li>Pilih status <strong>Kehadiran Siswa</strong> <span class="badge-ref">2</span> (opsi: <em>Hadir</em>, <em>Izin</em>, <em>Sakit</em>, <em>Alpa</em>).</li>
+    <li>Tentukan <strong>Kondisi Kebersihan Toilet</strong> <span class="badge-ref">3</span> (opsi: <em>Bersih</em>, <em>Perlu Tindakan</em>, <em>Rusak</em>).</li>
+    <li>Isi <strong>Catatan Lapangan</strong> <span class="badge-ref">4</span> jika ada temuan fasilitas rusak (misal: <em>Kran bilik 2 bocor</em>).</li>
+    <li>Klik tombol <strong>Simpan Laporan Kebersihan</strong> <span class="badge-ref">5</span>. Transaksi disimpan secara atomik dan otomatis terkunci.</li>
+  </ul>
+
+  <div class="screenshot-box">
+    <img src="/home/ihsan/Downloads/3_Projects_Work/CBT/CBT-Project/BERKAS_PENGUMPULAN_PSAS/assets/annotated_12_formulir_inspeksi_toilet.png" alt="Formulir Inspeksi">
+    <div class="screenshot-caption">Gambar 12: Formulir Evaluasi Kondisi Toilet dan Presensi</div>
+  </div>
+</div>
+
+<!-- HALAMAN 18: MONITORING PUBLIK -->
+<div class="page">
+  <div class="running-header">
+    <span>Buku Panduan Pengguna &bull; ResikKita</span>
+    <span>User Publik &bull; Monitoring Toilet</span>
+  </div>
+
+  <h2>6. User Publik (Warga Sekolah)</h2>
+
+  <h3>a. Halaman Monitoring Toilet Publik (/pantau) & Ekspor Laporan</h3>
+  <p>Dapat diakses secara terbuka tanpa perlu login di alamat URL: <code>http://localhost:8000/pantau</code>:</p>
+  <ul>
+    <li><strong>Papan Informasi Resmi <span class="badge-ref">1</span>:</strong> Menampilkan tajuk monitoring sanitasi lingkungan SMK Wikrama Bogor.</li>
+    <li><strong>Grafik Statistik Realtime <span class="badge-ref">2</span>:</strong> Menampilkan persentase perbandingan toilet berstatus bersih vs perlu tindakan.</li>
+    <li><strong>Grid Status Toilet <span class="badge-ref">3</span>:</strong> Menyajikan kartu status seluruh toilet di tiap gedung dan lantai secara transparan.</li>
+    <li>Klik tombol <strong>Ekspor Data</strong> <span class="badge-ref">4</span> untuk mengunduh rekap riwayat evaluasi ke format spreadsheet Excel/CSV.</li>
+  </ul>
+
+  <div class="screenshot-box">
+    <img src="/home/ihsan/Downloads/3_Projects_Work/CBT/CBT-Project/BERKAS_PENGUMPULAN_PSAS/assets/annotated_13_monitoring_toilet_publik.png" alt="Monitoring Publik">
+    <div class="screenshot-caption">Gambar 13: Halaman Monitoring Toilet Publik dan Ekspor Spreadsheet</div>
+  </div>
+</div>
+
+<!-- HALAMAN 19: TROUBLESHOOTING & PENUTUP -->
+<div class="page">
+  <div class="running-header">
+    <span>Buku Panduan Pengguna &bull; ResikKita</span>
+    <span>Troubleshooting & Penutup</span>
+  </div>
+
+  <h1>Troubleshooting (Penyelesaian Masalah)</h1>
+  <p>Berikut adalah tabel panduan solusi cepat atas kendala yang kerap dijumpai selama operasional sistem:</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:28%;">Kendala yang Terjadi</th>
+        <th style="width:34%;">Kemungkinan Penyebab</th>
+        <th style="width:38%;">Tindakan Solusi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Kode Token Ditolak / Kedaluwarsa</strong></td>
+        <td>Siswa salah mengetikkan kode token atau jam berlaku token telah terlewat.</td>
+        <td>Pastikan penulisan huruf kapital sesuai (contoh: <code>PKT-SENIN</code>) dan tanyakan jam aktif token kepada guru pembimbing.</td>
+      </tr>
+      <tr>
+        <td><strong>Tidak Bisa Menyimpan Evaluasi Toilet</strong></td>
+        <td>Opsi kehadiran belum dipilih atau koneksi jaringan lokal terputus.</td>
+        <td>Pastikan radio button Hadir/Tidak Hadir telah dipilih, periksa sinyal Wi-Fi, lalu tekan simpan kembali.</td>
+      </tr>
+      <tr>
+        <td><strong>Data Gedung Tidak Bisa Dihapus</strong></td>
+        <td>Gedung masih memiliki relasi data unit toilet yang aktif.</td>
+        <td>Hapus atau alihkan unit toilet pada gedung terkait terlebih dahulu (<em>foreign key constraint</em>).</td>
+      </tr>
+      <tr>
+        <td><strong>Gagal Mengimpor Berkas Spreadsheet</strong></td>
+        <td>Format kolom CSV tidak sesuai template atau terdapat delimiter yang salah.</td>
+        <td>Gunakan tombol "Unduh Template Resmi" pada menu terkait dan pastikan pengisian baris sesuai contoh.</td>
+      </tr>
+      <tr>
+        <td><strong>Lupa Password Akun Staf</strong></td>
+        <td>Staf lupa kata sandi login ke panel admin.</td>
+        <td>Hubungi Super Administrator sekolah untuk melakukan reset password melalui menu Manajemen Pengguna.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h1 style="margin-top:25px;">Penutup</h1>
+  <p>Buku Panduan Pengguna (<strong>Manual Book</strong>) aplikasi <strong>ResikKita</strong> ini disusun sebagai standarisasi operasional dalam pemanfaatan teknologi informasi untuk pemantauan fasilitas kebersihan di lingkungan SMK Wikrama Bogor. Diharapkan seluruh pemangku kepentingan dapat mengoperasikan sistem dengan mudah, tertib, dan optimal demi mewujudkan lingkungan belajar yang sehat, higienis, dan nyaman bagi seluruh warga sekolah.</p>
+
+  <p style="font-style:italic; margin-top:15px; color:#475569;">Dibuat dengan penuh dedikasi untuk SMK Wikrama Bogor &bull; Penilaian Sumatif Akhir Semester (PSAS) RPL 2026/2027.</p>
+</div>
+
+</body>
+</html>

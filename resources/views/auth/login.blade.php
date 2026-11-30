@@ -26,7 +26,7 @@
             @if (session('success'))<div class="alert alert-success" role="status">{{ session('success') }}</div>@endif
             @if ($errors->any())<div class="alert alert-error" role="alert">{{ $errors->first() }}</div>@endif
             @if (session('error'))<div class="alert alert-error" role="alert">{{ session('error') }}</div>@endif
-            @php($studentHasError = $errors->has('token') || $errors->has('team'))
+            @php($studentHasError = $errors->has('token') || $errors->has('team') || request('tab') === 'siswa')
             <div class="segmented" role="tablist" aria-label="Jenis akses">
                 <button class="segment {{ $studentHasError ? '' : 'active' }}" type="button" id="staff-tab" role="tab" aria-selected="{{ $studentHasError ? 'false' : 'true' }}" aria-controls="staff-panel" data-auth-tab="staff">Admin / Guru</button>
                 <button class="segment {{ $studentHasError ? 'active' : '' }}" type="button" id="student-tab" role="tab" aria-selected="{{ $studentHasError ? 'true' : 'false' }}" aria-controls="student-panel" data-auth-tab="student">Piket siswa</button>

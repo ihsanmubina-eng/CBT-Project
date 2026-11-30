@@ -1,5 +1,5 @@
-# PANDUAN PENGGUNA (USER MANUAL)
-## SISTEM MONITORING KEBERSIHAN TOILET & MANAJEMEN JADWAL PIKET SEKOLAH (RESIKKITA)
+# MANUAL BOOK (BUKU PANDUAN PENGGUNA)
+## SISTEM MONITORING KEBERSIHAN TOILET & MANAJEMEN JADWAL PIKET (RESIKKITA)
 
 **Penilaian Sumatif Akhir Semester (PSAS) Tahun Ajaran 2026/2027**  
 **Program Keahlian:** Pengembangan Perangkat Lunak dan Gim (PPLG)  
@@ -7,233 +7,296 @@
 
 * **Nama Pengembang:** Ihsan Mubina  
 * **NIS:** 12510985  
-* **Kelas / Rombel:** XI PPLG 3  
+* **Kelas / Rombel:** PPLG XI-3  
 * **Instansi:** SMK Wikrama Bogor  
 * **Tahun:** 2026  
 
 ---
 
+## KATA PENGANTAR
+
+Puji dan syukur senantiasa kita panjatkan kehadirat Allah SWT atas limpahan rahmat, taufik, serta hidayah-Nya sehingga **Buku Panduan Pengguna (User Manual) Aplikasi ResikKita - Sistem Monitoring Kebersihan Toilet & Manajemen Jadwal Piket Sekolah** ini dapat diselesaikan dengan baik dan tepat waktu.
+
+ResikKita merupakan sistem informasi berbasis web yang dikembangkan khusus untuk mendukung tata kelola lingkungan higienis di SMK Wikrama Bogor melalui digitalisasi pencatatan jadwal piket siswa, verifikasi presensi perorangan, dan pemantauan kondisi fasilitas sanitasi secara transparan. Sebelum kehadiran sistem ini, proses penjadwalan dan evaluasi kebersihan dilakukan secara konvensional menggunakan lembaran kertas atau papan pengumuman yang rentan rusak, sulit diaudit, dan tidak memberikan visualisasi status kebersihan secara realtime kepada warga sekolah.
+
+Melalui aplikasi ResikKita, siswa petugas piket dapat memasukkan laporan kondisi toilet secara cepat menggunakan token akses harian terenkripsi, guru pembimbing dapat melakukan verifikasi dan koreksi data kebersihan dengan akuntabel, serta warga sekolah dapat melihat papan pemantauan kebersihan publik kapan saja.
+
+Buku panduan ini disusun secara runtut dan sistematis sebagai panduan teknis operasional bagi seluruh tingkatan pengguna dalam memanfaatkan fitur-fitur aplikasi ResikKita. Setiap tahapan dilengkapi dengan deskripsi fungsi, instruksi terstruktur, dan dokumentasi tangkapan layar antarmuka beranotasi penomoran untuk memudahkan pemahaman.
+
+Semoga Buku Panduan Pengguna ini dapat memberikan manfaat optimal dalam mendukung budaya bersih dan tertib di lingkungan SMK Wikrama Bogor.
+
+*Bogor, 30 November 2026*  
+**Ihsan Mubina (12510985)**
+
+---
+
 ## DAFTAR ISI
 
-1. **BAB I: PENDAHULUAN**
-   - 1.1 Latar Belakang & Gambaran Sistem
-   - 1.2 Tujuan & Manfaat Aplikasi
-   - 1.3 Tingkatan Pengguna (Role & Hak Akses)
-   - 1.4 Kebutuhan Perangkat Lunak & Spesifikasi Sistem
-2. **BAB II: AKSES DAN AUTENTIKASI SISTEM**
-   - 2.1 Halaman Masuk Utama (Login Guru & Staf)
-   - 2.2 Halaman Masuk Petugas Piket (Token Akses Harian)
-3. **BAB III: PANDUAN PENGGUNAAN PORTAL PETUGAS (SISWA PIKET)**
-   - 3.1 Dasbor Tugas Piket Hari Ini
-   - 3.2 Formulir Evaluasi Kondisi Toilet
-   - 3.3 Alur Khusus: Siswa Tidak Hadir (Sakit / Izin / Alpa)
-4. **BAB IV: PANDUAN PENGGUNAAN PANEL KELOLA ADMIN & GURU**
-   - 4.1 Dasbor Statistik Kebersihan Realtime
-   - 4.2 Manajemen Master Data Gedung & Toilet
-   - 4.3 Manajemen Data Siswa & Catatan Mutasi
-   - 4.4 Manajemen Master Regu Kebersihan
-   - 4.5 Penjadwalan Piket & Absensi Perorangan (1 per 1 Siswa)
-   - 4.6 Pembuatan & Pengelolaan Token Akses Harian
-   - 4.7 Rekap Riwayat Laporan & Fitur Koreksi Data
-   - 4.8 Ekspor & Impor Massal Data (Excel & CSV)
-   - 4.9 Pengaturan Profil Akun & Keamanan
-5. **BAB V: PANDUAN PORTAL MONITORING PUBLIK**
-   - 5.1 Akses Halaman Monitoring Publik Tanpa Login
-   - 5.2 Pemfilteran Gedung, Lantai, dan Status Kebersihan
-6. **BAB VI: PANDUAN PENYELESAIAN MASALAH (TROUBLESHOOTING)**
-7. **BAB VII: PENUTUP**
+* **KATA PENGANTAR**
+* **DAFTAR ISI**
+* **Aplikasi ResikKita**
+* **User / Pengguna Aplikasi**
+* **Alur Program (Flowchart)**
+* **Interface Aplikasi:**
+  * 1. Register & Autentikasi Pengguna
+  * 2. Login User (Login Staf & Login Siswa Petugas)
+  * 3. Logout Sistem
+  * 4. User Admin & Guru
+    * a. Dashboard Utama Admin & Generator Token
+    * b. Data Master Gedung
+    * c. Data Master Toilet
+    * d. Data Master Regu Kebersihan
+    * e. Data Siswa & Manajemen Mutasi
+    * f. Jadwal Piket & Absensi Perorangan (1 per 1 Siswa)
+    * g. Rekap Riwayat Laporan & Fitur Koreksi
+    * h. Profil Pengguna & Keamanan Akun
+  * 5. User Siswa Petugas (Piket)
+    * a. Dashboard Tugas Regu Hari Ini
+    * b. Formulir Inspeksi Toilet & Presensi Siswa
+  * 6. User Publik (Warga Sekolah)
+    * a. Halaman Monitoring Toilet Publik (/pantau)
+    * b. Ekspor Laporan Excel & CSV
+* **Troubleshooting (Penyelesaian Masalah)**
+* **Penutup**
 
 ---
 
-# BAB I: PENDAHULUAN
+## Aplikasi ResikKita
 
-### 1.1 Latar Belakang & Gambaran Sistem
-**ResikKita** adalah sistem informasi berbasis web yang dirancang khusus untuk memodernisasi tata kelola kebersihan lingkungan sekolah di SMK Wikrama Bogor, dengan fokus utama pada pemantauan kondisi toilet dan transparansi jadwal piket harian siswa. Sebelum adanya sistem ini, pencatatan jadwal dan evaluasi kebersihan dilakukan secara manual menggunakan papan tulis atau lembaran kertas yang rentan hilang, sulit diaudit, dan tidak memberikan informasi kondisi toilet terkini kepada warga sekolah.
+**ResikKita** adalah aplikasi berbasis web yang dirancang untuk mendukung manajemen kebersihan lingkungan sekolah secara terstruktur, transparan, dan terintegrasi di SMK Wikrama Bogor. Aplikasi ini hadir untuk menjawab tantangan tata kelola fasilitas sanitasi sekolah melalui pemantauan jadwal piket siswa, perekaman presensi kehadiran mandiri, dan pelaporan kondisi toilet secara langsung di lapangan.
 
-### 1.2 Tujuan & Manfaat Aplikasi
-* **Bagi Siswa Petugas Piket:** Mempermudah pelaporan hasil kerja kebersihan secara mobile dan mandiri tanpa perlu repot mencari lembar kertas absensi.
-* **Bagi Guru Pembimbing & Admin:** Memberikan alat kontrol terpusat untuk memantau kehadiran siswa perorangan secara adil, mendeteksi toilet yang membutuhkan tindakan perbaikan, dan mengekspor laporan berkala ke format spreadsheet.
-* **Bagi Warga Sekolah (Siswa & Guru):** Menyediakan portal monitoring publik yang dapat diakses secara terbuka untuk mengetahui toilet mana saja yang sedang bersih, sedang dibersihkan, atau sedang dalam masa perbaikan.
+Aplikasi ini mencatat seluruh alur kebersihan sekolah: mulai dari penugasan regu piket per toilet, penerbitan token harian guru, input kondisi kebersihan oleh siswa bertugas, verifikasi dan koreksi oleh guru pembimbing, hingga penyajian grafik statistik transparansi publik melalui dashboard pemantauan live.
 
-### 1.3 Tingkatan Pengguna (Role & Hak Akses)
-1. **Administrator / Guru:** Memiliki akses penuh terhadap seluruh fitur sistem, termasuk pengelolaan master data (gedung, toilet, siswa, regu), penjadwalan piket, koreksi laporan, penerbitan token, dan ekspor laporan.
-2. **Siswa Petugas Piket:** Mengakses portal inspeksi khusus menggunakan kode token harian dan nomor regu tanpa memerlukan akun username/password permanen.
-3. **Pengguna Publik (Warga Sekolah):** Mengakses halaman pemantauan status toilet umum secara *read-only* tanpa perlu melakukan login.
-
-### 1.4 Kebutuhan Perangkat Lunak & Spesifikasi Sistem
-* **Peramban Web (Browser):** Google Chrome, Mozilla Firefox, Microsoft Edge, atau Safari versi terbaru.
-* **Koneksi Jaringan:** Terhubung ke jaringan intranet sekolah atau internet publik.
-* **Perangkat:** Komputer Desktop, Laptop, Tablet, maupun Smartphone (Antarmuka *Responsive*).
+Dengan adanya ResikKita, pengelolaan kebersihan di sekolah menjadi lebih tertib, adil (bebas dari pembebanan tugas sepihak), serta terdokumentasi rapi dalam basis data yang dapat diekspor kapan saja ke format spreadsheet Excel/CSV.
 
 ---
 
-# BAB II: AKSES DAN AUTENTIKASI SISTEM
+## User / Pengguna Aplikasi
 
-### 2.1 Halaman Masuk Utama (Login Guru & Staf)
-Halaman autentikasi utama digunakan oleh staf pendidik dan admin sekolah untuk mengelola sistem.
+Aplikasi ResikKita mempunyai 4 tingkatan level pengguna (*user roles*):
 
-![Halaman Login Sistem ResikKita](assets/01_halaman_login_dan_token.jpg)
-
-**Langkah-langkah Masuk Guru/Staf:**
-1. Buka peramban web dan ketikkan alamat: `http://localhost:8000/login` (atau alamat domain resmi sekolah).
-2. Pastikan tab **Login Staf / Guru** dalam keadaan aktif.
-3. Masukkan **Username** akun Anda (contoh: `admin`).
-4. Masukkan **Kata Sandi** akun Anda.
-5. Klik tombol **Masuk ke Panel**.
-6. Sistem akan memverifikasi kredensial dan mengarahkan Anda ke Dasbor Utama Admin.
-
-### 2.2 Halaman Masuk Petugas Piket (Token Akses Harian)
-Siswa yang bertugas pada hari tersebut tidak memerlukan akun login permanen, melainkan menggunakan token harian yang diterbitkan oleh guru.
-
-**Langkah-langkah Masuk Petugas Piket:**
-1. Pada halaman login yang sama, klik tab **Login Petugas (Siswa Piket)**.
-2. Masukkan **Kode Token Harian** yang diberikan oleh guru pembimbing (contoh: `PKT-1234`).
-3. Pilih **Nomor Regu** yang sesuai dengan jadwal piket Anda (contoh: `Regu 1`).
-4. Klik tombol **Buka Tugas Regu**.
-5. Sistem memvalidasi keaktifan token pada tanggal hari ini serta jam berlakunya. Jika valid, Anda akan langsung diarahkan ke halaman pengerjaan tugas piket.
+1. **User Administrator (Admin):**  
+   Memiliki hak akses penuh untuk mengelola master data (gedung, toilet, regu, siswa), mengatur rotasi jadwal piket, menerbitkan token akses, mengoreksi laporan, mengelola akun staf, dan mengekspor seluruh data transaksi.
+2. **User Guru Piket:**  
+   Memiliki wewenang untuk menerbitkan token harian, memantau pengerjaan kebersihan seluruh toilet secara berkala, memverifikasi presensi kehadiran siswa, dan melakukan koreksi catatan kebersihan jika ditemukan ketidaksesuaian kondisi fisik di lapangan.
+3. **User Siswa Petugas (Piket):**  
+   Mengakses portal pengerjaan tugas menggunakan kode token harian aktif dan nomor regu tanpa memerlukan akun permanen, untuk melaporkan kondisi toilet yang menjadi tanggung jawabnya serta mencatat kehadiran anggota regu.
+4. **User Publik (Warga Sekolah & Tamu):**  
+   Dapat mengakses papan informasi monitoring kebersihan `/pantau` secara bebas tanpa perlu login (*read-only*) untuk mengetahui kondisi toilet terkini.
 
 ---
 
-# BAB III: PANDUAN PENGGUNAAN PORTAL PETUGAS (SISWA PIKET)
+## Alur Program (Flowchart)
 
-### 3.1 Dasbor Tugas Piket Hari Ini
-Setelah berhasil login menggunakan token, petugas piket akan melihat daftar toilet yang ditugaskan kepada regunya pada hari tersebut.
+Alur program kerja pada aplikasi ResikKita digambarkan melalui diagram alur (*flowchart*) berikut:
 
-![Dasbor Portal Petugas Piket](assets/06_portal_inspeksi_petugas.jpg)
+![Diagram Alur Program ResikKita](assets/alur_program_flowchart.png)
 
-Pada dasbor ini ditampilkan:
-* Hari piket dan minggu rotasi yang sedang aktif.
-* Lokasi gedung dan nama toilet yang menjadi tanggung jawab regu.
-* Daftar nama siswa anggota regu yang bertugas.
-* Status pengerjaan saat ini (`Belum diperiksa` atau `Selesai`).
-
-### 3.2 Formulir Evaluasi Kondisi Toilet
-Untuk mengisi laporan kebersihan, petugas menekan tombol **Periksa Toilet**.
-
-![Formulir Inspeksi Kebersihan Toilet](assets/07_verifikasi_presensi_siswa.jpg)
-
-**Langkah-langkah Pengisian Laporan:**
-1. **Identitas Siswa:** Pilih nama siswa yang sedang mengisi evaluasi dari daftar anggota regu.
-2. **Status Kehadiran:**
-   * Pilih radio button **Hadir** jika siswa masuk dan menjalankan tugas piket.
-   * Pilih radio button **Tidak Hadir** jika siswa berhalangan hadir.
-3. **Kondisi Kebersihan Toilet:**
-   * Jika Hadir, pilih salah satu kondisi:
-     - `Bersih`: Lantai kering, kloset bersih, air tersedia, dan tidak berbau.
-     - `Perlu dibersihkan`: Masih kotor atau perlu penanganan tambahan.
-     - `Rusak`: Terdapat fasilitas kran bocor, pintu rusak, atau kloset tersumbat.
-4. **Catatan Tambahan:** Tuliskan keterangan singkat kondisi fisik toilet (misalnya: *Kran bilik 2 bocor halus*).
-5. **Kirim Laporan:** Klik tombol **Simpan Laporan Kebersihan**. Laporan akan otomatis terkunci demi keamanan data dan tidak dapat dimanipulasi kembali oleh siswa.
-
-### 3.3 Alur Khusus: Siswa Tidak Hadir (Sakit / Izin / Alpa)
-Sistem ResikKita telah dilengkapi logika cerdas untuk menangani ketidakhadiran siswa:
-* Ketika opsi **Tidak Hadir** dipilih, pilihan kondisi toilet otomatis dinonaktifkan dan diset menjadi **Tidak Bertugas**.
-* Siswa tidak akan dinilai kebersihannya secara ambigu, melainkan statusnya tercatat sebagai `Tidak Bertugas (Absen)`.
-* Kolom catatan dialihkan untuk mencatat alasan ketidakhadiran siswa.
+### Penjelasan Tahapan Alur Program:
+1. **Titik Mulai (Start):** Pengguna mengakses web browser dan membuka sistem ResikKita.
+2. **Pemilihan Jalur Akses:**
+   * **Jalur Staf / Guru:** Pengguna membuka tab *Admin / Guru*, memasukkan username dan password. Sistem memverifikasi hash kata sandi (Bcrypt). Jika valid, staf masuk ke *Dashboard Utama Admin*.
+   * **Jalur Siswa Petugas:** Pengguna membuka tab *Piket Siswa*, menginputkan kode token harian dan memilih nomor regu. Sistem memvalidasi tanggal aktif dan jam berlaku token. Jika sah, siswa masuk ke *Portal Petugas Piket*.
+   * **Jalur Warga Publik:** Pengguna langsung membuka rute `/pantau` tanpa proses autentikasi untuk memantau status toilet sekolah.
+3. **Penyimpanan Transaksi Database:**
+   Seluruh input evaluasi toilet dan presensi kehadiran dikunci menggunakan transaksi database atomik (`DB::transaction()`) agar integritas data tetap konsisten tanpa risiko rekaman ganda atau data korup.
+4. **Selesai (End):** Sesi tersimpan aman dan laporan siap diakses publik serta diekspor ke format Excel/CSV.
 
 ---
 
-# BAB IV: PANDUAN PENGGUNAAN PANEL KELOLA ADMIN & GURU
+## Interface Aplikasi
 
-### 4.1 Dasbor Statistik Kebersihan Realtime
-Dasbor admin memberikan ikhtisar visual menyeluruh mengenai kondisi sanitasi sekolah pada hari ini.
-
-![Dasbor Utama Admin ResikKita](assets/02_dashboard_utama_admin.png)
-
-Fitur pada Dasbor Utama:
-* **Kartu Metrik (Ringkasan KPI):** Menampilkan total toilet, jumlah toilet bersih, toilet yang perlu pembersihan, toilet rusak, dan persentase kepatuhan piket.
-* **Tabel Riwayat Laporan Terkini:** Memantau laporan yang baru saja dikirimkan oleh siswa, lengkap dengan waktu submit dan nama petugas.
-* **Filter Tanggal:** Memungkinkan admin melihat rekaman evaluasi pada hari-hari sebelumnya.
-
-### 4.2 Manajemen Master Data Gedung & Toilet
-Admin dapat mengelola lokasi fisik sekolah melalui menu **Master Gedung** dan **Master Toilet**.
-
-![Manajemen Master Toilet](assets/04_manajemen_master_toilet.png)
-
-* **Tambah Gedung:** Memasukkan nama gedung baru (misal: *Gedung Graha Widya*, *Gedung Garuda*) dan deskripsinya.
-* **Tambah Toilet:** Menentukan nama toilet, lantai lokasi, jenis toilet (Putra, Putri, Guru), jumlah bilik, dan status toilet (`Aktif` / `Nonaktif`).
-
-### 4.3 Manajemen Data Siswa & Catatan Mutasi
-Menu **Data Siswa** digunakan untuk mendata seluruh siswa yang berpartisipasi dalam jadwal piket kebersihan.
-* Dilengkapi pencarian cepat berdasarkan NIS, Nama Lengkap, dan Rombel (Kelas).
-* Tersedia pencatatan riwayat mutasi (pindah kelas atau perubahan rombel) sehingga rekam jejak piket lama tetap terjaga.
-
-### 4.4 Manajemen Master Regu Kebersihan
-Menu **Master Regu** memungkinkan pembentukan tim piket tetap per gedung.
-
-![Manajemen Master Regu](assets/05_manajemen_master_regu.png)
-
-* Setiap regu memiliki identitas unik, keterikatan pada satu gedung utama, dan dapat ditunjuk seorang **Ketua Regu** dari unsur siswa.
-* Mempermudah distribusi pembagian tugas rotasi piket mingguan.
-
-### 4.5 Penjadwalan Piket & Absensi Perorangan (1 per 1 Siswa)
-Fitur unggulan sistem ResikKita adalah fleksibilitas penilaian presensi individu di dalam tabel jadwal piket.
-
-![Jadwal Piket dan Absensi Perorangan](assets/03_jadwal_piket_dan_absensi.png)
-
-**Karakteristik Modul Jadwal Piket:**
-* **Tampilan Perorangan:** Setiap siswa yang bertugas ditampilkan pada **baris terpisah**, meskipun mereka berada di dalam satu regu dan toilet yang sama.
-* **Absensi Mandiri:** Setiap siswa memiliki dropdown status pengerjaan (`Selesai` / `Belum diperiksa`) dan status presensi (`Hadir`, `Izin`, `Sakit`, `Tidak hadir`) dengan tombol simpan masing-masing.
-* **Pencegahan Ketidakadilan:** Guru dapat mencatat Siswa A *Hadir* dan Siswa B *Sakit* pada hari yang sama secara independen.
-
-### 4.6 Pembuatan & Pengelolaan Token Akses Harian
-Untuk menjaga keamanan data dan mencegah pengisian palsu di luar jam sekolah, guru membuat token akses harian.
-* Guru menentukan kode token unik (misal: `PKT-SENIN`).
-* Mengatur tanggal berlaku serta jam mulai dan berakhirnya akses.
-* Token dapat dinonaktifkan sewaktu-waktu dengan menekan tombol ubah status menjadi `Nonaktif`.
-
-### 4.7 Rekap Riwayat Laporan & Fitur Koreksi Data
-Guru pembimbing memiliki wewenang untuk meninjau kembali laporan pengerjaan siswa.
-* Jika ada siswa yang melaporkan kondisi toilet "Bersih" padahal saat diperiksa oleh guru masih kotor, guru dapat menekan tombol **Koreksi**.
-* Guru dapat mengubah status kebersihan riil serta menambahkan **Alasan Koreksi**. Riwayat koreksi akan mencatat nama guru pemeriksa dan waktu koreksi dilakukan.
-
-### 4.8 Ekspor & Impor Massal Data (Excel & CSV)
-Sistem menyediakan fasilitas transfer data massal untuk menghemat waktu input data:
-* **Impor Jadwal / Siswa:** Unggah berkas Excel (`.xlsx` atau `.csv`) sesuai format template untuk memasukkan ratusan jadwal sekaligus dalam hitungan detik.
-* **Ekspor Laporan:** Mengunduh rekapitulasi data kebersihan dan absensi siswa ke format spreadsheet untuk keperluan arsip laporan sekolah.
-
-### 4.9 Pengaturan Profil Akun & Keamanan
-Staf dan admin dapat memperbarui data pribadi melalui menu **Profil**.
-
-![Profil Pengguna dan Keamanan Akun](assets/09_profil_dan_keamanan_akun.png)
-
-* Memperbarui Nama Lengkap dan Username.
-* Mengunggah foto profil / avatar staf (tersimpan aman di disk publik).
-* Mengganti kata sandi akun dengan memasukkan verifikasi kata sandi lama terlebih dahulu.
+### 1. Register & Autentikasi Pengguna
+Pada sistem ResikKita, pendaftaran akun staf (*Register*) dikelola secara terpusat oleh Super Administrator melalui menu Manajemen Pengguna untuk menjamin keamanan dan mencegah pembuatan akun liar tanpa otorisasi sekolah. Siswa piket tidak memerlukan registrasi akun, melainkan menggunakan mekanisme *Token Akses Harian*.
 
 ---
 
-# BAB V: PANDUAN PORTAL MONITORING PUBLIK
+### 2. Login User
+Halaman login digunakan untuk memverifikasi hak akses pengguna ke dalam sistem. Terdapat dua antarmuka login yang terintegrasi dalam satu tampilan:
 
-### 5.1 Akses Halaman Monitoring Publik Tanpa Login
-Warga sekolah, tamu, dan penguji dapat melihat kondisi riil sanitasi sekolah secara langsung tanpa memerlukan akun.
+#### a. Halaman Login Staf / Guru
+Digunakan oleh Admin dan Guru untuk mengelola data operasional sistem.
 
-![Halaman Monitoring Toilet Publik](assets/08_monitoring_toilet_publik.jpg)
+![Halaman Login Staf](assets/annotated_01_halaman_login_staf.png)
 
-* Kunjungi alamat URL: `http://localhost:8000/pantau`
-* Halaman ini menampilkan papan status seluruh toilet di sekolah, mencakup nama gedung, lantai, status kebersihan terkini, dan regu yang sedang bertugas.
+**Langkah-langkah Login Staf:**
+* Buka web browser (disarankan Google Chrome) dan akses alamat: `http://localhost:8000/login`.
+* Klik tab **Admin / Guru** (1) untuk memastikan form staf aktif.
+* Masukkan **Username** akun Anda (2) (contoh: `admin`).
+* Masukkan **Kata Sandi** akun Anda (3) (contoh: `admin123`).
+* Klik tombol **Masuk ke Panel** (4). Sistem akan memverifikasi kredensial dan mengarahkan Anda ke Dasbor Utama Admin.
 
-### 5.2 Pemfilteran Gedung, Lantai, dan Status Kebersihan
-Pengguna dapat memfilter tampilan berdasarkan:
-* Gedung tertentu (misal: hanya melihat Gedung Graha Widya).
-* Lantai tertentu (Lantai 1, Lantai 2, Lantai 3).
-* Status tertentu (melihat toilet mana saja yang membutuhkan penanganan segera).
+#### b. Halaman Login Petugas (Siswa Piket)
+Digunakan oleh siswa yang bertugas piket hari ini menggunakan kode token harian.
+
+![Halaman Login Petugas Siswa](assets/annotated_02_halaman_login_petugas.png)
+
+**Langkah-langkah Login Siswa:**
+* Klik tab **Piket Siswa** (1).
+* Masukkan **Kode Token Harian** (2) yang diberikan guru pembimbing (contoh: `PKT-SENIN`).
+* Pilih **Nomor Regu** (3) yang sesuai dengan regu piket Anda (contoh: `Regu 1`).
+* Klik tombol **Buka Tugas Regu** (4). Sistem memvalidasi status token dan membuka portal tugas hari ini.
 
 ---
 
-# BAB VI: PANDUAN PENYELESAIAN MASALAH (TROUBLESHOOTING)
+### 3. Logout Sistem
+Untuk keluar dari sesi sistem secara aman dan meregenerasi token CSRF:
+* Klik tombol profil di pojok kanan atas layar navigasi.
+* Pilih opsi **Keluar (Logout)**. Sesi akan dihancurkan seketika dan browser diarahkan kembali ke halaman login.
 
-| Masalah yang Sering Muncul | Kemungkinan Penyebab | Langkah Solusi |
+---
+
+### 4. User Admin & Guru
+
+Halaman Admin dan Guru digunakan untuk mengelola seluruh data master dan operasional kebersihan sekolah:
+
+#### a. Dashboard Utama Admin & Generator Token
+Menyajikan ikhtisar kondisi sanitasi sekolah secara komprehensif pada hari ini.
+
+![Dashboard Utama Admin](assets/annotated_03_dashboard_utama_admin.png)
+
+* **Kartu Ringkasan Metrik (1):** Menampilkan total toilet terdaftar, jumlah toilet berstatus bersih, perlu tindakan pembersihan, toilet rusak, dan persentase kepatuhan piket.
+* **Generator Token Harian (2):** Tombol dan form cepat untuk menerbitkan kode token akses harian baru bagi siswa piket.
+* **Tabel Riwayat Laporan Terkini (3):** Memantau laporan kebersihan yang baru saja dikirimkan oleh siswa secara langsung.
+
+---
+
+#### b. Data Master Gedung
+Digunakan untuk mendata nama-nama gedung fisik sekolah di SMK Wikrama Bogor.
+
+![Manajemen Master Gedung](assets/annotated_04_manajemen_master_gedung.png)
+
+* **Tombol Tambah Gedung (1):** Klik untuk membuka modal input nama gedung baru beserta deskripsinya.
+* **Tombol Unduh Template & Import Massal (2):** Digunakan untuk mengunduh format berkas CSV dan mengunggah puluhan data gedung sekaligus.
+* **Tabel Daftar Gedung (3):** Menampilkan seluruh gedung yang terdaftar beserta relasi jumlah toilet di dalamnya.
+* **Tombol Aksi Edit & Hapus (4):** Digunakan untuk mengubah informasi gedung atau menghapus gedung yang belum memiliki data toilet terkait.
+
+---
+
+#### c. Data Master Toilet
+Digunakan untuk mengelola unit toilet di setiap gedung dan lantai.
+
+![Manajemen Master Toilet](assets/annotated_05_manajemen_master_toilet.png)
+
+* **Tombol Tambah Toilet (1):** Klik untuk menambahkan toilet baru (menentukan nama toilet, lantai, jenis toilet, dan kapasitas bilik).
+* **Filter Gedung (2):** Mempermudah penyaringan data toilet berdasarkan lokasi gedung tertentu.
+* **Tabel Rincian Toilet (3):** Menampilkan detail unit toilet, lantai, peruntukan (Laki-laki/Perempuan/Guru), dan status operasional.
+* **Aksi Edit & Hapus (4):** Memperbarui parameter toilet atau menonaktifkan status toilet yang sedang dalam renovasi.
+
+---
+
+#### d. Data Master Regu Kebersihan
+Digunakan untuk mengelompokkan siswa ke dalam tim piket per gedung.
+
+![Manajemen Master Regu](assets/annotated_06_manajemen_master_regu.png)
+
+* **Tombol Tambah Regu (1):** Klik untuk membuat regu baru, menetapkan gedung penugasan, dan memilih Ketua Regu dari siswa.
+* **Tabel Data Regu (2):** Menampilkan nomor regu, lokasi gedung binaan, dan nama ketua siswa penanggung jawab.
+* **Aksi Kelola Regu (3):** Mengubah pembagian gedung regu atau memperbarui ketua regu.
+
+---
+
+#### e. Data Siswa & Manajemen Mutasi
+Digunakan untuk mengelola direktori siswa dan mencatat mutasi/kelulusan secara aman.
+
+![Manajemen Data Siswa](assets/annotated_07_manajemen_data_siswa.png)
+
+* **Tombol Tambah & Import Siswa (1):** Menambahkan data siswa satu per satu atau import massal via file spreadsheet CSV/Excel.
+* **Pencarian Cepat (2):** Mencari data siswa berdasarkan NIS atau Nama Lengkap secara realtime.
+* **Filter Rombel (3):** Menyaring siswa berdasarkan kelas/rombel (contoh: `PPLG XI-3`).
+* **Tombol Mutasi Siswa (4):** Mengarsipkan siswa yang pindah atau lulus tanpa menghapus riwayat piket masa lalu (*soft-mutation*).
+
+---
+
+#### f. Jadwal Piket & Absensi Perorangan (1 per 1 Siswa)
+Fitur unggulan untuk mengatur penugasan piket dan absensi siswa secara adil dan terpisah.
+
+![Jadwal Piket dan Absensi Perorangan](assets/annotated_08_jadwal_piket_dan_absensi.png)
+
+* **Filter Hari & Minggu (1):** Memilih hari penugasan (Senin–Minggu) dan rotasi minggu (Minggu 1–4).
+* **Tombol Tambah Jadwal (2):** Menetapkan penugasan toilet baru untuk regu dan anggota siswa tertentu.
+* **Baris Siswa Terpisah (3):** Setiap siswa ditampilkan pada baris tersendiri agar penilaian kebersihan dan kehadiran bersifat objektif.
+* **Selector Presensi & Tombol Simpan (4):** Dropdown untuk mencatat status presensi (*Hadir*, *Izin*, *Sakit*, *Alpa*) perorangan dengan tombol simpan langsung.
+
+---
+
+#### g. Rekap Riwayat Laporan & Fitur Koreksi
+Memfasilitasi audit dan verifikasi silang terhadap laporan pengerjaan siswa.
+
+![Rekap Riwayat Laporan dan Koreksi](assets/annotated_09_rekap_riwayat_dan_koreksi.png)
+
+* **Filter Tanggal (1):** Menentukan rentang tanggal laporan yang ingin ditinjau.
+* **Tabel Evaluasi Toilet (2):** Memuat tanggal pengerjaan, nama toilet, pelapor, dan status kebersihan yang dilaporkan siswa.
+* **Tombol Koreksi Guru (3):** Digunakan guru untuk mengoreksi laporan siswa yang tidak sesuai dengan kondisi lapangan nyata disertai catatan alasan koreksi.
+
+---
+
+#### h. Profil Pengguna & Keamanan Akun
+Memungkinkan pengguna staf memperbarui informasi profil dan sandi akun.
+
+![Profil Pengguna dan Keamanan Akun](assets/annotated_10_profil_dan_keamanan_akun.png)
+
+* **Unggah Foto Profil (1):** Mengunggah foto formal staf sebagai avatar akun sistem.
+* **Ubah Identitas Akun (2):** Mengubah nama lengkap dan username staf.
+* **Ganti Kata Sandi (3):** Memperbarui password akun dengan verifikasi sandi lama terlebih dahulu demi keamanan data.
+
+---
+
+### 5. User Siswa Petugas (Piket)
+
+#### a. Dashboard Tugas Regu Hari Ini
+Setelah login menggunakan token, petugas melihat tugas kebersihan toilet yang menjadi tanggung jawabnya.
+
+![Dashboard Tugas Petugas Hari Ini](assets/annotated_11_portal_petugas_hari_ini.png)
+
+* **Status Token & Regu (1):** Menampilkan konfirmasi keaktifan token harian dan nomor regu yang sedang bertugas.
+* **Kartu Toilet Ditugaskan (2):** Rincian toilet yang harus diperiksa dan dibersihkan pada hari ini.
+* **Daftar Petugas Bertugas (3):** Menampilkan nama-nama anggota regu yang dijadwalkan hadir.
+* **Tombol Periksa Toilet (4):** Klik untuk membuka formulir inspeksi kondisi toilet dan presensi kehadiran.
+
+---
+
+#### b. Formulir Inspeksi Toilet & Presensi Siswa
+Digunakan untuk memasukkan laporan kebersihan dan verifikasi kehadiran secara serempak.
+
+![Formulir Inspeksi Toilet](assets/annotated_12_formulir_inspeksi_toilet.png)
+
+* **Pilihan Siswa Pemeriksa (1):** Memilih nama siswa yang sedang mengisi evaluasi dari dropdown anggota regu.
+* **Status Presensi Siswa (2):** Memilih opsi kehadiran (*Hadir*, *Izin*, *Sakit*, *Alpa*).
+* **Kondisi Kebersihan Toilet (3):** Menentukan kondisi toilet (*Bersih*, *Perlu Tindakan*, atau *Rusak*).
+* **Catatan Lapangan (4):** Menuliskan keterangan tambahan kondisi fisik (contoh: *Kran bilik 2 bocor halus*).
+* **Tombol Simpan Laporan (5):** Menyimpan evaluasi secara atomik ke database. Laporan otomatis terkunci untuk mencegah manipulasi lanjutan.
+
+---
+
+### 6. User Publik (Warga Sekolah)
+
+#### a. Halaman Monitoring Toilet Publik (/pantau)
+Dapat diakses oleh seluruh warga sekolah dan tamu tanpa memerlukan login di URL: `http://localhost:8000/pantau`.
+
+![Monitoring Toilet Publik](assets/annotated_13_monitoring_toilet_publik.png)
+
+* **Papan Judul Pemantauan (1):** Judul informasi resmi monitoring sanitasi sekolah SMK Wikrama Bogor.
+* **Statistik Kebersihan Realtime (2):** Diagram persentase kondisi toilet bersih vs perlu tindakan.
+* **Grid Status Toilet (3):** Kartu status seluruh unit toilet per gedung dan lantai secara transparan.
+* **Tombol Ekspor Laporan (4):** Tombol untuk mengunduh seluruh rekap riwayat evaluasi ke format spreadsheet Excel/CSV.
+
+---
+
+## Troubleshooting (Penyelesaian Masalah)
+
+| Kendala yang Terjadi | Kemungkinan Penyebab | Tindakan Solusi |
 | :--- | :--- | :--- |
-| **Token Tidak Ditemukan / Kedaluwarsa** | Siswa salah mengetikkan kode token atau jam berlaku token telah lewat. | Pastikan penulisan huruf besar/kecil sesuai dan hubungi guru pembimbing untuk memastikan jam aktif token. |
-| **Tidak Bisa Menyimpan Laporan Petugas** | Siswa belum memilih status kehadiran atau jaringan terputus. | Pastikan radio button Hadir/Tidak Hadir telah dipilih, periksa koneksi Wi-Fi/data, lalu tekan tombol simpan kembali. |
-| **Data Excel Gagal Diimpor** | Format kolom Excel tidak sesuai atau terdapat nama gedung yang belum terdaftar di sistem. | Daftarkan master gedung dan master toilet terlebih dahulu di sistem sebelum mengimpor jadwal piket siswa. |
-| **Lupa Kata Sandi Akun Staf** | Pengguna lupa password akun login guru. | Hubungi Super Administrator sekolah untuk melakukan reset password akun melalui menu manajemen pengguna. |
+| **Kode Token Ditolak / Tidak Ditemukan** | Siswa salah mengetikkan karakter token atau jam berlaku token telah terlewat. | Pastikan format huruf kapital tepat (contoh: `PKT-SENIN`) dan tanyakan jam aktif token kepada guru pembimbing. |
+| **Tidak Bisa Menyimpan Evaluasi Toilet** | Siswa belum memilih status kehadiran atau jaringan lokal terputus. | Pastikan opsi kehadiran dan kondisi toilet sudah dicentang, periksa sinyal Wi-Fi, lalu tekan simpan kembali. |
+| **Gedung Tidak Bisa Dihapus** | Gedung masih memiliki unit toilet aktif yang terdaftar di dalamnya. | Hapus atau pindahkan unit-unit toilet pada gedung terkait terlebih dahulu (*foreign key restriction*). |
+| **Gagal Mengimpor Berkas CSV** | Format header CSV tidak sesuai template atau terdapat karakter koma yang salah. | Gunakan fitur "Unduh Template Resmi" pada menu terkait dan pastikan pengisian sesuai contoh kolom. |
+| **Lupa Password Akun Staf** | Staf lupa kata sandi akun login. | Hubungi Super Administrator sekolah untuk melakukan reset password melalui menu Manajemen Pengguna. |
 
 ---
 
-# BAB VII: PENUTUP
+## Penutup
 
-Aplikasi **ResikKita** dirancang untuk menciptakan budaya kebersihan sekolah yang transparan, akuntabel, dan berbasis teknologi digital. Dengan mengikuti panduan pengguna ini, diharapkan seluruh pemangku kepentingan—mulai dari siswa petugas piket, staf pendidik, hingga pihak manajemen sekolah—dapat mengoperasikan aplikasi dengan optimal guna mewujudkan lingkungan belajar yang sehat, nyaman, dan higienis.
+Buku Panduan Pengguna (**Manual Book**) aplikasi **ResikKita** ini disusun sebagai standarisasi operasional dalam pemanfaatan teknologi informasi untuk pemantauan fasilitas kebersihan di lingkungan SMK Wikrama Bogor. Diharapkan seluruh pemangku kepentingan dapat mengoperasikan sistem dengan mudah, tertib, dan optimal demi mewujudkan lingkungan belajar yang sehat, higienis, dan nyaman bagi seluruh warga sekolah.
 
-*Dibuat dengan penuh dedikasi untuk SMK Wikrama Bogor — Tahun Ajaran 2026/2027.*
+*Dibuat untuk SMK Wikrama Bogor — Penilaian Sumatif Akhir Semester (PSAS) RPL 2026/2027.*
