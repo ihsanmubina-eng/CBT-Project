@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\DetailJadwal;
 use App\Models\JadwalPiket;
 use App\Models\MasterGedung;
+use App\Models\MasterRegu;
 use App\Models\MasterToilet;
 use App\Models\Siswa;
 use App\Models\TokenAkses;
@@ -98,9 +99,7 @@ class ExampleTest extends TestCase
         $this->assertDatabaseHas('histori_pengerjaan', [
             'jadwal_id' => $schedule->id,
             'token_id' => $token->id,
-            'toilet_id' => $toilet->id,
             'pelapor_id' => $student->id,
-            'status_kehadiran' => 'Hadir',
             'status_kebersihan' => 'Bersih',
             'status_kunci' => 'Terkunci',
         ]);
@@ -130,8 +129,9 @@ class ExampleTest extends TestCase
         ]);
         $rian = Siswa::create(['nis' => '001', 'nama_lengkap' => 'Rian Hidayat', 'rombel' => 'XI PPLG 1']);
         $siti = Siswa::create(['nis' => '002', 'nama_lengkap' => 'Siti Aminah', 'rombel' => 'XI PPLG 1']);
+        $regu4 = MasterRegu::firstOrCreate(['nama_regu' => 'Regu 4'], ['gedung_id' => $building->id]);
         $oldSchedule = JadwalPiket::create([
-            'hari' => 'Jumat', 'minggu_ke' => 4, 'nama_regu' => 4,
+            'hari' => 'Jumat', 'minggu_ke' => 4, 'regu_id' => $regu4->id,
             'toilet_id' => $toiletMan->id, 'status_jadwal' => 'Aktif',
         ]);
 
@@ -148,7 +148,8 @@ class ExampleTest extends TestCase
 
         $this->assertDatabaseCount('jadwal_piket', 3);
         $this->assertDatabaseHas('jadwal_piket', ['id' => $oldSchedule->id, 'status_jadwal' => 'Arsip']);
-        $this->assertDatabaseHas('jadwal_piket', ['nama_regu' => 2, 'toilet_id' => $toiletWoman->id, 'status_jadwal' => 'Aktif']);
+        $regu2 = MasterRegu::where('nama_regu', 'Regu 2')->first();
+        $this->assertDatabaseHas('jadwal_piket', ['regu_id' => $regu2->id, 'toilet_id' => $toiletWoman->id, 'status_jadwal' => 'Aktif']);
         $this->assertDatabaseHas('detail_jadwal', ['siswa_id' => $rian->id]);
         $this->assertDatabaseHas('detail_jadwal', ['siswa_id' => $siti->id]);
     }
@@ -162,8 +163,9 @@ class ExampleTest extends TestCase
             'jenis_toilet' => 'Pria', 'jumlah_bilik' => 4, 'status_toilet' => 'Aktif',
         ]);
         Siswa::create(['nis' => '001', 'nama_lengkap' => 'Rian Hidayat', 'rombel' => 'XI PPLG 1']);
+        $regu4 = MasterRegu::firstOrCreate(['nama_regu' => 'Regu 4'], ['gedung_id' => $building->id]);
         $oldSchedule = JadwalPiket::create([
-            'hari' => 'Jumat', 'minggu_ke' => 4, 'nama_regu' => 4,
+            'hari' => 'Jumat', 'minggu_ke' => 4, 'regu_id' => $regu4->id,
             'toilet_id' => $toilet->id, 'status_jadwal' => 'Aktif',
         ]);
 
@@ -291,8 +293,9 @@ class ExampleTest extends TestCase
             'nis' => str_pad((string) $team, 3, '0', STR_PAD_LEFT),
             'nama_lengkap' => 'Siswa Regu '.$team, 'rombel' => 'XI PPLG 1',
         ]);
+        $regu = \App\Models\MasterRegu::firstOrCreate(['nama_regu' => 'Regu '.$team], ['gedung_id' => $building->id]);
         $schedule = JadwalPiket::create([
-            'hari' => $this->todayName(), 'minggu_ke' => 1, 'nama_regu' => $team,
+            'hari' => $this->todayName(), 'minggu_ke' => 1, 'regu_id' => $regu->id,
             'toilet_id' => $toilet->id, 'status_jadwal' => 'Aktif',
         ]);
         DetailJadwal::create(['jadwal_id' => $schedule->id, 'siswa_id' => $student->id, 'status_penugasan' => 'Aktif']);

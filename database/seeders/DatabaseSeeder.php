@@ -105,7 +105,6 @@ class DatabaseSeeder extends Seeder
             $j1 = JadwalPiket::firstOrCreate([
                 'hari' => $day,
                 'minggu_ke' => 1,
-                'nama_regu' => 1,
                 'regu_id' => $regu1->id,
                 'toilet_id' => $toiletModels[0]->id,
             ], ['status_jadwal' => 'Aktif']);
@@ -115,7 +114,6 @@ class DatabaseSeeder extends Seeder
             $j2 = JadwalPiket::firstOrCreate([
                 'hari' => $day,
                 'minggu_ke' => 1,
-                'nama_regu' => 1,
                 'regu_id' => $regu1->id,
                 'toilet_id' => $toiletModels[1]->id,
             ], ['status_jadwal' => 'Aktif']);
@@ -125,7 +123,6 @@ class DatabaseSeeder extends Seeder
             $j3 = JadwalPiket::firstOrCreate([
                 'hari' => $day,
                 'minggu_ke' => 1,
-                'nama_regu' => 1,
                 'regu_id' => $regu1->id,
                 'toilet_id' => $toiletModels[2]->id,
             ], ['status_jadwal' => 'Aktif']);
@@ -136,7 +133,6 @@ class DatabaseSeeder extends Seeder
             $j4 = JadwalPiket::firstOrCreate([
                 'hari' => $day,
                 'minggu_ke' => 1,
-                'nama_regu' => 2,
                 'regu_id' => $regu2->id,
                 'toilet_id' => $toiletModels[3]->id,
             ], ['status_jadwal' => 'Aktif']);

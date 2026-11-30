@@ -56,7 +56,6 @@ class PetugasWorkflowTest extends TestCase
         $sch1 = JadwalPiket::create([
             'hari' => $dayName,
             'minggu_ke' => 1,
-            'nama_regu' => 1,
             'regu_id' => $regu->id,
             'toilet_id' => $t1->id,
             'status_jadwal' => 'Aktif',
@@ -68,7 +67,6 @@ class PetugasWorkflowTest extends TestCase
         $sch2 = JadwalPiket::create([
             'hari' => $dayName,
             'minggu_ke' => 1,
-            'nama_regu' => 1,
             'regu_id' => $regu->id,
             'toilet_id' => $t2->id,
             'status_jadwal' => 'Aktif',
@@ -123,14 +121,14 @@ class PetugasWorkflowTest extends TestCase
             'catatan' => 'Siswa 1 selesai menyapu dan mengepel.',
         ])->assertRedirect(route('petugas.dashboard', ['schedule_id' => $sch1->id]));
 
+        $detail1 = DetailJadwal::where('jadwal_id', $sch1->id)->where('siswa_id', $s1->id)->first();
         $this->assertDatabaseHas('histori_pengerjaan', [
             'jadwal_id' => $sch1->id,
             'pelapor_id' => $s1->id,
-            'status_kehadiran' => 'Hadir',
             'status_kebersihan' => 'Bersih',
         ]);
         $this->assertDatabaseHas('kehadiran_siswa', [
-            'siswa_id' => $s1->id,
+            'detail_jadwal_id' => $detail1->id,
             'status_kehadiran' => 'Hadir',
         ]);
 
@@ -158,21 +156,21 @@ class PetugasWorkflowTest extends TestCase
             'catatan' => 'Siswa sakit tidak masuk.',
         ])->assertRedirect(route('petugas.dashboard', ['schedule_id' => $sch1->id]));
 
+        $detail2 = DetailJadwal::where('jadwal_id', $sch1->id)->where('siswa_id', $s2->id)->first();
         $this->assertDatabaseHas('histori_pengerjaan', [
             'jadwal_id' => $sch1->id,
             'pelapor_id' => $s2->id,
-            'status_kehadiran' => 'Tidak Hadir',
-            'status_kebersihan' => 'Perlu dibersihkan',
+            'status_kebersihan' => 'Tidak Bertugas',
         ]);
         $this->assertDatabaseHas('kehadiran_siswa', [
-            'siswa_id' => $s2->id,
+            'detail_jadwal_id' => $detail2->id,
             'status_kehadiran' => 'Tidak Hadir',
         ]);
 
         // Toilet 1 sekarang sudah lengkap (2/2 Siswa selesai)
         $dashAfterT1 = $this->get(route('petugas.dashboard', ['schedule_id' => $sch1->id]));
         $dashAfterT1->assertOk()
-            ->assertSee('Toilet ini sudah lengkap diperiksa (2/2 Siswa).')
+            ->assertSee('Pemeriksaan selesai (2/2 Siswa).')
             ->assertSee('1 / 2 Toilet Selesai');
     }
 

@@ -19,14 +19,19 @@ class JadwalPiket extends Model
 {
     protected $table = 'jadwal_piket';
 
-    protected $fillable = ['hari', 'minggu_ke', 'regu_id', 'nama_regu', 'toilet_id', 'status_jadwal'];
+    protected $fillable = ['hari', 'minggu_ke', 'regu_id', 'toilet_id', 'status_jadwal'];
 
     protected function casts(): array
     {
-        return ['minggu_ke' => 'integer', 'nama_regu' => 'integer', 'regu_id' => 'integer'];
+        return ['minggu_ke' => 'integer', 'regu_id' => 'integer'];
     }
 
     public function team(): BelongsTo
+    {
+        return $this->belongsTo(MasterRegu::class, 'regu_id');
+    }
+
+    public function regu(): BelongsTo
     {
         return $this->belongsTo(MasterRegu::class, 'regu_id');
     }
@@ -39,7 +44,7 @@ class JadwalPiket extends Model
     public function students(): BelongsToMany
     {
         return $this->belongsToMany(Siswa::class, 'detail_jadwal', 'jadwal_id', 'siswa_id')
-            ->withPivot('status_penugasan')
+            ->withPivot('id', 'status_penugasan')
             ->withTimestamps();
     }
 
@@ -50,7 +55,7 @@ class JadwalPiket extends Model
 
     public function attendances(): HasManyThrough
     {
-        return $this->hasManyThrough(KehadiranSiswa::class, DetailJadwal::class, 'jadwal_id', 'siswa_id', 'id', 'siswa_id');
+        return $this->hasManyThrough(KehadiranSiswa::class, DetailJadwal::class, 'jadwal_id', 'detail_jadwal_id');
     }
 
     public function report(): HasOne
@@ -61,5 +66,13 @@ class JadwalPiket extends Model
     public function reports(): HasMany
     {
         return $this->hasMany(HistoriPengerjaan::class, 'jadwal_id');
+    }
+
+    /**
+     * Accessor nama_regu untuk kompatibilitas tampilan
+     */
+    public function getNamaReguAttribute(): string
+    {
+        return $this->team ? $this->team->nama_regu : ($this->regu_id ? "Regu {$this->regu_id}" : '-');
     }
 }

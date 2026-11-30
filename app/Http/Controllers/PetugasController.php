@@ -38,17 +38,14 @@ class PetugasController extends Controller
             ->orWhere('nama_regu', "Regu {$team}")
             ->first();
 
+        $reguIds = array_values(array_filter(array_unique([$team, $regu?->id])));
+
         // Ambil semua penugasan toilet untuk regu ini pada hari & minggu berjalan
-        $schedules = JadwalPiket::with(['toilet.building', 'students', 'details', 'reports.reporter', 'team'])
+        $schedules = JadwalPiket::with(['toilet.building', 'students', 'details.attendance', 'reports.reporter', 'team'])
             ->where('status_jadwal', 'Aktif')
             ->where('hari', $day)
             ->where('minggu_ke', $token->minggu_ke)
-            ->where(function ($q) use ($team, $regu) {
-                $q->where('nama_regu', $team);
-                if ($regu) {
-                    $q->orWhere('regu_id', $regu->id);
-                }
-            })
+            ->whereIn('regu_id', $reguIds)
             ->get();
 
         if ($schedules->isEmpty()) {
@@ -126,7 +123,10 @@ class PetugasController extends Controller
 
         $schedule = JadwalPiket::with(['toilet.building', 'students', 'reports'])->findOrFail($scheduleId);
 
-        abort_unless($schedule->nama_regu === $team || ($regu && $schedule->regu_id === $regu->id), 403, 'Jadwal ini bukan milik regu Anda.');
+        $isTeamMatch = ($schedule->regu_id === $team)
+            || ($regu && $schedule->regu_id === $regu->id)
+            || ($schedule->regu && $schedule->regu->nama_regu === "Regu {$team}");
+        abort_unless($isTeamMatch, 403, 'Jadwal ini bukan milik regu Anda.');
         abort_unless($schedule->students->contains('id', $studentId), 404, 'Siswa tidak terdaftar di toilet ini.');
 
         // Cek jika siswa sudah mengisi laporan
@@ -192,22 +192,24 @@ class PetugasController extends Controller
                 'tanggal' => today(),
                 'jadwal_id' => $schedule->id,
                 'token_id' => $token->id,
-                'toilet_id' => $schedule->toilet_id,
                 'pelapor_id' => $studentId,
-                'status_kehadiran' => $input['status_kehadiran'],
                 'status_kebersihan' => $input['status_kebersihan'],
                 'catatan' => $input['catatan'] ?? null,
                 'status_kunci' => 'Terkunci',
             ]);
 
-            DetailJadwal::where('jadwal_id', $schedule->id)
+            $detail = DetailJadwal::where('jadwal_id', $schedule->id)
                 ->where('siswa_id', $studentId)
-                ->update(['status_penugasan' => $input['status_kehadiran'] === 'Hadir' ? 'Selesai' : 'Tidak Hadir']);
+                ->first();
 
-            KehadiranSiswa::updateOrCreate(
-                ['tanggal' => today(), 'siswa_id' => $studentId],
-                ['status_kehadiran' => $input['status_kehadiran']],
-            );
+            if ($detail) {
+                $detail->update(['status_penugasan' => $input['status_kehadiran'] === 'Hadir' ? 'Selesai' : 'Tidak Hadir']);
+
+                KehadiranSiswa::updateOrCreate(
+                    ['tanggal' => today(), 'detail_jadwal_id' => $detail->id],
+                    ['status_kehadiran' => $input['status_kehadiran']],
+                );
+            }
         });
 
         $student = Siswa::find($studentId);

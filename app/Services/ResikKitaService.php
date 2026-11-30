@@ -6,6 +6,7 @@ use App\Models\DetailJadwal;
 use App\Models\HistoriPengerjaan;
 use App\Models\JadwalPiket;
 use App\Models\KehadiranSiswa;
+use App\Models\MasterRegu;
 use App\Models\MasterToilet;
 use App\Models\Siswa;
 use App\Models\TokenAkses;
@@ -86,11 +87,14 @@ class ResikKitaService
      */
     public function activeScheduleForTeam(TokenAkses $token, int $team): ?JadwalPiket
     {
-        return JadwalPiket::with(['toilet.building', 'students', 'details', 'report'])
+        $regu = MasterRegu::find($team) ?? MasterRegu::where('nama_regu', "Regu {$team}")->first();
+        $reguIds = array_values(array_filter(array_unique([$team, $regu?->id])));
+
+        return JadwalPiket::with(['toilet.building', 'students', 'details', 'report', 'team'])
             ->where('status_jadwal', 'Aktif')
             ->where('hari', $this->indonesianDay(today()->dayOfWeekIso))
             ->where('minggu_ke', $token->minggu_ke)
-            ->where('nama_regu', $team)
+            ->whereIn('regu_id', $reguIds)
             ->latest('id')
             ->first();
     }
@@ -100,10 +104,11 @@ class ResikKitaService
      */
     public function formatSchedule(JadwalPiket $schedule): array
     {
-        $schedule->loadMissing(['toilet.building', 'students', 'details', 'report']);
+        $schedule->loadMissing(['toilet.building', 'students', 'details', 'report', 'team']);
         $students = $schedule->students;
-        $attendance = $students->first()
-            ? KehadiranSiswa::whereDate('tanggal', today())->where('siswa_id', $students->first()->id)->value('status_kehadiran')
+        $firstDetail = $schedule->details->first();
+        $attendance = $firstDetail
+            ? KehadiranSiswa::whereDate('tanggal', today())->where('detail_jadwal_id', $firstDetail->id)->value('status_kehadiran')
             : null;
         $complete = $schedule->report !== null || (
             $schedule->details->isNotEmpty() &&
@@ -131,7 +136,7 @@ class ResikKitaService
     {
         $items = [];
         foreach ($schedules as $schedule) {
-            $schedule->loadMissing(['toilet.building', 'students', 'details', 'report']);
+            $schedule->loadMissing(['toilet.building', 'students', 'details', 'report', 'team']);
             $buildingName = $schedule->toilet?->building?->nama_gedung ?? '-';
             $roomName = $schedule->toilet ? $schedule->toilet->nama_toilet.' ('.$schedule->toilet->lantai.')' : '-';
 
@@ -156,9 +161,11 @@ class ResikKitaService
 
             foreach ($schedule->students as $student) {
                 $detail = $schedule->details->firstWhere('siswa_id', $student->id);
-                $attendance = KehadiranSiswa::whereDate('tanggal', today())
-                    ->where('siswa_id', $student->id)
-                    ->value('status_kehadiran');
+                $attendance = $detail
+                    ? KehadiranSiswa::whereDate('tanggal', today())
+                        ->where('detail_jadwal_id', $detail->id)
+                        ->value('status_kehadiran')
+                    : null;
 
                 $items[] = [
                     'id' => $schedule->id,
@@ -242,13 +249,13 @@ class ResikKitaService
      */
     public function formatReport(HistoriPengerjaan $report): array
     {
-        $report->loadMissing(['schedule.toilet.building', 'toilet.building', 'reporter']);
+        $report->loadMissing(['schedule.toilet.building', 'schedule.team', 'reporter']);
 
         return [
             'id' => $report->id,
-            'team' => $report->schedule->nama_regu ?? ($report->schedule->regu_id ?? '-'),
-            'building' => $report->toilet->building->nama_gedung ?? ($report->schedule->toilet->building->nama_gedung ?? '-'),
-            'room' => $report->toilet->nama_toilet ?? ($report->schedule->toilet->nama_toilet ?? '-'),
+            'team' => $report->schedule?->nama_regu ?? ($report->schedule?->regu_id ? "Regu {$report->schedule->regu_id}" : '-'),
+            'building' => $report->schedule?->toilet?->building?->nama_gedung ?? ($report->toilet?->building?->nama_gedung ?? '-'),
+            'room' => $report->schedule?->toilet?->nama_toilet ?? ($report->toilet?->nama_toilet ?? '-'),
             'student_name' => $report->reporter?->nama_lengkap ?? 'Petugas Regu',
             'nis' => $report->reporter?->nis ?? '',
             'rombel' => $report->reporter?->rombel ?? '',

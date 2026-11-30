@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\JadwalPiket;
 use App\Models\KehadiranSiswa;
 use App\Models\MasterGedung;
+use App\Models\MasterRegu;
 use App\Services\ResikKitaService;
 use App\Services\SpreadsheetService;
 use Illuminate\Http\RedirectResponse;
@@ -25,10 +26,10 @@ class ScheduleController extends Controller
     {
         $allowedDays = $this->service->allowedDays();
         $rawSchedules = JadwalPiket::where('status_jadwal', 'Aktif')
-            ->with(['toilet.building', 'students', 'details', 'report'])
+            ->with(['toilet.building', 'students', 'details', 'report', 'team'])
             ->orderByRaw("CASE hari WHEN 'Senin' THEN 1 WHEN 'Selasa' THEN 2 WHEN 'Rabu' THEN 3 WHEN 'Kamis' THEN 4 WHEN 'Jumat' THEN 5 WHEN 'Sabtu' THEN 6 WHEN 'Minggu' THEN 7 ELSE 8 END")
             ->orderBy('minggu_ke')
-            ->orderBy('nama_regu')
+            ->orderBy('regu_id')
             ->get();
 
         $schedules = $this->service->formatScheduleItems($rawSchedules);
@@ -69,16 +70,26 @@ class ScheduleController extends Controller
             return back()->withErrors(['students' => 'Ada siswa yang belum terdaftar di Data Siswa. Impor roster siswa dahulu.'])->withInput();
         }
 
+        $reguInput = (int) $input['team'];
+        $regu = MasterRegu::find($reguInput) ?? MasterRegu::where('nama_regu', "Regu {$reguInput}")->first();
+        if (! $regu) {
+            $regu = MasterRegu::create([
+                'nama_regu' => "Regu {$reguInput}",
+                'gedung_id' => $toilet->gedung_id,
+            ]);
+        }
+        $targetReguId = $regu->id;
+
         if (JadwalPiket::where('hari', $input['day'])->where('minggu_ke', $input['week'])
-            ->where('nama_regu', $input['team'])->where('status_jadwal', 'Aktif')->exists()) {
+            ->where('regu_id', $targetReguId)->where('status_jadwal', 'Aktif')->exists()) {
             return back()->withErrors(['team' => 'Regu ini sudah memiliki jadwal aktif pada hari dan minggu tersebut.'])->withInput();
         }
 
-        DB::transaction(function () use ($input, $toilet, $students): void {
+        DB::transaction(function () use ($input, $toilet, $students, $targetReguId): void {
             $schedule = JadwalPiket::create([
                 'hari' => $input['day'],
                 'minggu_ke' => $input['week'],
-                'nama_regu' => $input['team'],
+                'regu_id' => $targetReguId,
                 'toilet_id' => $toilet->id,
                 'status_jadwal' => 'Aktif',
             ]);
@@ -168,10 +179,20 @@ class ScheduleController extends Controller
         DB::transaction(function () use ($rows): void {
             JadwalPiket::where('status_jadwal', 'Aktif')->update(['status_jadwal' => 'Arsip']);
             foreach ($rows as $row) {
+                $teamInput = (int) $row['schedule']['team'];
+                $regu = MasterRegu::find($teamInput) ?? MasterRegu::where('nama_regu', "Regu {$teamInput}")->first();
+                if (! $regu) {
+                    $regu = MasterRegu::create([
+                        'nama_regu' => "Regu {$teamInput}",
+                        'gedung_id' => $row['toilet']->gedung_id,
+                    ]);
+                }
+                $targetReguId = $regu->id;
+
                 $schedule = JadwalPiket::create([
                     'hari' => $row['schedule']['day'],
                     'minggu_ke' => $row['schedule']['week'],
-                    'nama_regu' => $row['schedule']['team'],
+                    'regu_id' => $targetReguId,
                     'toilet_id' => $row['toilet']->id,
                     'status_jadwal' => 'Aktif',
                 ]);
@@ -192,20 +213,23 @@ class ScheduleController extends Controller
             'attendance' => ['required', 'in:Hadir,Izin,Sakit,Tidak hadir'],
         ]);
 
-        $schedule = JadwalPiket::with('students')->findOrFail($id);
+        $schedule = JadwalPiket::with(['students', 'details'])->findOrFail($id);
 
         if (! empty($input['student_id'])) {
             $studentId = (int) $input['student_id'];
-            $schedule->details()->where('siswa_id', $studentId)->update(['status_penugasan' => $input['status']]);
-            KehadiranSiswa::updateOrCreate(
-                ['tanggal' => today(), 'siswa_id' => $studentId],
-                ['status_kehadiran' => $input['attendance']],
-            );
-        } else {
-            foreach ($schedule->students as $student) {
-                $schedule->details()->where('siswa_id', $student->id)->update(['status_penugasan' => $input['status']]);
+            $detail = $schedule->details->firstWhere('siswa_id', $studentId);
+            if ($detail) {
+                $detail->update(['status_penugasan' => $input['status']]);
                 KehadiranSiswa::updateOrCreate(
-                    ['tanggal' => today(), 'siswa_id' => $student->id],
+                    ['tanggal' => today(), 'detail_jadwal_id' => $detail->id],
+                    ['status_kehadiran' => $input['attendance']],
+                );
+            }
+        } else {
+            foreach ($schedule->details as $detail) {
+                $detail->update(['status_penugasan' => $input['status']]);
+                KehadiranSiswa::updateOrCreate(
+                    ['tanggal' => today(), 'detail_jadwal_id' => $detail->id],
                     ['status_kehadiran' => $input['attendance']],
                 );
             }

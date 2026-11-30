@@ -9,6 +9,7 @@ use App\Models\KehadiranSiswa;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 
 class Siswa extends Model
 {
@@ -33,9 +34,14 @@ class Siswa extends Model
         return $this->hasMany(DetailJadwal::class, 'siswa_id');
     }
 
-    public function attendance(): HasMany
+    public function attendances(): HasManyThrough
     {
-        return $this->hasMany(KehadiranSiswa::class, 'siswa_id');
+        return $this->hasManyThrough(KehadiranSiswa::class, DetailJadwal::class, 'siswa_id', 'detail_jadwal_id');
+    }
+
+    public function attendance(): HasManyThrough
+    {
+        return $this->attendances();
     }
 
     public function reports(): HasMany

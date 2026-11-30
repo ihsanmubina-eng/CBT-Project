@@ -270,24 +270,23 @@ DB::transaction(function () use ($request, $schedule, $token) {
 ```sql
 START TRANSACTION;
 
--- 1. Menyimpan data laporan evaluasi kebersihan toilet oleh petugas piket
+-- 1. Menyimpan data laporan evaluasi kebersihan toilet oleh petugas piket (toilet_id diambil transitif via jadwal_id)
 INSERT INTO histori_pengerjaan (
     tanggal, 
     jadwal_id, 
     token_id, 
-    toilet_id, 
     pelapor_id, 
     status_kebersihan, 
     catatan, 
     status_kunci, 
     created_at, 
     updated_at
-) VALUES (?, ?, ?, ?, ?, ?, ?, ?, NOW(), NOW());
+) VALUES (?, ?, ?, ?, ?, ?, ?, NOW(), NOW());
 
--- 2. Mencatat status presensi kehadiran siswa yang bertugas piket hari ini
+-- 2. Mencatat status presensi kehadiran siswa via relasi penugasan detail_jadwal_id
 INSERT INTO kehadiran_siswa (
     tanggal, 
-    siswa_id, 
+    detail_jadwal_id, 
     status_kehadiran, 
     created_at, 
     updated_at
@@ -308,14 +307,13 @@ DB::beginTransaction();
 try {
     DB::insert(
         'INSERT INTO histori_pengerjaan (
-            tanggal, jadwal_id, token_id, toilet_id, pelapor_id,
+            tanggal, jadwal_id, token_id, pelapor_id,
             status_kebersihan, catatan, status_kunci, created_at, updated_at
-         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, NOW(), NOW())',
+         ) VALUES (?, ?, ?, ?, ?, ?, ?, NOW(), NOW())',
         [
             now()->toDateString(),
             $schedule->id,
             $token->id,
-            $schedule->toilet_id,
             $request->pelapor_id,
             $request->status_kebersihan,
             $request->catatan,
@@ -325,14 +323,14 @@ try {
 
     DB::statement(
         'INSERT INTO kehadiran_siswa (
-            tanggal, siswa_id, status_kehadiran, created_at, updated_at
+            tanggal, detail_jadwal_id, status_kehadiran, created_at, updated_at
          ) VALUES (?, ?, ?, NOW(), NOW())
          ON DUPLICATE KEY UPDATE 
             status_kehadiran = VALUES(status_kehadiran),
             updated_at = NOW()',
         [
             now()->toDateString(),
-            $request->pelapor_id,
+            $detailJadwal->id,
             $request->status_kehadiran
         ]
     );

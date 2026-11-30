@@ -29,8 +29,8 @@ class DashboardController extends Controller
             ->where('status_jadwal', 'Aktif')
             ->where('hari', $day)
             ->where('minggu_ke', $week)
-            ->with(['toilet.building', 'students', 'details', 'report'])
-            ->orderBy('nama_regu')
+            ->with(['toilet.building', 'students', 'details', 'report', 'team'])
+            ->orderBy('regu_id')
             ->get()
             ->map(fn (JadwalPiket $s) => $this->service->formatSchedule($s))
             ->all();
