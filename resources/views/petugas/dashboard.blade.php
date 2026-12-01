@@ -117,7 +117,7 @@
             <span class="brand-copy"><strong>ResikKita</strong><small>Portal Petugas Piket Siswa</small></span>
         </a>
         <div style="display:flex; align-items:center; gap:10px">
-            <span class="badge badge-blue"><i data-lucide="shield"></i>{{ $regu ? $regu->nama_regu : 'Regu ' . $team }}</span>
+            <span class="badge badge-blue"><i data-lucide="shield"></i>{{ $regu ? $regu->nama_regu : 'Regu ' . $team }}{{ $regu?->leader?->rombel ? ' · ' . $regu->leader->rombel : '' }}</span>
             @if ($regu && $regu->leader)
                 <span class="badge" style="background:var(--surface); border:1px solid var(--line); color:var(--text-secondary)">
                     <i data-lucide="user-check"></i>Ketua: {{ $regu->leader->nama_lengkap }}
