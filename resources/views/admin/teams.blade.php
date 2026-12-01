@@ -180,5 +180,30 @@
             });
         }
     });
+
+    (function () {
+        const rombelSelect = document.getElementById('nama_regu_select');
+        const leaderSelect = document.getElementById('ketua_siswa_select');
+        if (!rombelSelect || !leaderSelect) return;
+
+        function filterLeaders() {
+            const selectedRombel = rombelSelect.value;
+            Array.from(leaderSelect.options).forEach((opt) => {
+                if (!opt.value) {
+                    opt.hidden = false;
+                    return;
+                }
+                opt.hidden = Boolean(selectedRombel) && opt.dataset.rombel !== selectedRombel;
+            });
+
+            const current = leaderSelect.selectedOptions[0];
+            if (current && current.value && current.hidden) {
+                leaderSelect.value = '';
+            }
+        }
+
+        rombelSelect.addEventListener('change', filterLeaders);
+        filterLeaders();
+    })();
 </script>
 @endsection
