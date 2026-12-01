@@ -137,7 +137,7 @@ erDiagram
 
 ### FITUR 7: Portal Petugas, Token Harian & Transaksi Laporan
 * **Modul:** `Inspection Portal & Transaction` | **Tingkat Kesulitan:** High | **Status:** Selesai
-* **User Story:** Sebagai Siswa Petugas, saya ingin masuk menggunakan token harian dan mengirim laporan kebersihan beserta presensi dalam satu transaksi database.
+* **User Story:** Sebagai Siswa Petugas, saya ingin masuk menggunakan token harian dan memilih regu (beserta rombel dan gedungnya) lalu mengirim laporan kebersihan beserta presensi dalam satu transaksi database.
 * **Transaksi Database:**
   - Menggunakan `DB::transaction()` agar penyimpanan evaluasi kebersihan di `histori_pengerjaan` dan kehadiran di `kehadiran_siswa` (melalui `detail_jadwal_id`) berjalan bersamaan.
   - Jika salah satu operasi gagal, transaksi otomatis di-`ROLLBACK`.

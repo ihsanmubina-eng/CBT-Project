@@ -106,7 +106,7 @@ Digunakan oleh siswa yang bertugas piket hari ini menggunakan kode token yang di
 
 * Klik tab **Piket siswa** (1) pada halaman login.
 * Masukkan **Kode dari guru** (2) yang masih aktif hari ini (contoh: `PKT-SENIN`).
-* Pilih nomor **Regu piket** (3) tempat Anda bertugas (contoh: `Regu 1`).
+* Pilih **Regu piket** (3) sesuai regu, rombel, dan gedung Anda (contoh: `Regu 1 — HTL XI-1 (Gedung Mewah)`).
 * Klik tombol **Lihat tugas regu** (4) untuk membuka daftar tugas kebersihan.
 
 **Logout Sistem:**  
