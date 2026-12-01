@@ -76,7 +76,7 @@ return [
     | Set to false in production if school only operates Monday - Friday.
     |
     */
-    'allow_weekend' => (bool) env('SCHEDULE_ALLOW_WEEKEND', true),
+    'allow_weekend' => (bool) env('SCHEDULE_ALLOW_WEEKEND', false),
 
     /*
     |--------------------------------------------------------------------------

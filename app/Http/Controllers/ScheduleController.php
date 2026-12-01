@@ -242,8 +242,8 @@ class ScheduleController extends Controller
     {
         $headers = ['hari', 'minggu', 'regu', 'gedung', 'ruangan', 'siswa', 'rombel'];
         $rows = [
-            ['Senin', 1, 1, 'Gedung Graha Widya', 'Toilet Siswa Putra Lt. 1', 'Ahmad Fauzan Pratama; Alifia Zahra Khairunnisa', 'XII PPLG 1'],
-            ['Senin', 1, 2, 'Gedung Graha Widya', 'Toilet Siswa Putri Lt. 1', 'Bintang Wahyu Hidayat; Dewi Cahyaningrum', 'XII PPLG 2'],
+            ['Senin', 4, 1, 'Gedung Mewah', 'WC PUTRI MEWAH LANTAI 1 PINTU 2', 'Jasmine Gassania Hasiq; Nadzifa Irsyaliza', 'DKV XI-1'],
+            ['Senin', 4, 2, 'Gedung Pajajaran 1', 'WC PUTRA PAJAJARAN 1 LANTAI 4 PINTU 1', 'Dimas Yuda Andressa; Achmad Alfath', 'HTL XI-1'],
         ];
 
         return $this->spreadsheet->downloadXlsx('template-jadwal-piket.xlsx', $headers, $rows);

@@ -27,7 +27,7 @@
             @csrf
             <label class="field">
                 <span>Nama Gedung</span>
-                <input name="name" value="{{ old('name') }}" placeholder="Contoh: Gedung Graha Widya" required maxlength="80">
+                <input name="name" value="{{ old('name') }}" placeholder="Contoh: Gedung Mewah" required maxlength="80">
             </label>
             <label class="field">
                 <span>Deskripsi / Keterangan</span>

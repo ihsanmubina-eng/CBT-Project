@@ -15,7 +15,8 @@
     </a>
 </div>
 
-<div class="surface surface-pad" style="max-width: 680px">
+<section class="split-grid">
+<div class="surface surface-pad">
     <div class="surface-heading">
         <div>
             <h2>Perbarui Data Regu</h2>
@@ -71,4 +72,44 @@
         </div>
     </form>
 </div>
+
+<div class="surface surface-pad">
+    <div class="surface-heading">
+        <div>
+            <h2>Regu di {{ $team->building->nama_gedung ?? 'Gedung Ini' }}</h2>
+            <p>Total {{ $buildingTeams->count() }} / 4 regu terdaftar di gedung ini.</p>
+        </div>
+        <span class="badge badge-blue">{{ $buildingTeams->count() }} / 4 Regu</span>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:8px; margin-top:12px;">
+        @forelse ($buildingTeams as $bt)
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 16px; border:1px solid {{ $bt->id === $team->id ? 'var(--accent)' : 'var(--line)' }}; border-radius:8px; background:{{ $bt->id === $team->id ? 'var(--accent-subtle, #f0fdf4)' : 'var(--surface)' }};">
+                <div>
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <strong style="font-family:'Manrope',sans-serif; color:var(--accent); font-size:14px;">{{ $bt->nama_regu }}</strong>
+                        @if ($bt->id === $team->id)
+                            <span class="badge badge-blue" style="font-size:11px;">Sedang Diedit</span>
+                        @endif
+                    </div>
+                    <div style="margin-top:4px; font-size:13px; color:var(--text-secondary);">
+                        Ketua: <strong>{{ $bt->leader?->nama_lengkap ?? '- Belum diset -' }}</strong>
+                        @if ($bt->leader?->rombel)
+                            <small style="color:var(--text-muted)">({{ $bt->leader->rombel }})</small>
+                        @endif
+                    </div>
+                </div>
+
+                @if ($bt->id !== $team->id)
+                    <a href="{{ route('teams.edit', $bt->id) }}" class="button button-secondary button-small">
+                        <i data-lucide="pencil"></i>Edit
+                    </a>
+                @endif
+            </div>
+        @empty
+            <p style="color:var(--text-muted); font-size:13px;">Belum ada regu di gedung ini.</p>
+        @endforelse
+    </div>
+</div>
+</section>
 @endsection

@@ -89,8 +89,12 @@ class BuildingController extends Controller
     {
         $headers = ['nama_gedung', 'deskripsi'];
         $rows = [
-            ['Gedung Graha Widya', 'Gedung pembelajaran teori dan perpustakaan pusat'],
-            ['Gedung Pusat Praktik Kejuruan', 'Laboratorium PPLG, DKV, dan bengkel TJKT'],
+            ['Gedung Mewah', 'Gedung utama pembelajaran dan ruang kelas'],
+            ['Gedung Pajajaran 1', 'Gedung pembelajaran dan area praktik siswa'],
+            ['Gedung Pajajaran 2', 'Gedung pembelajaran lanjutan'],
+            ['Gedung Siliwangi', 'Gedung ruang kelas dan kegiatan siswa'],
+            ['Gedung Cinema', 'Area ruang multimedia dan cinema'],
+            ['Gedung RPS', 'Ruang Praktik Siswa (RPS)'],
         ];
 
         return $this->spreadsheet->downloadXlsx('template-master-gedung.xlsx', $headers, $rows);

@@ -62,7 +62,7 @@
             @csrf
             <label class="field">
                 <span>Nama Toilet</span>
-                <input name="name" placeholder="Contoh: Toilet Siswa Putra Lt. 1" required maxlength="80">
+                <input name="name" placeholder="Contoh: WC PUTRI MEWAH LANTAI 1 PINTU 2" required maxlength="80">
             </label>
             <label class="field">
                 <span>Nama Gedung</span>

@@ -59,7 +59,7 @@
             </label>
             <label class="field" style="grid-column: 1 / -1">
                 <span>Ruangan Toilet</span>
-                <input name="room" placeholder="Contoh: Toilet Siswa Putra Lt. 1" required maxlength="100">
+                <input name="room" placeholder="Contoh: WC PUTRI MEWAH LANTAI 1 PINTU 2" required maxlength="100">
             </label>
             <label class="field" style="grid-column: 1 / -1">
                 <span>Nama Siswa (Pisahkan titik koma ;)</span>

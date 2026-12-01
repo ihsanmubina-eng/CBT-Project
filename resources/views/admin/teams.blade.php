@@ -100,57 +100,40 @@
 <div class="surface surface-pad">
     <div class="surface-heading">
         <div>
-            <h2>Daftar Master Regu</h2>
-            <p>Total {{ $teams->count() }} regu terdaftar dalam sistem.</p>
+            <h2>Daftar Master Regu per Rombel</h2>
+            <p>Total {{ $teams->count() }} regu terdaftar dalam {{ $teamsByRombel->count() }} rombel (maksimal 4 regu per rombel).</p>
         </div>
     </div>
 
-    <div class="table-responsive">
-        <table class="data-table" id="teams-table">
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Nama Regu</th>
-                    <th>Gedung Tanggung Jawab</th>
-                    <th>Ketua Regu (Siswa)</th>
-                    <th>Jadwal Terikat</th>
-                    <th>Keterangan</th>
-                    <th style="text-align:right">Aksi</th>
-                </tr>
-            </thead>
-            <tbody>
-                @forelse ($teams as $t)
-                    <tr>
-                        <td><strong>#{{ $t->id }}</strong></td>
-                        <td>
-                            <span style="font-family:'Manrope',sans-serif; font-weight:700; color:var(--accent); font-size:14px">
-                                {{ $t->nama_regu }}
-                            </span>
-                        </td>
-                        <td>
-                            <span class="badge badge-blue">
-                                <i data-lucide="building"></i>{{ $t->building->nama_gedung ?? '-' }}
-                            </span>
-                        </td>
-                        <td>
-                            @if ($t->leader)
-                                <div style="display:flex; align-items:center; gap:6px">
-                                    <i data-lucide="user-check" style="width:14px; height:14px; color:var(--accent)"></i>
-                                    <strong>{{ $t->leader->nama_lengkap }}</strong>
-                                    <small style="color:var(--text-muted)">({{ $t->leader->rombel }})</small>
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap:16px; margin-top:16px;">
+        @forelse ($teamsByRombel as $rombel => $rombelTeams)
+            <div style="border:1px solid var(--line); border-radius:12px; background:var(--surface); overflow:hidden;">
+                <div style="display:flex; align-items:center; justify-content:space-between; padding:12px 16px; background:var(--canvas); border-bottom:1px solid var(--line);">
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <i data-lucide="users" style="width:16px; height:16px; color:var(--accent)"></i>
+                        <strong style="font-family:'Manrope',sans-serif; font-size:15px;">Rombel {{ $rombel }}</strong>
+                    </div>
+                    <span class="badge badge-blue">{{ $rombelTeams->count() }} / 4 Regu</span>
+                </div>
+
+                <div style="padding:12px 16px; display:flex; flex-direction:column; gap:8px;">
+                    @foreach ($rombelTeams as $t)
+                        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px; border:1px solid var(--line); border-radius:8px;">
+                            <div>
+                                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                                    <span style="font-family:'Manrope',sans-serif; font-weight:700; color:var(--accent); font-size:14px;">{{ $t->nama_regu }}</span>
+                                    <span class="badge badge-blue" style="font-size:11px;">
+                                        <i data-lucide="building" style="width:12px; height:12px;"></i> {{ $t->building->nama_gedung ?? '-' }}
+                                    </span>
+                                    <span class="badge" style="font-size:11px;">{{ $t->schedules_count }} Jadwal</span>
                                 </div>
-                            @else
-                                <span style="color:var(--text-muted)">- Belum diset -</span>
-                            @endif
-                        </td>
-                        <td>
-                            <span class="badge">{{ $t->schedules_count }} Jadwal</span>
-                        </td>
-                        <td style="color:var(--text-muted); font-size:12.5px">
-                            {{ $t->keterangan ?? '-' }}
-                        </td>
-                        <td style="text-align:right">
-                            <div style="display:inline-flex; gap:6px">
+                                <div style="margin-top:4px; font-size:13px; color:var(--text-secondary); display:flex; align-items:center; gap:6px;">
+                                    <i data-lucide="user-check" style="width:13px; height:13px; color:var(--accent)"></i>
+                                    <span>Ketua: <strong>{{ $t->leader?->nama_lengkap ?? '- Belum diset -' }}</strong></span>
+                                </div>
+                            </div>
+
+                            <div style="display:inline-flex; gap:6px; flex-shrink:0;">
                                 <a href="{{ route('teams.edit', $t->id) }}" class="button button-secondary button-small" title="Edit Regu">
                                     <i data-lucide="pencil"></i>Edit
                                 </a>
@@ -162,17 +145,15 @@
                                     </button>
                                 </form>
                             </div>
-                        </td>
-                    </tr>
-                @empty
-                    <tr>
-                        <td colspan="7" style="text-align:center; padding:32px; color:var(--text-muted)">
-                            Belum ada master regu yang ditambahkan.
-                        </td>
-                    </tr>
-                @endforelse
-            </tbody>
-        </table>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        @empty
+            <div style="grid-column:1 / -1; text-align:center; padding:32px; color:var(--text-muted); border:1px dashed var(--line); border-radius:10px;">
+                Belum ada master regu yang ditambahkan.
+            </div>
+        @endforelse
     </div>
 </div>
 

@@ -117,8 +117,12 @@ class ToiletController extends Controller
     {
         $headers = ['nama_toilet', 'nama_gedung', 'lantai', 'jenis_toilet', 'jumlah_bilik', 'status_toilet'];
         $rows = [
-            ['Toilet Siswa Putra Lt. 1', 'Gedung Graha Widya', 'Lantai 1', 'Pria', 4, 'Aktif'],
-            ['Toilet Siswa Putri Lt. 1', 'Gedung Graha Widya', 'Lantai 1', 'Wanita', 4, 'Aktif'],
+            ['WC PUTRI MEWAH LANTAI 1 PINTU 2', 'Gedung Mewah', 'Lantai 1', 'Wanita', 2, 'Aktif'],
+            ['WC PUTRA MEWAH LANTAI 2 PINTU 1', 'Gedung Mewah', 'Lantai 2', 'Pria', 4, 'Aktif'],
+            ['WC PUTRA PAJAJARAN 1 LANTAI 4 PINTU 1', 'Gedung Pajajaran 1', 'Lantai 4', 'Pria', 2, 'Aktif'],
+            ['WC PUTRI SILIWANGI LANTAI 1 PINTU 1', 'Gedung Siliwangi', 'Lantai 1', 'Wanita', 3, 'Aktif'],
+            ['WC PUTRA CINEMA PINTU 2', 'Gedung Cinema', 'Lantai 1', 'Pria', 2, 'Aktif'],
+            ['WC PUTRA RPS PINTU 4', 'Gedung RPS', 'Lantai 1', 'Pria', 4, 'Aktif'],
         ];
 
         return $this->spreadsheet->downloadXlsx('template-master-toilet.xlsx', $headers, $rows);

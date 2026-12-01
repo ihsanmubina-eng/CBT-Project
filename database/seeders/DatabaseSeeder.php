@@ -23,24 +23,35 @@ class DatabaseSeeder extends Seeder
             'role' => 'Admin',
         ]);
 
-        // 2. Master Gedung
-        $g1 = MasterGedung::firstOrCreate(['nama_gedung' => 'Gedung Graha Widya'], [
-            'deskripsi' => 'Gedung pembelajaran teori dan perpustakaan pusat'
+        // 2. Master Gedung (Sesuai Data Lapangan SMK Wikrama Bogor)
+        $g1 = MasterGedung::firstOrCreate(['nama_gedung' => 'Gedung Mewah'], [
+            'deskripsi' => 'Gedung utama pembelajaran dan ruang kelas'
         ]);
-        $g2 = MasterGedung::firstOrCreate(['nama_gedung' => 'Gedung Pusat Praktik Kejuruan'], [
-            'deskripsi' => 'Laboratorium PPLG, DKV, dan bengkel TJKT'
+        $g2 = MasterGedung::firstOrCreate(['nama_gedung' => 'Gedung Pajajaran 1'], [
+            'deskripsi' => 'Gedung pembelajaran dan area praktik siswa'
         ]);
-        $g3 = MasterGedung::firstOrCreate(['nama_gedung' => 'Gedung Penunjang & Seni'], [
-            'deskripsi' => 'Kantin, aula serbaguna, dan ruang kegiatan siswa'
+        $g3 = MasterGedung::firstOrCreate(['nama_gedung' => 'Gedung Pajajaran 2'], [
+            'deskripsi' => 'Gedung pembelajaran lanjutan'
+        ]);
+        $g4 = MasterGedung::firstOrCreate(['nama_gedung' => 'Gedung Siliwangi'], [
+            'deskripsi' => 'Gedung ruang kelas dan kegiatan siswa'
+        ]);
+        $g5 = MasterGedung::firstOrCreate(['nama_gedung' => 'Gedung Cinema'], [
+            'deskripsi' => 'Area ruang multimedia dan cinema'
+        ]);
+        $g6 = MasterGedung::firstOrCreate(['nama_gedung' => 'Gedung RPS'], [
+            'deskripsi' => 'Ruang Praktik Siswa (RPS)'
         ]);
 
-        // 3. Master Toilet
+        // 3. Master Toilet (Format: WC PUTRA/PUTRI <GEDUNG> LANTAI <X> PINTU <Y>)
         $toilets = [
-            ['gedung_id' => $g1->id, 'nama_toilet' => 'Toilet Siswa Putra Lt. 1', 'lantai' => 'Lantai 1', 'jenis_toilet' => 'Pria', 'jumlah_bilik' => 4, 'status_toilet' => 'Aktif'],
-            ['gedung_id' => $g1->id, 'nama_toilet' => 'Toilet Siswa Putri Lt. 1', 'lantai' => 'Lantai 1', 'jenis_toilet' => 'Wanita', 'jumlah_bilik' => 4, 'status_toilet' => 'Aktif'],
-            ['gedung_id' => $g1->id, 'nama_toilet' => 'Toilet Bersama Lt. 2', 'lantai' => 'Lantai 2', 'jenis_toilet' => 'Bersama', 'jumlah_bilik' => 2, 'status_toilet' => 'Aktif'],
-            ['gedung_id' => $g2->id, 'nama_toilet' => 'Toilet Lab Komputer', 'lantai' => 'Lantai 2', 'jenis_toilet' => 'Bersama', 'jumlah_bilik' => 3, 'status_toilet' => 'Aktif'],
-            ['gedung_id' => $g2->id, 'nama_toilet' => 'Toilet Bengkel TJKT', 'lantai' => 'Lantai 1', 'jenis_toilet' => 'Pria', 'jumlah_bilik' => 3, 'status_toilet' => 'Aktif'],
+            ['gedung_id' => $g1->id, 'nama_toilet' => 'WC PUTRI MEWAH LANTAI 1 PINTU 2', 'lantai' => 'Lantai 1', 'jenis_toilet' => 'Wanita', 'jumlah_bilik' => 2, 'status_toilet' => 'Aktif'],
+            ['gedung_id' => $g1->id, 'nama_toilet' => 'WC PUTRA MEWAH LANTAI 2 PINTU 1', 'lantai' => 'Lantai 2', 'jenis_toilet' => 'Pria', 'jumlah_bilik' => 4, 'status_toilet' => 'Aktif'],
+            ['gedung_id' => $g2->id, 'nama_toilet' => 'WC PUTRA PAJAJARAN 1 LANTAI 4 PINTU 1', 'lantai' => 'Lantai 4', 'jenis_toilet' => 'Pria', 'jumlah_bilik' => 2, 'status_toilet' => 'Aktif'],
+            ['gedung_id' => $g3->id, 'nama_toilet' => 'WC PUTRI PAJAJARAN 2 LANTAI 1 PINTU 2', 'lantai' => 'Lantai 1', 'jenis_toilet' => 'Wanita', 'jumlah_bilik' => 2, 'status_toilet' => 'Aktif'],
+            ['gedung_id' => $g4->id, 'nama_toilet' => 'WC PUTRI SILIWANGI LANTAI 1 PINTU 1', 'lantai' => 'Lantai 1', 'jenis_toilet' => 'Wanita', 'jumlah_bilik' => 3, 'status_toilet' => 'Aktif'],
+            ['gedung_id' => $g5->id, 'nama_toilet' => 'WC PUTRA CINEMA PINTU 2', 'lantai' => 'Lantai 1', 'jenis_toilet' => 'Pria', 'jumlah_bilik' => 2, 'status_toilet' => 'Aktif'],
+            ['gedung_id' => $g6->id, 'nama_toilet' => 'WC PUTRA RPS PINTU 4', 'lantai' => 'Lantai 1', 'jenis_toilet' => 'Pria', 'jumlah_bilik' => 4, 'status_toilet' => 'Aktif'],
         ];
 
         $toiletModels = [];
@@ -52,16 +63,16 @@ class DatabaseSeeder extends Seeder
             ], $t);
         }
 
-        // 4. Data Siswa
+        // 4. Data Siswa (Sesuai Jadwal Piket WC Putra & Putri)
         $studentsData = [
-            ['nis' => '12400101', 'nama_lengkap' => 'Ahmad Fauzan Pratama', 'rombel' => 'XII PPLG 1'],
-            ['nis' => '12400102', 'nama_lengkap' => 'Alifia Zahra Khairunnisa', 'rombel' => 'XII PPLG 1'],
-            ['nis' => '12400103', 'nama_lengkap' => 'Bintang Wahyu Hidayat', 'rombel' => 'XII PPLG 2'],
-            ['nis' => '12400104', 'nama_lengkap' => 'Dewi Cahyaningrum', 'rombel' => 'XII PPLG 2'],
-            ['nis' => '12400105', 'nama_lengkap' => 'Fajar Nugraha', 'rombel' => 'XI DKV 1'],
-            ['nis' => '12400106', 'nama_lengkap' => 'Gina Septiani', 'rombel' => 'XI DKV 1'],
-            ['nis' => '12400107', 'nama_lengkap' => 'Ihsan Mubina', 'rombel' => 'XII PPLG 1'],
-            ['nis' => '12400108', 'nama_lengkap' => 'Nabila Rahmadani', 'rombel' => 'XI TJKT 2'],
+            ['nis' => '12510997', 'nama_lengkap' => 'Jasmine Gassania Hasiq', 'rombel' => 'DKV XI-1'],
+            ['nis' => '12511236', 'nama_lengkap' => 'Nadzifa Irsyaliza', 'rombel' => 'DKV XI-3'],
+            ['nis' => '12511116', 'nama_lengkap' => 'M Lutfi Rojabi', 'rombel' => 'HTL XI-1'],
+            ['nis' => '12511034', 'nama_lengkap' => 'Lexa Rama Danifa', 'rombel' => 'HTL XI-1'],
+            ['nis' => '12510919', 'nama_lengkap' => 'Dimas Yuda Andressa', 'rombel' => 'HTL XI-1'],
+            ['nis' => '12510781', 'nama_lengkap' => 'Achmad Alfath', 'rombel' => 'HTL XI-1'],
+            ['nis' => '12511423', 'nama_lengkap' => 'Zhabir Naufal Dewantara', 'rombel' => 'PPLG XI-2'],
+            ['nis' => '12511097', 'nama_lengkap' => "M De'Ar Rabbani", 'rombel' => 'PPLG XI-2'],
         ];
 
         $studentModels = [];
@@ -74,16 +85,16 @@ class DatabaseSeeder extends Seeder
             'nama_regu' => 'Regu 1',
         ], [
             'gedung_id' => $g1->id,
-            'ketua_siswa_id' => $studentModels[0]->id, // Ahmad Fauzan Pratama
-            'keterangan' => 'Bertanggung jawab atas kebersihan seluruh toilet di Gedung Graha Widya',
+            'ketua_siswa_id' => $studentModels[0]->id, // Jasmine Gassania Hasiq
+            'keterangan' => 'Bertanggung jawab atas kebersihan seluruh WC di Gedung Mewah',
         ]);
 
         $regu2 = MasterRegu::firstOrCreate([
             'nama_regu' => 'Regu 2',
         ], [
             'gedung_id' => $g2->id,
-            'ketua_siswa_id' => $studentModels[5]->id, // Gina Septiani
-            'keterangan' => 'Bertanggung jawab atas kebersihan seluruh toilet di Gedung Pusat Praktik Kejuruan',
+            'ketua_siswa_id' => $studentModels[4]->id, // Dimas Yuda Andressa
+            'keterangan' => 'Bertanggung jawab atas kebersihan seluruh WC di Gedung Pajajaran 1',
         ]);
 
         // 6. Token Akses Hari Ini
@@ -98,8 +109,8 @@ class DatabaseSeeder extends Seeder
             'status' => 'Aktif',
         ]);
 
-        // 7. Jadwal Piket (7 Hari): Regu 1 di Gedung Graha Widya (3 Toilet x 2 Siswa)
-        $days = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
+        // 7. Jadwal Piket (5 Hari Kerja: Senin - Jumat)
+        $days = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat'];
         foreach ($days as $day) {
             // Regu 1 -> Gedung Graha Widya (Toilet 0, 1, 2)
             $j1 = JadwalPiket::firstOrCreate([

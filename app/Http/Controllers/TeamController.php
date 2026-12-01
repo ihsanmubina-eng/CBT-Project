@@ -18,11 +18,14 @@ class TeamController extends Controller
             ->orderBy('id')
             ->get();
 
+        $teamsByRombel = $teams->groupBy(fn (MasterRegu $t) => $t->leader?->rombel ?? 'Umum / Tanpa Ketua');
+
         $buildings = MasterGedung::orderBy('nama_gedung')->get();
         $students = Siswa::where('status_siswa', 'Aktif')->orderBy('nama_lengkap')->get();
 
         return view('admin.teams', [
             'teams' => $teams,
+            'teamsByRombel' => $teamsByRombel,
             'buildings' => $buildings,
             'students' => $students,
         ]);
@@ -47,11 +50,16 @@ class TeamController extends Controller
         $team = MasterRegu::with(['building', 'leader'])->findOrFail($id);
         $buildings = MasterGedung::orderBy('nama_gedung')->get();
         $students = Siswa::where('status_siswa', 'Aktif')->orderBy('nama_lengkap')->get();
+        $buildingTeams = MasterRegu::with('leader')
+            ->where('gedung_id', $team->gedung_id)
+            ->orderBy('id')
+            ->get();
 
         return view('admin.team-edit', [
             'team' => $team,
             'buildings' => $buildings,
             'students' => $students,
+            'buildingTeams' => $buildingTeams,
         ]);
     }
 

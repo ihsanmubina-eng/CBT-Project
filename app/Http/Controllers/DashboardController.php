@@ -46,7 +46,7 @@ class DashboardController extends Controller
                 'toilet_count' => $b->toilets_count,
             ])->all();
 
-        $reports = HistoriPengerjaan::with(['schedule.toilet.building', 'toilet.building'])
+        $reports = HistoriPengerjaan::with(['schedule.toilet.building', 'schedule.team', 'reporter'])
             ->whereDate('tanggal', today())
             ->latest('created_at')
             ->get()

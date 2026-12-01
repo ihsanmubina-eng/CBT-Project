@@ -24,7 +24,9 @@
         <nav class="side-nav" aria-label="Navigasi utama">
             <a class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}" href="{{ route('dashboard') }}"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></a>
             <a class="nav-link {{ request()->routeIs('profile.*') ? 'active' : '' }}" href="{{ route('profile.show') }}"><i data-lucide="user"></i><span>Profil Saya</span></a>
-            <a class="nav-link {{ request()->routeIs('users.*') ? 'active' : '' }}" href="{{ route('users.index') }}"><i data-lucide="user-round-plus"></i><span>Create User</span></a>
+            @if (auth()->user()?->role === 'Admin')
+                <a class="nav-link {{ request()->routeIs('users.*') ? 'active' : '' }}" href="{{ route('users.index') }}"><i data-lucide="user-round-plus"></i><span>Create User</span></a>
+            @endif
             <a class="nav-link {{ request()->routeIs('students.*') ? 'active' : '' }}" href="{{ route('students.index') }}"><i data-lucide="graduation-cap"></i><span>Data Siswa</span></a>
             <a class="nav-link {{ request()->routeIs('schedule.*') ? 'active' : '' }}" href="{{ route('schedule.index') }}"><i data-lucide="calendar-days"></i><span>Jadwal Piket</span></a>
             <a class="nav-link {{ request()->routeIs('teams.*') ? 'active' : '' }}" href="{{ route('teams.index') }}"><i data-lucide="shield-check"></i><span>Master Regu</span></a>
