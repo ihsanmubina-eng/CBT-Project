@@ -76,8 +76,8 @@
 <div class="surface surface-pad">
     <div class="surface-heading">
         <div>
-            <h2>Regu di {{ $team->building->nama_gedung ?? 'Gedung Ini' }}</h2>
-            <p>Total {{ $buildingTeams->count() }} / 6 regu terdaftar di gedung ini.</p>
+            <h2>Daftar Regu {{ $team->leader?->rombel ?? $team->nama_regu }}</h2>
+            <p>Total {{ $buildingTeams->count() }} / 6 gedung terdaftar (klik Edit untuk atur satu per satu).</p>
         </div>
         <span class="badge badge-blue">{{ $buildingTeams->count() }} / 6 Regu</span>
     </div>
@@ -88,6 +88,7 @@
                 <div>
                     <div style="display:flex; align-items:center; gap:8px;">
                         <strong style="font-family:'Manrope',sans-serif; color:var(--accent); font-size:14px;">{{ $bt->nama_regu }}</strong>
+                        <span class="badge" style="font-size:11px;">{{ $bt->building?->nama_gedung ?? '-' }}</span>
                         @if ($bt->id === $team->id)
                             <span class="badge badge-blue" style="font-size:11px;">Sedang Diedit</span>
                         @endif

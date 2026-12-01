@@ -67,8 +67,11 @@ class TeamController extends Controller
         $team = MasterRegu::with(['building', 'leader'])->findOrFail($id);
         $buildings = MasterGedung::orderBy('nama_gedung')->get();
         $students = Siswa::where('status_siswa', 'Aktif')->orderBy('nama_lengkap')->get();
-        $buildingTeams = MasterRegu::with('leader')
-            ->where('gedung_id', $team->gedung_id)
+        $rombel = $team->leader?->rombel;
+        $buildingTeams = MasterRegu::with(['leader', 'building'])
+            ->when($rombel, fn ($q) => $q->whereHas('leader', fn ($sq) => $sq->where('rombel', $rombel)),
+                fn ($q) => $q->where('nama_regu', $team->nama_regu))
+            ->orderBy('gedung_id')
             ->orderBy('id')
             ->get();
 
