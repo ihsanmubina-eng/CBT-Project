@@ -159,7 +159,7 @@ Digunakan oleh Admin dan Guru untuk membagi kelompok regu piket per gedung dan r
 
 * **Form Tambah Regu (1)**: Masukkan nama regu, pilih gedung binaan, ketua regu, lalu klik **+ Simpan Master Regu**.
 * **Informasi Relasi Regu (2)**: Penjelasan prinsip 1 regu bertanggung jawab pada 1 wilayah gedung sekolah.
-* **Card Regu per Rombel (3)**: Menampilkan card per rombel (maksimal 4 regu per rombel) berisi nama regu, gedung, dan nama ketua siswa.
+* **Card Regu per Rombel (3)**: Menampilkan card per rombel (maksimal 6 regu per rombel, 1 regu per gedung) berisi nama regu, gedung, dan nama ketua siswa.
 * **Tombol Edit & Hapus (4)**: Membuka halaman edit regu (beserta daftar regu lain di gedung yang sama) atau menghapus regu piket.
 
 ---
