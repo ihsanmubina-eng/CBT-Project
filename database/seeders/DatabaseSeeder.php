@@ -109,46 +109,41 @@ class DatabaseSeeder extends Seeder
             'status' => 'Aktif',
         ]);
 
-        // 7. Jadwal Piket (5 Hari Kerja: Senin - Jumat)
-        $days = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat'];
-        foreach ($days as $day) {
-            // Regu 1 -> Gedung Graha Widya (Toilet 0, 1, 2)
-            $j1 = JadwalPiket::firstOrCreate([
-                'hari' => $day,
-                'minggu_ke' => 1,
-                'regu_id' => $regu1->id,
-                'toilet_id' => $toiletModels[0]->id,
-            ], ['status_jadwal' => 'Aktif']);
-            DetailJadwal::firstOrCreate(['jadwal_id' => $j1->id, 'siswa_id' => $studentModels[0]->id], ['status_penugasan' => 'Aktif']);
-            DetailJadwal::firstOrCreate(['jadwal_id' => $j1->id, 'siswa_id' => $studentModels[1]->id], ['status_penugasan' => 'Aktif']);
+        // 7. Jadwal Piket (1 Siswa = 1 Hari dalam 1 Bulan)
+        $j1 = JadwalPiket::firstOrCreate([
+            'hari' => 'Senin',
+            'minggu_ke' => 1,
+            'regu_id' => $regu1->id,
+            'toilet_id' => $toiletModels[0]->id,
+        ], ['status_jadwal' => 'Aktif']);
+        DetailJadwal::firstOrCreate(['jadwal_id' => $j1->id, 'siswa_id' => $studentModels[0]->id], ['status_penugasan' => 'Aktif']);
+        DetailJadwal::firstOrCreate(['jadwal_id' => $j1->id, 'siswa_id' => $studentModels[1]->id], ['status_penugasan' => 'Aktif']);
 
-            $j2 = JadwalPiket::firstOrCreate([
-                'hari' => $day,
-                'minggu_ke' => 1,
-                'regu_id' => $regu1->id,
-                'toilet_id' => $toiletModels[1]->id,
-            ], ['status_jadwal' => 'Aktif']);
-            DetailJadwal::firstOrCreate(['jadwal_id' => $j2->id, 'siswa_id' => $studentModels[2]->id], ['status_penugasan' => 'Aktif']);
-            DetailJadwal::firstOrCreate(['jadwal_id' => $j2->id, 'siswa_id' => $studentModels[3]->id], ['status_penugasan' => 'Aktif']);
+        $j2 = JadwalPiket::firstOrCreate([
+            'hari' => 'Selasa',
+            'minggu_ke' => 1,
+            'regu_id' => $regu1->id,
+            'toilet_id' => $toiletModels[1]->id,
+        ], ['status_jadwal' => 'Aktif']);
+        DetailJadwal::firstOrCreate(['jadwal_id' => $j2->id, 'siswa_id' => $studentModels[2]->id], ['status_penugasan' => 'Aktif']);
+        DetailJadwal::firstOrCreate(['jadwal_id' => $j2->id, 'siswa_id' => $studentModels[3]->id], ['status_penugasan' => 'Aktif']);
 
-            $j3 = JadwalPiket::firstOrCreate([
-                'hari' => $day,
-                'minggu_ke' => 1,
-                'regu_id' => $regu1->id,
-                'toilet_id' => $toiletModels[2]->id,
-            ], ['status_jadwal' => 'Aktif']);
-            DetailJadwal::firstOrCreate(['jadwal_id' => $j3->id, 'siswa_id' => $studentModels[4]->id], ['status_penugasan' => 'Aktif']);
-            DetailJadwal::firstOrCreate(['jadwal_id' => $j3->id, 'siswa_id' => $studentModels[6]->id], ['status_penugasan' => 'Aktif']);
+        $j3 = JadwalPiket::firstOrCreate([
+            'hari' => 'Senin',
+            'minggu_ke' => 1,
+            'regu_id' => $regu2->id,
+            'toilet_id' => $toiletModels[2]->id,
+        ], ['status_jadwal' => 'Aktif']);
+        DetailJadwal::firstOrCreate(['jadwal_id' => $j3->id, 'siswa_id' => $studentModels[4]->id], ['status_penugasan' => 'Aktif']);
+        DetailJadwal::firstOrCreate(['jadwal_id' => $j3->id, 'siswa_id' => $studentModels[5]->id], ['status_penugasan' => 'Aktif']);
 
-            // Regu 2 -> Gedung PPK (Toilet 3, 4)
-            $j4 = JadwalPiket::firstOrCreate([
-                'hari' => $day,
-                'minggu_ke' => 1,
-                'regu_id' => $regu2->id,
-                'toilet_id' => $toiletModels[3]->id,
-            ], ['status_jadwal' => 'Aktif']);
-            DetailJadwal::firstOrCreate(['jadwal_id' => $j4->id, 'siswa_id' => $studentModels[5]->id], ['status_penugasan' => 'Aktif']);
-            DetailJadwal::firstOrCreate(['jadwal_id' => $j4->id, 'siswa_id' => $studentModels[7]->id], ['status_penugasan' => 'Aktif']);
-        }
+        $j4 = JadwalPiket::firstOrCreate([
+            'hari' => 'Selasa',
+            'minggu_ke' => 1,
+            'regu_id' => $regu2->id,
+            'toilet_id' => $toiletModels[3]->id,
+        ], ['status_jadwal' => 'Aktif']);
+        DetailJadwal::firstOrCreate(['jadwal_id' => $j4->id, 'siswa_id' => $studentModels[6]->id], ['status_penugasan' => 'Aktif']);
+        DetailJadwal::firstOrCreate(['jadwal_id' => $j4->id, 'siswa_id' => $studentModels[7]->id], ['status_penugasan' => 'Aktif']);
     }
 }

@@ -17,10 +17,10 @@
 ## 📌 1. INFORMASI UMUM & ARSITEKTUR SISTEM
 
 ### 1.1 Deskripsi Proyek
-**ResikKita** adalah aplikasi web monitoring sanitasi dan tata kelola jadwal piket toilet sekolah berbasis framework Laravel 11. Aplikasi dirancang dengan arsitektur bersih (*clean architecture*), memisahkan *business logic* ke dalam Service Layer (`ResikKitaService`, `SpreadsheetService`) dan memecah controller monolitik menjadi 12 modul domain controller independen.
+**ResikKita** adalah aplikasi web untuk memantau kebersihan toilet dan mengelola jadwal piket sekolah menggunakan framework Laravel. Logika bisnis dipisahkan ke dalam Service Layer (`ResikKitaService`, `SpreadsheetService`) dengan pembagian controller per modul.
 
 ### 1.2 Diagram Entitas Basis Data (Entity Relationship Diagram)
-Skema database telah dioptimalkan sesuai kaidah normalisasi 2NF/3NF berdasarkan arahan pembimbing:
+Skema database telah disesuaikan dengan aturan normalisasi (3NF) sesuai arahan guru pembimbing:
 
 ```mermaid
 erDiagram

@@ -343,11 +343,11 @@ try {
 ```
 
 **Penjelasan (urutan operasi dalam transaction / trigger yang terlibat):**  
-Operasi database transaction ini menerapkan prinsip integritas ACID (*Atomicity, Consistency, Isolation, Durability*) untuk menjalankan 2 aksi secara simultan (*All or Nothing*):
-1. Perintah `START TRANSACTION` membuka sesi transaksi.
-2. Query pertama memasukkan riwayat evaluasi kebersihan fisik toilet pada tabel `histori_pengerjaan`.
-3. Query kedua mencatat log presensi kehadiran siswa (`Hadir` / `Tidak Hadir` / `Sakit` / `Izin`) pada tabel `kehadiran_siswa`.
-4. Jika kedua operasi berhasil tanpa kendala constraint, perintah `COMMIT` menyimpan data permanen ke basis data. Jika salah satu query gagal, perintah `ROLLBACK` membatalkan seluruh perubahan agar tidak terjadi inkonsistensi data presensi siswa tanpa bukti laporan kebersihan.
+Transaksi database ini digunakan agar dua operasi penyimpanan berjalan bersamaan:
+1. `START TRANSACTION` membuka sesi transaksi.
+2. Query pertama menyimpan hasil pemeriksaan kebersihan toilet ke tabel `histori_pengerjaan`.
+3. Query kedua menyimpan status kehadiran siswa (`Hadir` / `Tidak Hadir` / `Sakit` / `Izin`) ke tabel `kehadiran_siswa`.
+4. Jika kedua query berhasil, `COMMIT` menyimpan perubahan secara permanen. Jika salah satu gagal, `ROLLBACK` membatalkan seluruh perubahan agar data laporan dan presensi tetap sinkron.
 
 ---
 
@@ -396,4 +396,4 @@ $summary = DB::select(
 ```
 
 **Penjelasan (fungsi agregat dan kolom GROUP BY / HAVING yang dipakai):**  
-Query agregasi ini memanfaatkan fungsi `COUNT(h.id)` untuk menghitung total frekuensi laporan kebersihan per status. Klausa `GROUP BY h.status_kebersihan` mengelompokkan data ke dalam kategori (`Bersih`, `Perlu dibersihkan`, `Rusak`, atau `Tidak Bertugas`). Selanjutnya, klausa `HAVING total_laporan >= ?` dengan parameter binding menyaring kelompok agregat agar hanya kategori yang memiliki minimal `?` laporan yang ditampilkan pada grafik rekapitulasi dashboard guru.
+Query ini menggunakan fungsi `COUNT(h.id)` untuk menghitung jumlah laporan kebersihan per status. `GROUP BY h.status_kebersihan` mengelompokkan data berdasarkan kategori (`Bersih`, `Perlu dibersihkan`, `Rusak`, atau `Tidak Bertugas`), lalu `HAVING total_laporan >= ?` menyaring hasil agar hanya status yang memiliki minimal `?` laporan yang ditampilkan pada grafik dashboard.
