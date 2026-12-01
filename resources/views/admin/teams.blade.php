@@ -25,7 +25,14 @@
             @csrf
             <label class="field">
                 <span>Nama Regu Rombel</span>
-                <input name="nama_regu" value="{{ old('nama_regu') }}" placeholder="Contoh: PPLG XI-3" required maxlength="100">
+                <select name="nama_regu" id="nama_regu_select" required>
+                    <option value="" disabled {{ old('nama_regu') ? '' : 'selected' }}>-- Pilih Rombel --</option>
+                    @foreach ($rombels as $rombel)
+                        <option value="{{ $rombel }}" {{ old('nama_regu') === $rombel ? 'selected' : '' }}>
+                            {{ $rombel }}
+                        </option>
+                    @endforeach
+                </select>
             </label>
 
             <label class="field">
@@ -42,10 +49,10 @@
 
             <label class="field">
                 <span>Ketua Regu (Siswa)</span>
-                <select name="ketua_siswa_id">
+                <select name="ketua_siswa_id" id="ketua_siswa_select">
                     <option value="">-- Pilih Ketua Regu (Opsional) --</option>
                     @foreach ($students as $s)
-                        <option value="{{ $s->id }}" {{ old('ketua_siswa_id') == $s->id ? 'selected' : '' }}>
+                        <option value="{{ $s->id }}" data-rombel="{{ $s->rombel }}" {{ old('ketua_siswa_id') == $s->id ? 'selected' : '' }}>
                             {{ $s->nama_lengkap }} ({{ $s->rombel }})
                         </option>
                     @endforeach

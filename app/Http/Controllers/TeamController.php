@@ -22,12 +22,14 @@ class TeamController extends Controller
 
         $buildings = MasterGedung::orderBy('nama_gedung')->get();
         $students = Siswa::where('status_siswa', 'Aktif')->orderBy('nama_lengkap')->get();
+        $rombels = $students->pluck('rombel')->unique()->sort()->values();
 
         return view('admin.teams', [
             'teams' => $teams,
             'teamsByRombel' => $teamsByRombel,
             'buildings' => $buildings,
             'students' => $students,
+            'rombels' => $rombels,
         ]);
     }
 
