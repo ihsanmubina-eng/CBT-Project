@@ -41,7 +41,7 @@
             <form class="form-stack {{ $studentHasError ? '' : 'is-hidden' }}" id="student-panel" method="post" action="{{ route('login.student') }}" data-auth-panel="student" aria-hidden="{{ $studentHasError ? 'false' : 'true' }}">
                 @csrf
                 <label class="field"><span>Kode dari guru</span><input name="token" value="{{ old('token') }}" placeholder="Contoh: PKT-7821" autocomplete="off" required></label>
-                <label class="field"><span>Regu piket</span><select name="team" required>@foreach (range(1, 4) as $team)<option value="{{ $team }}" @selected((int) old('team', 1) === $team)>Regu {{ $team }}</option>@endforeach</select></label>
+                <label class="field"><span>Regu piket</span><select name="team" required>@if (isset($teams) && $teams->isNotEmpty())@foreach ($teams as $t)<option value="{{ $t->id }}" @selected((int) old('team') === $t->id)>{{ $t->nama_regu }}{{ $t->leader?->rombel ? ' — ' . $t->leader->rombel : '' }}{{ $t->building ? ' (' . $t->building->nama_gedung . ')' : '' }}</option>@endforeach @else @foreach (range(1, 6) as $team)<option value="{{ $team }}" @selected((int) old('team', 1) === $team)>Regu {{ $team }}</option>@endforeach @endif</select></label>
                 <button class="button button-primary button-full" type="submit"><i data-lucide="key-round"></i>Lihat tugas regu</button>
                 <p class="form-hint"><i data-lucide="info"></i>Gunakan token aktif yang dibagikan guru hari ini.</p>
             </form>

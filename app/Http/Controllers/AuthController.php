@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\MasterRegu;
 use App\Models\TokenAkses;
 use App\Services\ResikKitaService;
 use Illuminate\Http\RedirectResponse;
@@ -34,7 +35,9 @@ class AuthController extends Controller
             return redirect()->route('petugas.dashboard');
         }
 
-        return view('auth.login');
+        $teams = MasterRegu::with(['leader', 'building'])->orderBy('id')->get();
+
+        return view('auth.login', compact('teams'));
     }
 
     public function authenticate(Request $request): RedirectResponse
@@ -66,7 +69,7 @@ class AuthController extends Controller
     {
         $input = $request->validate([
             'token' => ['required', 'string', 'max:30'],
-            'team' => ['required', 'integer', 'between:1,4'],
+            'team' => ['required', 'integer', 'min:1'],
         ]);
 
         $token = TokenAkses::query()
