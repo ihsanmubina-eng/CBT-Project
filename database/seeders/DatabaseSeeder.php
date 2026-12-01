@@ -80,21 +80,53 @@ class DatabaseSeeder extends Seeder
             $studentModels[] = Siswa::firstOrCreate(['nis' => $s['nis']], $s);
         }
 
-        // 5. Master Regu (Relasi Gedung & Ketua Regu)
+        // 5. Master Regu (1 Regu = 1 Gedung, 6 Regu = 1 Rombel)
         $regu1 = MasterRegu::firstOrCreate([
             'nama_regu' => 'Regu 1',
-        ], [
             'gedung_id' => $g1->id,
-            'ketua_siswa_id' => $studentModels[0]->id, // Jasmine Gassania Hasiq
+        ], [
+            'ketua_siswa_id' => $studentModels[2]->id, // M Lutfi Rojabi (HTL XI-1)
             'keterangan' => 'Bertanggung jawab atas kebersihan seluruh WC di Gedung Mewah',
         ]);
 
         $regu2 = MasterRegu::firstOrCreate([
             'nama_regu' => 'Regu 2',
-        ], [
             'gedung_id' => $g2->id,
-            'ketua_siswa_id' => $studentModels[4]->id, // Dimas Yuda Andressa
+        ], [
+            'ketua_siswa_id' => $studentModels[3]->id, // Lexa Rama Danifa (HTL XI-1)
             'keterangan' => 'Bertanggung jawab atas kebersihan seluruh WC di Gedung Pajajaran 1',
+        ]);
+
+        MasterRegu::firstOrCreate([
+            'nama_regu' => 'Regu 3',
+            'gedung_id' => $g3->id,
+        ], [
+            'ketua_siswa_id' => $studentModels[4]->id, // Dimas Yuda Andressa (HTL XI-1)
+            'keterangan' => 'Bertanggung jawab atas kebersihan seluruh WC di Gedung Pajajaran 2',
+        ]);
+
+        MasterRegu::firstOrCreate([
+            'nama_regu' => 'Regu 4',
+            'gedung_id' => $g4->id,
+        ], [
+            'ketua_siswa_id' => $studentModels[5]->id, // Achmad Alfath (HTL XI-1)
+            'keterangan' => 'Bertanggung jawab atas kebersihan seluruh WC di Gedung Siliwangi',
+        ]);
+
+        MasterRegu::firstOrCreate([
+            'nama_regu' => 'Regu 5',
+            'gedung_id' => $g5->id,
+        ], [
+            'ketua_siswa_id' => $studentModels[2]->id, // M Lutfi Rojabi (HTL XI-1)
+            'keterangan' => 'Bertanggung jawab atas kebersihan seluruh WC di Gedung Cinema',
+        ]);
+
+        MasterRegu::firstOrCreate([
+            'nama_regu' => 'Regu 6',
+            'gedung_id' => $g6->id,
+        ], [
+            'ketua_siswa_id' => $studentModels[3]->id, // Lexa Rama Danifa (HTL XI-1)
+            'keterangan' => 'Bertanggung jawab atas kebersihan seluruh WC di Gedung RPS',
         ]);
 
         // 6. Token Akses Hari Ini

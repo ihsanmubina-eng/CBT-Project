@@ -77,9 +77,9 @@
     <div class="surface-heading">
         <div>
             <h2>Regu di {{ $team->building->nama_gedung ?? 'Gedung Ini' }}</h2>
-            <p>Total {{ $buildingTeams->count() }} / 4 regu terdaftar di gedung ini.</p>
+            <p>Total {{ $buildingTeams->count() }} / 6 regu terdaftar di gedung ini.</p>
         </div>
-        <span class="badge badge-blue">{{ $buildingTeams->count() }} / 4 Regu</span>
+        <span class="badge badge-blue">{{ $buildingTeams->count() }} / 6 Regu</span>
     </div>
 
     <div style="display:flex; flex-direction:column; gap:8px; margin-top:12px;">

@@ -101,7 +101,7 @@
     <div class="surface-heading">
         <div>
             <h2>Daftar Master Regu per Rombel</h2>
-            <p>Total {{ $teams->count() }} regu terdaftar dalam {{ $teamsByRombel->count() }} rombel (maksimal 4 regu per rombel).</p>
+            <p>Total {{ $teams->count() }} regu terdaftar dalam {{ $teamsByRombel->count() }} rombel (maksimal 6 regu per rombel).</p>
         </div>
     </div>
 
@@ -113,7 +113,7 @@
                         <i data-lucide="users" style="width:16px; height:16px; color:var(--accent)"></i>
                         <strong style="font-family:'Manrope',sans-serif; font-size:15px;">Rombel {{ $rombel }}</strong>
                     </div>
-                    <span class="badge badge-blue">{{ $rombelTeams->count() }} / 4 Regu</span>
+                    <span class="badge badge-blue">{{ $rombelTeams->count() }} / 6 Regu</span>
                 </div>
 
                 <div style="padding:12px 16px; display:flex; flex-direction:column; gap:8px;">
