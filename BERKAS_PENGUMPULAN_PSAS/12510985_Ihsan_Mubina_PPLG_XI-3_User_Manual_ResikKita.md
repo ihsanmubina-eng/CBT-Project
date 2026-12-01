@@ -58,16 +58,19 @@ Panduan ini disusun sebagai acuan penggunaan aplikasi **ResikKita** untuk mengel
 **ResikKita** adalah sistem informasi berbasis web yang mengelola operasional piket toilet sekolah secara otomatis. Sistem ini mencakup pembagian jadwal rotasi harian, absensi kehadiran siswa perorangan, pelaporan kondisi fasilitas toilet, hingga pemantauan status kebersihan oleh publik sekolah secara realtime.
 
 ### 2. Hak Akses Pengguna (User Roles)
-Sistem memiliki 3 tingkat hak akses pengguna:
-1. **Administrator & Guru**:
+Sistem memiliki pembagian hak akses sebagai berikut:
+1. **Administrator**:
    * Masuk melalui akun staf (Username & Password).
-   * Berwenang mengelola data master gedung, master toilet, data regu, roster siswa, pengaturan siklus jadwal piket, generator token harian, dan arsip mutasi.
-2. **Siswa Petugas Piket**:
-   * Masuk tanpa password, cukup menggunakan **Kode Token Harian** dari guru dan memilih **Nomor Regu**.
-   * Berwenang mengisi presensi kehadiran dan mengirim laporan kebersihan toilet yang ditugaskan hari ini.
-3. **Publik (Warga Sekolah)**:
-   * Mengakses halaman `/pantau` secara langsung tanpa perlu login.
-   * Dapat melihat status penugasan piket dan kondisi kebersihan toilet hari ini.
+   * Memiliki akses penuh seluruh sistem, termasuk menu **Create User**, penghapusan data master, dan koreksi histori.
+2. **Guru**:
+   * Berwenang membuat token harian, mengelola data siswa, mengatur **Master Regu**, serta melihat jadwal piket, gedung, toilet, dan histori.
+3. **Kesiswaan**:
+   * Berwenang membuat token harian, mengelola data siswa, mengatur jadwal piket (Senin–Jumat), serta menambah dan mengubah **Master Gedung** dan **Master Toilet**.
+4. **Siswa Petugas Piket**:
+   * Masuk tanpa password menggunakan **Kode Token Harian** dari guru dan memilih **Nomor Regu**.
+   * Berwenang mengisi presensi kehadiran dan mengirim laporan kebersihan toilet hari ini.
+5. **Publik (Warga Sekolah)**:
+   * Mengakses halaman `/pantau` secara langsung tanpa login untuk melihat status piket dan kebersihan toilet hari ini.
 
 ---
 
@@ -150,14 +153,14 @@ Digunakan untuk mendata toilet di setiap gedung dan lantai:
 ---
 
 #### d. Data Master Regu Kebersihan
-Digunakan untuk membagi kelompok regu piket per gedung binaan:
+Digunakan oleh Admin dan Guru untuk membagi kelompok regu piket per gedung dan rombel:
 
 ![Master Regu](assets/annotated_06_manajemen_master_regu.png)
 
 * **Form Tambah Regu (1)**: Masukkan nama regu, pilih gedung binaan, ketua regu, lalu klik **+ Simpan Master Regu**.
 * **Informasi Relasi Regu (2)**: Penjelasan prinsip 1 regu bertanggung jawab pada 1 wilayah gedung sekolah.
-* **Tabel Daftar Regu (3)**: Menampilkan seluruh kelompok regu piket, gedung, dan nama ketua siswa.
-* **Tombol Edit & Hapus (4)**: Mengubah nama/ketua regu atau menghapus regu piket.
+* **Card Regu per Rombel (3)**: Menampilkan card per rombel (maksimal 4 regu per rombel) berisi nama regu, gedung, dan nama ketua siswa.
+* **Tombol Edit & Hapus (4)**: Membuka halaman edit regu (beserta daftar regu lain di gedung yang sama) atau menghapus regu piket.
 
 ---
 
@@ -178,7 +181,7 @@ Digunakan untuk mengatur rotasi jadwal piket 4 mingguan dan pembagian toilet:
 
 ![Jadwal Piket](assets/annotated_08_jadwal_piket_dan_absensi.png)
 
-* **Pilihan Jadwal (1)**: Pilih hari piket (Senin-Minggu), minggu rotasi (1-4), nomor regu, gedung, dan toilet.
+* **Pilihan Jadwal (1)**: Pilih hari piket (Senin-Jumat), minggu rotasi (1-4), nomor regu, gedung, dan toilet.
 * **Tombol Simpan (2)**: Klik tombol **Simpan Jadwal** untuk mengesahkan penugasan baru.
 * **Upload Jadwal Semester (3)**: Area untuk mengaktifkan jadwal 1 semester langsung via file Excel.
 * **Tabel Siklus Aktif (4)**: Daftar jadwal penugasan perorangan lengkap dengan status kehadiran masing-masing siswa.
