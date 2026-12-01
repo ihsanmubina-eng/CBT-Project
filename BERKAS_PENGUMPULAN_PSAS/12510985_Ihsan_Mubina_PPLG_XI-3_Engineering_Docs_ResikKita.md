@@ -105,9 +105,9 @@ erDiagram
 
 ---
 
-### FITUR 5: Manajemen Master Regu Kebersihan
+### FITUR 5: Manajemen Regu Rombel Kebersihan
 * **Modul:** `Team Organization` | **Tingkat Kesulitan:** Medium | **Status:** Selesai
-* **User Story:** Sebagai Admin/Guru, saya ingin mengelompokkan regu piket per gedung dan rombel (maksimal 6 regu per rombel, 1 regu 1 gedung) serta menunjuk ketua regu.
+* **User Story:** Sebagai Admin/Guru, saya ingin memilih rombel dari daftar siswa aktif untuk membuat regu otomatis ke 6 gedung sekolah (1 regu 1 gedung, 6 regu per rombel) serta menunjuk ketua regu yang tersaring sesuai rombelnya.
 * **Skema Tabel:** `master_regu` (`id`, `nama_regu`, `gedung_id`, `ketua_siswa_id`, `keterangan`).
 * **Relasi:**
   - `belongsTo(MasterGedung::class, 'gedung_id')`

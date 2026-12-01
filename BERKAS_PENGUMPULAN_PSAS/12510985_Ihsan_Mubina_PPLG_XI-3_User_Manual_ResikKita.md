@@ -38,7 +38,7 @@ Panduan ini disusun sebagai acuan penggunaan aplikasi **ResikKita** untuk mengel
     * a. Dashboard Utama Admin & Token Harian .................................................. 8
     * b. Data Master Gedung ..................................................................... 9
     * c. Data Master Toilet .................................................................... 10
-    * d. Data Master Regu Kebersihan ........................................................... 11
+    * d. Data Regu Rombel ................................................................. 11
     * e. Data Siswa & Manajemen Mutasi ........................................................ 12
     * f. Pengaturan Jadwal Piket & Siklus ...................................................... 13
     * g. Histori Data & Mutasi Kesiswaan ....................................................... 14
@@ -152,15 +152,15 @@ Digunakan untuk mendata toilet di setiap gedung dan lantai:
 
 ---
 
-#### d. Data Master Regu Kebersihan
-Digunakan oleh Admin dan Guru untuk membagi kelompok regu piket per gedung dan rombel:
+#### d. Data Regu Rombel
+Digunakan oleh Admin dan Guru untuk membagi regu piket per rombel untuk ke-6 gedung sekolah:
 
-![Master Regu](assets/annotated_06_manajemen_master_regu.png)
+![Regu Rombel](assets/annotated_06_manajemen_master_regu.png)
 
-* **Form Tambah Regu (1)**: Masukkan nama regu, pilih gedung binaan, ketua regu, lalu klik **+ Simpan Master Regu**.
+* **Form Tambah Regu Rombel (1)**: Pilih **Nama Regu Rombel**, pilih **Gedung Tanggung Jawab** (default `Semua Gedung (6 Gedung Otomatis)`), pilih **Ketua Regu** (otomatis tersaring sesuai rombel), lalu klik **+ Simpan Regu Rombel**.
 * **Informasi Relasi Regu (2)**: Penjelasan prinsip 1 regu bertanggung jawab pada 1 wilayah gedung sekolah.
 * **Card Regu per Rombel (3)**: Menampilkan card per rombel (maksimal 6 regu per rombel, 1 regu per gedung) berisi nama regu, gedung, dan nama ketua siswa.
-* **Tombol Edit & Hapus (4)**: Membuka halaman edit regu (beserta daftar regu lain di gedung yang sama) atau menghapus regu piket.
+* **Tombol Edit & Hapus (4)**: Membuka halaman edit regu (beserta daftar 6 gedung milik rombel tersebut untuk diedit satu per satu) atau menghapus regu piket.
 
 ---
 
