@@ -1,14 +1,14 @@
 @extends('layouts.app')
 
-@section('title', 'Master Regu')
-@section('page-title', 'Manajemen Master Regu Piket')
+@section('title', 'Regu Rombel')
+@section('page-title', 'Manajemen Regu Rombel Piket')
 
 @section('content')
 <div class="page-heading">
     <div>
         <p class="eyebrow">PENGORGANISASIAN PIKET</p>
-        <h1>Master Regu</h1>
-        <p>Kelola pembagian regu piket, penetapan wilayah gedung tanggung jawab, dan ketua regu siswa.</p>
+        <h1>Regu Rombel</h1>
+        <p>Kelola pembagian regu rombel piket, penetapan wilayah gedung tanggung jawab, dan ketua regu siswa.</p>
     </div>
 </div>
 
@@ -16,16 +16,16 @@
     <div class="surface surface-pad">
         <div class="surface-heading">
             <div>
-                <h2>Tambah Master Regu</h2>
-                <p>Kunci regu ke gedung tertentu dan tetapkan ketua siswa.</p>
+                <h2>Tambah Regu Rombel</h2>
+                <p>Kunci regu rombel ke gedung tertentu dan tetapkan ketua siswa.</p>
             </div>
             <i data-lucide="shield-plus"></i>
         </div>
         <form class="form-stack" method="post" action="{{ route('teams.store') }}">
             @csrf
             <label class="field">
-                <span>Nama Regu</span>
-                <input name="nama_regu" value="{{ old('nama_regu') }}" placeholder="Contoh: Regu 1" required maxlength="100">
+                <span>Nama Regu Rombel</span>
+                <input name="nama_regu" value="{{ old('nama_regu') }}" placeholder="Contoh: PPLG XI-3" required maxlength="100">
             </label>
 
             <label class="field">

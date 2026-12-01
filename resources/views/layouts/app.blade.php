@@ -29,7 +29,7 @@
             @endif
             <a class="nav-link {{ request()->routeIs('students.*') ? 'active' : '' }}" href="{{ route('students.index') }}"><i data-lucide="graduation-cap"></i><span>Data Siswa</span></a>
             <a class="nav-link {{ request()->routeIs('schedule.*') ? 'active' : '' }}" href="{{ route('schedule.index') }}"><i data-lucide="calendar-days"></i><span>Jadwal Piket</span></a>
-            <a class="nav-link {{ request()->routeIs('teams.*') ? 'active' : '' }}" href="{{ route('teams.index') }}"><i data-lucide="shield-check"></i><span>Master Regu</span></a>
+            <a class="nav-link {{ request()->routeIs('teams.*') ? 'active' : '' }}" href="{{ route('teams.index') }}"><i data-lucide="shield-check"></i><span>Regu Rombel</span></a>
             <a class="nav-link {{ request()->routeIs('buildings.*') ? 'active' : '' }}" href="{{ route('buildings.index') }}"><i data-lucide="building-2"></i><span>Master Gedung</span></a>
             <a class="nav-link {{ request()->routeIs('toilets.*') ? 'active' : '' }}" href="{{ route('toilets.index') }}"><i data-lucide="toilet"></i><span>Master Toilet</span></a>
             <a class="nav-link {{ request()->routeIs('history.*') ? 'active' : '' }}" href="{{ route('history.index') }}"><i data-lucide="history"></i><span>Histori Data</span></a>
