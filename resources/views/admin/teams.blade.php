@@ -31,7 +31,7 @@
             <label class="field">
                 <span>Gedung Tanggung Jawab</span>
                 <select name="gedung_id" required>
-                    <option value="" disabled selected>-- Pilih Gedung --</option>
+                    <option value="all" {{ old('gedung_id', 'all') === 'all' ? 'selected' : '' }}>Semua Gedung ({{ $buildings->count() }} Gedung Otomatis)</option>
                     @foreach ($buildings as $b)
                         <option value="{{ $b->id }}" {{ old('gedung_id') == $b->id ? 'selected' : '' }}>
                             {{ $b->nama_gedung }}
@@ -58,7 +58,7 @@
             </label>
 
             <button class="button button-primary" type="submit">
-                <i data-lucide="plus"></i>Simpan Master Regu
+                <i data-lucide="plus"></i>Simpan Regu Rombel
             </button>
         </form>
     </div>
@@ -100,7 +100,7 @@
 <div class="surface surface-pad">
     <div class="surface-heading">
         <div>
-            <h2>Daftar Master Regu per Rombel</h2>
+            <h2>Daftar Regu Rombel</h2>
             <p>Total {{ $teams->count() }} regu terdaftar dalam {{ $teamsByRombel->count() }} rombel (maksimal 6 regu per rombel).</p>
         </div>
     </div>

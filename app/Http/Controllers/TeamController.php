@@ -33,16 +33,33 @@ class TeamController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
+        $isAllBuildings = $request->input('gedung_id') === 'all';
+
         $data = $request->validate([
             'nama_regu' => ['required', 'string', 'max:100'],
-            'gedung_id' => ['required', 'exists:master_gedung,id'],
+            'gedung_id' => $isAllBuildings ? ['required', 'in:all'] : ['required', 'exists:master_gedung,id'],
             'ketua_siswa_id' => ['nullable', 'exists:siswa,id'],
             'keterangan' => ['nullable', 'string', 'max:255'],
         ]);
 
+        if ($isAllBuildings) {
+            $buildings = MasterGedung::orderBy('id')->get();
+            foreach ($buildings as $building) {
+                MasterRegu::firstOrCreate([
+                    'nama_regu' => $data['nama_regu'],
+                    'gedung_id' => $building->id,
+                ], [
+                    'ketua_siswa_id' => $data['ketua_siswa_id'] ?? null,
+                    'keterangan' => $data['keterangan'] ?? "Bertanggung jawab di {$building->nama_gedung}",
+                ]);
+            }
+
+            return redirect()->route('teams.index')->with('success', "Regu Rombel {$data['nama_regu']} berhasil ditambahkan untuk {$buildings->count()} gedung.");
+        }
+
         MasterRegu::create($data);
 
-        return redirect()->route('teams.index')->with('success', "Master Regu {$data['nama_regu']} berhasil ditambahkan.");
+        return redirect()->route('teams.index')->with('success', "Regu Rombel {$data['nama_regu']} berhasil ditambahkan.");
     }
 
     public function edit(int $id): View
