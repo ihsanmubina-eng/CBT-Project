@@ -15,13 +15,11 @@
 
 ## KATA PENGANTAR
 
-Puji syukur ke hadirat Allah SWT atas rahmat dan karunia-Nya sehingga Buku Panduan Pengguna (*User Manual*) aplikasi **ResikKita** ini dapat diselesaikan dengan baik.
+Puji syukur ke hadirat Tuhan Yang Maha Esa, Buku Panduan Pengguna (*User Manual*) aplikasi **ResikKita** dapat diselesaikan dengan baik.
 
-ResikKita adalah aplikasi web yang dibuat untuk mempermudah pengelolaan piket toilet di lingkungan SMK Wikrama Bogor. Dengan sistem ini, pembagian jadwal piket, presensi siswa petugas, hingga pemantauan kondisi kebersihan toilet dapat dilakukan secara transparan dan terdata rapi tanpa lembaran kertas manual.
+Panduan ini disusun sebagai acuan penggunaan aplikasi **ResikKita** untuk mengelola jadwal piket, presensi petugas, dan pemantauan kebersihan toilet di SMK Wikrama Bogor bagi Admin, Guru, Kesiswaan, Siswa Petugas, dan Warga Sekolah.
 
-Buku panduan ini disusun sebagai pedoman praktis bagi seluruh pengguna sistem, mulai dari Administrator, Guru Pembina, Siswa Petugas Piket, hingga Warga Sekolah. Semoga panduan ini bermanfaat untuk mendukung terciptanya lingkungan sekolah yang bersih, sehat, dan nyaman.
-
-*Bogor, 30 November 2026*  
+*Bogor, 1 Desember 2026*  
 **Ihsan Mubina**
 
 ---
@@ -262,8 +260,4 @@ Halaman ini dapat diakses secara bebas oleh seluruh warga sekolah melalui alamat
 | **Lupa Password Staf** | Lupa kata sandi akun login panel admin/guru. | Hubungi Super Administrator sekolah untuk melakukan reset password akun Anda. |
 
 ### Penutup
-Buku Panduan Pengguna (*User Manual*) aplikasi **ResikKita** ini disusun sebagai panduan operasional resmi dalam pelaksanaan Penilaian Sumatif Akhir Semester (PSAS) Tahun Ajaran 2026/2027 di SMK Wikrama Bogor.
-
-Semoga aplikasi ini dapat terus dikembangkan dan bermanfaat secara berkelanjutan dalam menjaga kebersihan lingkungan sekolah, melatih kedisiplinan siswa, dan mewujudkan fasilitas sekolah yang bersih dan berbudaya lingkungan.
-
-*SMK Wikrama Bogor — Dibuat untuk Indonesia.*
+Demikian panduan penggunaan aplikasi **ResikKita** untuk pelaksanaan PSAS Tahun Ajaran 2026/2027 di SMK Wikrama Bogor. Semoga panduan ini membantu operasional piket kebersihan sekolah berjalan lebih tertib dan terdata.
