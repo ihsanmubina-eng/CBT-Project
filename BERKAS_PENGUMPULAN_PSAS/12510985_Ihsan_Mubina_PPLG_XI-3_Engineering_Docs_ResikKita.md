@@ -14,7 +14,7 @@
 
 ---
 
-## 📌 1. INFORMASI UMUM & ARSITEKTUR SISTEM
+## 1. INFORMASI UMUM & ARSITEKTUR SISTEM
 
 ### 1.1 Deskripsi Proyek
 **ResikKita** adalah aplikasi web untuk memantau kebersihan toilet dan mengelola jadwal piket sekolah menggunakan framework Laravel. Logika bisnis dipisahkan ke dalam Service Layer (`ResikKitaService`, `SpreadsheetService`) dengan pembagian controller per modul.
@@ -46,186 +46,168 @@ erDiagram
 
 ---
 
-## 🚀 2. DOKUMENTASI RINCIAN FITUR (CARD ENGINEERING DOCS)
+## 2. DOKUMENTASI RINCIAN FITUR
 
-### FITUR 1: Autentikasi Pengguna & Multi-Role Authorization
-* **Modul:** `Authentication & Security` | **Tingkat Kesulitan:** Medium | **Status:** Done ✅
-* **User Story:** Sebagai Guru/Staf, saya ingin login menggunakan kredensial akun terenkripsi agar dapat mengelola jadwal dan data kebersihan sekolah secara aman.
-* **Pencegahan Keamanan:**
-  - Enkripsi kata sandi menggunakan algoritma `Bcrypt` (12 rounds).
-  - Regenerasi session ID saat login (`$request->session()->regenerate()`) untuk mencegah serangan *Session Fixation*.
-  - CSRF Token protection pada setiap request form mutasi data (`@csrf`).
-  - Proteksi middleware `auth` dan pengecekan role staf.
+### FITUR 1: Autentikasi Pengguna & Pembagian Hak Akses
+* **Modul:** `Authentication & Security` | **Tingkat Kesulitan:** Medium | **Status:** Selesai
+* **User Story:** Sebagai Guru/Staf, saya ingin masuk menggunakan akun terenkripsi agar dapat mengelola jadwal dan data kebersihan sekolah sesuai hak akses peran masing-masing.
+* **Keamanan:**
+  - Enkripsi kata sandi menggunakan `Bcrypt`.
+  - Regenerasi session ID saat login (`$request->session()->regenerate()`) untuk mencegah *Session Fixation*.
+  - Perlindungan CSRF Token pada form (`@csrf`).
+  - Proteksi middleware `auth` dan pembatasan peran (`Admin`, `Guru`, `Kesiswaan`) melalui `EnsureRole`.
 * **Endpoint:**
-  - `GET /login` ➔ `AuthController@login` (Tampilan login)
-  - `POST /login` ➔ `AuthController@authenticate` (Validasi login)
-  - `POST /logout` ➔ `AuthController@logout` (Terminasi sesi)
+  - `GET /login` -> `AuthController@login`
+  - `POST /login` -> `AuthController@authenticate`
+  - `POST /logout` -> `AuthController@logout`
 
 ---
 
 ### FITUR 2: CRUD Master Data Gedung
-* **Modul:** `Master Location` | **Tingkat Kesulitan:** Low | **Status:** Done ✅
-* **User Story:** Sebagai Admin, saya ingin mendaftarkan gedung sekolah agar toilet dapat dipetakan secara akurat per lokasi fisik.
+* **Modul:** `Master Location` | **Tingkat Kesulitan:** Low | **Status:** Selesai
+* **User Story:** Sebagai Admin/Kesiswaan, saya ingin mengelola data gedung sekolah agar lokasi toilet terdata per gedung.
 * **Skema Tabel:** `master_gedung` (`id`, `nama_gedung`, `deskripsi`, `timestamps`).
 * **Validasi Data:** `nama_gedung` wajib diisi, unik, maksimal 80 karakter.
 * **Endpoint:**
-  - `GET /gedung` ➔ `BuildingController@index`
-  - `POST /gedung` ➔ `BuildingController@store`
-  - `PUT /gedung/{id}` ➔ `BuildingController@update`
-  - `DELETE /gedung/{id}` ➔ `BuildingController@destroy`
+  - `GET /gedung` -> `BuildingController@index`
+  - `POST /gedung` -> `BuildingController@store`
+  - `PUT /gedung/{id}` -> `BuildingController@update`
+  - `DELETE /gedung/{id}` -> `BuildingController@destroy`
 
 ---
 
-### FITUR 3: CRUD Master Data Toilet & Pemetaan Bilik
-* **Modul:** `Master Sanitation` | **Tingkat Kesulitan:** Medium | **Status:** Done ✅
-* **User Story:** Sebagai Admin, saya ingin mendata seluruh bilik toilet beserta jenis (Putra/Putri/Guru) dan lantainya agar dapat dijadwalkan piket.
+### FITUR 3: CRUD Master Data Toilet
+* **Modul:** `Master Sanitation` | **Tingkat Kesulitan:** Medium | **Status:** Selesai
+* **User Story:** Sebagai Admin/Kesiswaan, saya ingin mendata setiap toilet beserta jenis dan lantainya agar dapat dijadwalkan piket.
 * **Skema Tabel:** `master_toilet` (`id`, `gedung_id`, `nama_toilet`, `lantai`, `jenis_toilet`, `jumlah_bilik`, `status_toilet`).
-* **Integritas Relasi:** `gedung_id` merujuk ke `master_gedung.id` dengan aturan `restrictOnDelete()`. Eager loading `with('building')` digunakan untuk mencegah masalah *N+1 query*.
+* **Relasi & Integritas:** `gedung_id` merujuk ke `master_gedung.id` dengan aturan `restrictOnDelete()`. Eager loading `with('building')` dipakai untuk menghindari N+1 query.
 * **Unique Composite Key:** `['gedung_id', 'nama_toilet', 'lantai']`.
 * **Endpoint:**
-  - `GET /toilet` ➔ `ToiletController@index`
-  - `POST /toilet` ➔ `ToiletController@store`
-  - `PUT /toilet/{id}` ➔ `ToiletController@update`
-  - `DELETE /toilet/{id}` ➔ `ToiletController@destroy`
+  - `GET /toilet` -> `ToiletController@index`
+  - `POST /toilet` -> `ToiletController@store`
+  - `PUT /toilet/{id}` -> `ToiletController@update`
+  - `DELETE /toilet/{id}` -> `ToiletController@destroy`
 
 ---
 
-### FITUR 4: CRUD Data Siswa & Riwayat Mutasi Rombel
-* **Modul:** `Student Management` | **Tingkat Kesulitan:** Medium | **Status:** Done ✅
-* **User Story:** Sebagai Staf, saya ingin mendata siswa beserta riwayat mutasi rombel agar rekam jejak piket lama tidak hilang saat siswa berpindah kelas.
+### FITUR 4: CRUD Data Siswa & Riwayat Mutasi
+* **Modul:** `Student Management` | **Tingkat Kesulitan:** Medium | **Status:** Selesai
+* **User Story:** Sebagai Staf, saya ingin mendata siswa beserta riwayat mutasi agar rekam jejak piket sebelumnya tetap tersimpan.
 * **Skema Tabel:** `siswa` (`id`, `nis`, `nama_lengkap`, `rombel`, `status_siswa`, `tanggal_mutasi`, `jenis_mutasi`, `catatan_mutasi`).
 * **Fitur Utama:**
-  - Pencarian fleksibel berdasarkan NIS, nama siswa, atau rombel.
-  - Form mutasi siswa untuk mencatat tanggal dan alasan perpindahan kelas.
+  - Pencarian berdasarkan NIS, nama siswa, atau rombel.
+  - Form mutasi siswa untuk mencatat tanggal dan alasan pindah/lulus.
 * **Endpoint:**
-  - `GET /siswa` ➔ `StudentController@index`
-  - `POST /siswa` ➔ `StudentController@store`
-  - `PUT /siswa/{id}` ➔ `StudentController@update`
-  - `POST /siswa/{id}/mutasi` ➔ `StudentController@mutate`
+  - `GET /siswa` -> `StudentController@index`
+  - `POST /siswa` -> `StudentController@store`
+  - `PATCH /siswa/{id}/mutasi` -> `StudentController@archive`
+  - `DELETE /siswa/{id}` -> `StudentController@destroy`
 
 ---
 
 ### FITUR 5: Manajemen Master Regu Kebersihan
-* **Modul:** `Team Organization` | **Tingkat Kesulitan:** Medium | **Status:** Done ✅
-* **User Story:** Sebagai Guru, saya ingin mengelompokkan siswa ke dalam regu-regu tetap per gedung dan menunjuk ketua regu agar koordinasi tugas piket lebih tertib.
+* **Modul:** `Team Organization` | **Tingkat Kesulitan:** Medium | **Status:** Selesai
+* **User Story:** Sebagai Admin/Guru, saya ingin mengelompokkan regu piket per gedung dan rombel serta menunjuk ketua regu.
 * **Skema Tabel:** `master_regu` (`id`, `nama_regu`, `gedung_id`, `ketua_siswa_id`, `keterangan`).
-* **Relasi:** 
+* **Relasi:**
   - `belongsTo(MasterGedung::class, 'gedung_id')`
   - `belongsTo(Siswa::class, 'ketua_siswa_id')`
 * **Endpoint:**
-  - `GET /regu` ➔ `TeamController@index`
-  - `POST /regu` ➔ `TeamController@store`
-  - `GET /regu/{id}/edit` ➔ `TeamController@edit`
-  - `PUT /regu/{id}` ➔ `TeamController@update`
-  - `DELETE /regu/{id}` ➔ `TeamController@destroy`
+  - `GET /regu` -> `TeamController@index`
+  - `POST /regu` -> `TeamController@store`
+  - `GET /regu/{id}/edit` -> `TeamController@edit`
+  - `PUT /regu/{id}` -> `TeamController@update`
+  - `DELETE /regu/{id}` -> `TeamController@destroy`
 
 ---
 
-### FITUR 6: Penjadwalan Piket & Penilaian Presensi Perorangan (Absensi 1-per-1)
-* **Modul:** `Schedule & Attendance Pipeline` | **Tingkat Kesulitan:** High | **Status:** Done ✅
-* **User Story:** Sebagai Guru, saya ingin jadwal piket memecah baris data per siswa agar absensi dan status pengerjaan dapat dinilai secara individu dan adil.
-* **Logika Bisnis Baru (`ResikKitaService::formatScheduleItems`):**
-  - Jadwal piket yang menugaskan beberapa siswa pada satu toilet dipecah menjadi **1 baris per siswa**.
-  - Setiap baris memiliki `<form method="PATCH">` mandiri dengan `<input type="hidden" name="student_id">`.
-  - Siswa A dapat ditandai `Hadir` dan `Selesai`, sedangkan Siswa B dapat ditandai `Sakit` / `Izin` / `Tidak hadir` secara independen pada hari yang sama.
+### FITUR 6: Penjadwalan Piket & Presensi Perorangan
+* **Modul:** `Schedule & Attendance` | **Tingkat Kesulitan:** High | **Status:** Selesai
+* **User Story:** Sebagai Admin/Kesiswaan, saya ingin jadwal piket menampilkan status per siswa agar kehadiran dapat dinilai secara perorangan.
+* **Logika Utama (`ResikKitaService::formatScheduleItems`):**
+  - Jadwal aktif (Senin sampai Jumat) yang menugaskan beberapa siswa pada satu toilet ditampilkan per baris siswa.
+  - Setiap baris memiliki form `PATCH` dengan `student_id` agar guru/kesiswaan dapat memperbarui status hadir/izin/sakit tiap siswa secara terpisah.
 * **Endpoint:**
-  - `GET /jadwal-piket` ➔ `ScheduleController@index`
-  - `POST /jadwal-piket` ➔ `ScheduleController@store`
-  - `PATCH /jadwal-piket/{id}` ➔ `ScheduleController@update` (Update status per siswa)
-  - `DELETE /jadwal-piket/{id}` ➔ `ScheduleController@destroy`
+  - `GET /jadwal-piket` -> `ScheduleController@index`
+  - `POST /jadwal-piket` -> `ScheduleController@store`
+  - `PATCH /jadwal-piket/{id}` -> `ScheduleController@update`
+  - `POST /jadwal-piket/import` -> `ScheduleController@import`
 
 ---
 
-### FITUR 7: Portal Presensi Petugas, Token Akses Harian & Transaksi Laporan
-* **Modul:** `Inspection Portal & Transaction` | **Tingkat Kesulitan:** High | **Status:** Done ✅
-* **User Story:** Sebagai Siswa Petugas, saya ingin masuk portal menggunakan token harian dan mengisi evaluasi toilet yang otomatis tersimpan bersama data absensi saya secara atomik.
-* **Database Transaction (ACID Compliance):**
-  - Menggunakan `DB::transaction()` untuk memastikan operasi pencatatan laporan fisik di `histori_pengerjaan` dan pencatatan kehadiran di `kehadiran_siswa` dieksekusi secara *All or Nothing*.
-  - Jika terjadi kendala pada salah satu tabel, kedua operasi otomatis di-`ROLLBACK`.
-* **Alur Presensi Cerdas:**
-  - Jika siswa memilih radio **Tidak Hadir**, status kebersihan toilet otomatis diset ke **`Tidak Bertugas`** dan kolom catatan dialihkan untuk mencatat alasan ketidakhadiran (Sakit / Izin / Alpa).
+### FITUR 7: Portal Petugas, Token Harian & Transaksi Laporan
+* **Modul:** `Inspection Portal & Transaction` | **Tingkat Kesulitan:** High | **Status:** Selesai
+* **User Story:** Sebagai Siswa Petugas, saya ingin masuk menggunakan token harian dan mengirim laporan kebersihan beserta presensi dalam satu transaksi database.
+* **Transaksi Database:**
+  - Menggunakan `DB::transaction()` agar penyimpanan evaluasi kebersihan di `histori_pengerjaan` dan kehadiran di `kehadiran_siswa` (melalui `detail_jadwal_id`) berjalan bersamaan.
+  - Jika salah satu operasi gagal, transaksi otomatis di-`ROLLBACK`.
+* **Alur Ketidakhadiran:**
+  - Jika siswa memilih **Tidak Hadir**, status kebersihan otomatis diset menjadi `Tidak Bertugas` dan kolom catatan digunakan untuk alasan ketidakhadiran.
 * **Endpoint:**
-  - `POST /login/petugas` ➔ `AuthController@loginStudent` (Autentikasi token harian)
-  - `GET /petugas/dashboard` ➔ `PetugasController@dashboard` (Dasbor tugas regu)
-  - `GET /petugas/inspeksi/{id}` ➔ `PetugasController@inspect` (Form evaluasi toilet)
-  - `POST /petugas/inspeksi/{id}` ➔ `PetugasController@submitReport` (Simpan transaksi)
+  - `POST /login/siswa` -> `AuthController@loginStudent`
+  - `GET /petugas` -> `PetugasController@dashboard`
+  - `GET /petugas/periksa/{schedule_id}/{student_id}` -> `PetugasController@inspectStudent`
+  - `POST /petugas/laporan` -> `PetugasController@submitReport`
 
 ---
 
-### FITUR 8: Dasbor Monitoring Publik & Ekspor Laporan
-* **Modul:** `Public Realtime & Reporting` | **Tingkat Kesulitan:** Medium | **Status:** Done ✅
-* **User Story:** Sebagai Warga Sekolah, saya ingin memantau kondisi kebersihan seluruh toilet tanpa perlu login. Sebagai Admin, saya ingin mengekspor rekapan data ke Excel.
+### FITUR 8: Dashboard Monitoring Publik & Ekspor Laporan
+* **Modul:** `Public Monitoring & Export` | **Tingkat Kesulitan:** Medium | **Status:** Selesai
+* **User Story:** Sebagai Warga Sekolah, saya ingin melihat status kebersihan toilet tanpa login. Sebagai Staf, saya ingin mengekspor data riwayat ke Excel.
 * **Fitur Utama:**
-  - Route `/pantau` terbuka untuk publik (*unauthenticated*).
-  - Filter interaktif per gedung dan lantai toilet.
-  - Ekspor laporan bulanan/mingguan ke format Spreadsheet (.xlsx / .csv) menggunakan `Maatwebsite\Excel` via `SpreadsheetService`.
+  - Route `/pantau` terbuka untuk publik tanpa login.
+  - Ekspor arsip dan laporan ke spreadsheet (`.xlsx`) melalui `SpreadsheetService`.
 * **Endpoint:**
-  - `GET /pantau` ➔ `PublicMonitoringController@dashboard`
-  - `GET /dashboard` ➔ `DashboardController@index`
-  - `GET /laporan/export` ➔ `HistoryController@export`
+  - `GET /pantau` -> `PublicMonitoringController@dashboard`
+  - `GET /pantau/ekspor` -> `PublicMonitoringController@exportHistory`
+  - `GET /dashboard` -> `DashboardController@index`
 
 ---
 
 ### FITUR 9: Impor Massal Data via Excel / CSV
-* **Modul:** `Batch Processing` | **Tingkat Kesulitan:** Medium | **Status:** Done ✅
-* **User Story:** Sebagai Admin, saya ingin mengunggah file template Excel untuk mendaftarkan jadwal piket sekaligus tanpa mengetik satu per satu.
-* **Validasi & Integritas:**
-  - File validasi tipe MIME: `.xlsx`, `.xls`, `.csv`.
-  - Pemeriksaan keberadaan gedung dan toilet di database sebelum jadwal dimasukkan.
+* **Modul:** `Batch Import` | **Tingkat Kesulitan:** Medium | **Status:** Selesai
+* **User Story:** Sebagai Admin/Kesiswaan, saya ingin mengunggah file Excel untuk mengimpor data gedung, toilet, siswa, dan jadwal sekaligus.
+* **Validasi:** Pemeriksaan tipe file (`.xlsx`, `.xls`, `.csv`) dan validasi data relasi gedung/toilet/siswa sebelum disimpan.
 * **Endpoint:**
-  - `POST /jadwal-piket/import` ➔ `ScheduleController@import`
+  - `POST /jadwal-piket/import` -> `ScheduleController@import`
 
 ---
 
-### FITUR 10: Desain Sistem Institusional Netral & Profil Staf
-* **Modul:** `UI/UX & User Profile` | **Tingkat Kesulitan:** Medium | **Status:** Done ✅
-* **Penyempurnaan Desain (Unslop):**
-  - Mengganti seluruh badge pastel/transparan dengan token semantik solid bergaris batas hairline (`.badge-success`, `.badge-danger`, `.badge-warn`, `.badge-info`).
-  - Menghilangkan efek glow neon dan border transparan berlebih pada tombol presensi.
-  - Menghilangkan emoji non-standar (`✨`, `🧹`, `⚠️`) dari elemen dropdown.
-  - Menghilangkan instruksi teknis kodingan (`php artisan resikkita:create-staff-user`) dari halaman login.
+### FITUR 10: Profil Staf & Tampilan Antarmuka
+* **Modul:** `UI & User Profile` | **Tingkat Kesulitan:** Medium | **Status:** Selesai
+* **Tampilan Antarmuka:**
+  - Menggunakan warna netral dan aksen hijau institusional yang konsisten (`#1e5a44`) dengan badge semantik sederhana.
 * **Fitur Profil:**
-  - Pembaruan nama lengkap, username, dan unggah foto avatar (`foto`).
-  - Ganti kata sandi dengan verifikasi *current password*.
+  - Pembaruan nama lengkap, username, foto profil (`foto`), dan ganti kata sandi.
 * **Endpoint:**
-  - `GET /profil` ➔ `ProfileController@edit`
-  - `PUT /profil` ➔ `ProfileController@update`
+  - `GET /profil` -> `ProfileController@show`
+  - `PUT /profil` -> `ProfileController@update`
+  - `PUT /profil/password` -> `ProfileController@updatePassword`
 
 ---
 
-## 📈 3. MATRIKS KESESUAIAN DENGAN RUBRIK PENILAIAN PSAS
+## 3. KESESUAIAN DENGAN RUBRIK PENILAIAN PSAS
 
-| Aspek Penilaian Rubrik | Skor Maks | Implementasi Nyata di Sistem ResikKita | Status |
+| Aspek Penilaian Rubrik | Skor Maks | Implementasi di Sistem ResikKita | Status |
 | :--- | :---: | :--- | :---: |
-| **Engineering Docs** | 7 | Dokumen lengkap sesuai template Notion mencakup seluruh 10 modul. | Selesai (100%) |
-| **User Manual** | 5 | Panduan pengguna A4 lengkap dengan screenshot beranotasi alur sistem. | Selesai (100%) |
-| **Migration, Model, Controller** | 5 | 10 tabel migrasi (standar minimal 6 tabel), 7 Eloquent Models, 12 Modular Controllers. | Selesai (100%) |
-| **Blade** | 5 | Menggunakan Blade template inheritance (`layouts/app.blade.php`), sub-views, dan components. | Selesai (100%) |
-| **Authentication** | 5 | Login staf via Bcrypt credentials & Login siswa via token harian. | Selesai (100%) |
-| **Authorization** | 7 | Middleware `auth`, `role:Admin`, dan isolasi sesi token petugas. | Selesai (100%) |
-| **Seeder** | 5 | `DatabaseSeeder` mengisi data gedung, toilet, siswa, regu, jadwal, dan akun admin. | Selesai (100%) |
-| **CRUD Master** | 10 | CRUD Master Gedung, Master Toilet, dan Master Siswa. | Selesai (100%) |
-| **ORM** | 10 | Operasi DML Eloquent lengkap: CRUD, pemfilteran `whereDate`, dan pengurutan `orderBy`. | Selesai (100%) |
-| **Relasi** | 8 | Relasi lengkap (`belongsTo`, `hasMany`, `belongsToMany`) dengan Eager Loading (`with`) anti N+1. | Selesai (100%) |
-| **Transaksi dan Trigger** | 10 | `DB::transaction()` atomik pada `submitReport` melibatkan `histori_pengerjaan` dan `kehadiran_siswa`. | Selesai (100%) |
-| **Export Data** | 5 | Ekspor spreadsheet laporan kebersihan dan absensi via `SpreadsheetService`. | Selesai (100%) |
-| **Package / Library Tambahan** | 8 | `maatwebsite/excel` untuk pengolahan spreadsheet dan `lucide` icon pack. | Selesai (100%) |
-| **ORM to Query SQL** | 10 | Dokumen konversi 5 proses ORM ke Raw SQL mentah dengan parameter binding. | Selesai (100%) |
-| **TOTAL SKOR** | **100** | **Seluruh 14 Indikator Penilaian Terpenuhi Sempurna** | **A+ (100)** |
+| **Engineering Docs** | 7 | Dokumen fitur lengkap di Notion dan berkas PDF. | Selesai |
+| **User Manual** | 5 | Panduan pengguna PDF dilengkapi tangkapan layar aplikasi. | Selesai |
+| **Migration, Model, Controller** | 5 | Migrasi tabel terstruktur, Eloquent Models, dan Controller per modul. | Selesai |
+| **Blade** | 5 | Pewarisan layout (`layouts/app.blade.php`) dan view per halaman. | Selesai |
+| **Authentication** | 5 | Login staf dengan Bcrypt dan login petugas dengan token harian. | Selesai |
+| **Authorization** | 7 | Middleware `StaffAuth` dan `EnsureRole` (`Admin`, `Guru`, `Kesiswaan`). | Selesai |
+| **Seeder** | 5 | `DatabaseSeeder` mengisi data gedung, toilet, siswa, regu, dan jadwal. | Selesai |
+| **CRUD Master** | 10 | CRUD Master Gedung, Master Toilet, Master Regu, dan Data Siswa. | Selesai |
+| **ORM** | 10 | Operasi Eloquent CRUD, pencarian, filter `whereDate`, dan pengurutan. | Selesai |
+| **Relasi** | 8 | Relasi `belongsTo`, `hasMany`, `belongsToMany` dengan eager loading `with()`. | Selesai |
+| **Transaksi dan Trigger** | 10 | `DB::transaction()` pada penyimpanan laporan dan presensi siswa. | Selesai |
+| **Export Data** | 5 | Ekspor spreadsheet laporan dan template melalui `SpreadsheetService`. | Selesai |
+| **Package / Library Tambahan** | 8 | `maatwebsite/excel` dan `lucide` icon. | Selesai |
+| **ORM to Query SQL** | 10 | Dokumen konversi 5 proses ORM ke Raw SQL dengan parameter binding. | Selesai |
 
 ---
 
-## 📜 4. RIWAYAT COMMIT GITHUB (CONVENTIONAL COMMITS)
+## 4. RIWAYAT COMMIT GITHUB
 
 Repository publik: [https://github.com/ihsanmubina-eng/CBT-Project](https://github.com/ihsanmubina-eng/CBT-Project)
-
-1. `f90cd6b` — `docs(database): normalize ERD schema according to Pak Atjep feedback`
-2. `a1572f9` — `docs(database): add ERD diagram schema files in DBML and Mermaid formats`
-3. `8426969` — `docs: add notion project board update guide and raw sql conversion notes`
-4. `8479af1` — `test: add feature tests, excel dependencies, and engineering documentation`
-5. `d0abcc4` — `refactor(ui): unslop design system, neutralize colors, and cleanup login page`
-6. `2d2ac58` — `feat(views): integrate individual schedule assessment and petugas inspection portal`
-7. `7434a01` — `feat(controllers): refactor monolithic controller into modular domain controllers and update web routes`
-8. `51617ae` — `feat(services): implement core ResikKitaService for schedule and inspection pipeline`
-9. `edfd419` — `feat(models): update eloquent models and relations for teams and individual reports`
-10. `a8fc4c6` — `feat(database): add individual student attendance and master regu migrations`
+Seluruh perubahan aplikasi, migrasi normalisasi database, hak akses peran, seeder lapangan, dan berkas dokumentasi tercatat pada riwayat commit branch `main`.

@@ -246,7 +246,7 @@
                     const opt = document.createElement('option');
                     opt.id = 'opt_tidak_bertugas';
                     opt.value = 'Tidak Bertugas';
-                    opt.text = '⛔ Tidak Bertugas (Siswa Tidak Masuk/Absen)';
+                    opt.text = 'Tidak Bertugas (Siswa Tidak Masuk/Absen)';
                     selectKebersihan.appendChild(opt);
                 }
                 selectKebersihan.value = 'Tidak Bertugas';

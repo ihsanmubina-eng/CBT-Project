@@ -83,7 +83,7 @@
             transition: all .15s ease;
         }
         .student-item-card.is-done {
-            background: #fafbfc;
+            background: var(--surface-subtle);
             border-color: var(--line);
         }
         .student-item-card:hover {

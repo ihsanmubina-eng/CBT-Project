@@ -84,7 +84,7 @@
 
     <div style="display:flex; flex-direction:column; gap:8px; margin-top:12px;">
         @forelse ($buildingTeams as $bt)
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 16px; border:1px solid {{ $bt->id === $team->id ? 'var(--accent)' : 'var(--line)' }}; border-radius:8px; background:{{ $bt->id === $team->id ? 'var(--accent-subtle, #f0fdf4)' : 'var(--surface)' }};">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 16px; border:1px solid {{ $bt->id === $team->id ? 'var(--accent)' : 'var(--line)' }}; border-radius:8px; background:{{ $bt->id === $team->id ? 'var(--accent-subtle)' : 'var(--surface)' }};">
                 <div>
                     <div style="display:flex; align-items:center; gap:8px;">
                         <strong style="font-family:'Manrope',sans-serif; color:var(--accent); font-size:14px;">{{ $bt->nama_regu }}</strong>

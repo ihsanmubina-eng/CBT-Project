@@ -264,8 +264,8 @@
                         const dt = new DataTransfer();
                         dt.items.add(newFile);
                         avatarInput.files = dt.files;
-                        filenameLabel.textContent = file.name + ' (Disesuaikan: ' + Math.round(blob.size / 1024) + ' KB) ✓ Siap disimpan';
-                        filenameLabel.style.color = '#059669';
+                        filenameLabel.textContent = file.name + ' (Disesuaikan: ' + Math.round(blob.size / 1024) + ' KB)';
+                        filenameLabel.style.color = 'var(--status-success)';
                     } else {
                         filenameLabel.textContent = file.name + ' (' + Math.round(file.size / 1024) + ' KB)';
                         filenameLabel.style.color = 'var(--text-muted)';
@@ -283,7 +283,7 @@
         if (previewImg) previewImg.style.display = 'none';
         if (previewFallback) previewFallback.style.display = 'grid';
         filenameLabel.textContent = 'Foto profil akan dihapus setelah Anda menekan tombol "Simpan Perubahan Profil".';
-        filenameLabel.style.color = '#ef4444';
+        filenameLabel.style.color = 'var(--status-danger)';
     });
 </script>
 @endsection
