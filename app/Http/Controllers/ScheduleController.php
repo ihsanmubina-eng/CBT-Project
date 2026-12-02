@@ -53,7 +53,7 @@ class ScheduleController extends Controller
         $input = $request->validate([
             'day' => ['required', "in:{$validDays}"],
             'week' => ['required', 'integer', 'between:1,4'],
-            'team' => ['required', 'integer', 'between:1,4'],
+            'team' => ['required', 'integer', 'min:1'],
             'building' => ['required', 'string', 'exists:master_gedung,nama_gedung'],
             'room' => ['required', 'string', 'max:100'],
             'students' => ['required', 'string', 'max:500'],
@@ -139,7 +139,7 @@ class ScheduleController extends Controller
             $validator = Validator::make($row, [
                 'day' => ['required', "in:{$validDays}"],
                 'week' => ['required', 'integer', 'between:1,4'],
-                'team' => ['required', 'integer', 'between:1,4'],
+                'team' => ['required', 'integer', 'min:1'],
                 'building' => ['required', 'exists:master_gedung,nama_gedung'],
                 'room' => ['required', 'string', 'max:100'],
                 'students' => ['required', 'string', 'max:1200'],
