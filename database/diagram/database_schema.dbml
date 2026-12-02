@@ -148,3 +148,26 @@ Table histori_pengerjaan {
     (tanggal, status_kebersihan)
   }
 }
+
+// =========================================================================
+// PENGELOMPOKAN TABEL (TableGroup) AGAR RAPIH DI DBDIAGRAM.IO
+// =========================================================================
+
+TableGroup "1. Data Master" {
+  users
+  master_gedung
+  master_toilet
+  siswa
+  master_regu
+}
+
+TableGroup "2. Penjadwalan & Token" {
+  token_akses
+  jadwal_piket
+  detail_jadwal
+}
+
+TableGroup "3. Pelaporan & Presensi Harian" {
+  histori_pengerjaan
+  kehadiran_siswa
+}
