@@ -16,33 +16,20 @@
 
 ## 1. INFORMASI UMUM & ARSITEKTUR SISTEM
 
-### 1.1 Deskripsi Proyek
-**ResikKita** adalah aplikasi web untuk memantau kebersihan toilet dan mengelola jadwal piket sekolah menggunakan framework Laravel. Logika bisnis dipisahkan ke dalam Service Layer (`ResikKitaService`, `SpreadsheetService`) dengan pembagian controller per modul.
+### 1.1 Latar Belakang & Deskripsi Proyek
+Pengelolaan jadwal piket toilet dan pencatatan kebersihan di SMK Wikrama Bogor sebelumnya masih dilakukan secara manual menggunakan kertas (BKP), sehingga menyulitkan rekapitulasi kehadiran petugas serta pemantauan kondisi toilet secara cepat.
 
-### 1.2 Diagram Entitas Basis Data (Entity Relationship Diagram)
-Skema database telah disesuaikan dengan aturan normalisasi (3NF) sesuai arahan guru pembimbing:
+**ResikKita** hadir sebagai aplikasi web berbasis Laravel untuk mendigitalisasi pengelolaan jadwal piket (Senin–Jumat), presensi petugas perorangan melalui token harian, pelaporan kondisi kebersihan toilet, serta pemantauan publik secara langsung. Logika bisnis dipisahkan ke dalam Service Layer (`ResikKitaService`, `SpreadsheetService`) dengan pembagian controller per modul.
 
-```mermaid
-erDiagram
-    USERS ||--o{ TOKEN_AKSES : "dibuat_oleh"
-    USERS ||--o{ HISTORI_PENGERJAAN : "dikoreksi_oleh"
-    
-    MASTER_GEDUNG ||--o{ MASTER_TOILET : "memiliki"
-    MASTER_GEDUNG ||--o{ MASTER_REGU : "memiliki"
-    
-    SISWA ||--o| MASTER_REGU : "ketua_regu"
-    SISWA ||--o{ DETAIL_JADWAL : "anggota"
-    SISWA ||--o{ HISTORI_PENGERJAAN : "pelapor"
-    
-    MASTER_TOILET ||--o{ JADWAL_PIKET : "lokasi_piket"
-    MASTER_REGU ||--o{ JADWAL_PIKET : "penugasan"
-    
-    JADWAL_PIKET ||--o{ DETAIL_JADWAL : "daftar_siswa"
-    JADWAL_PIKET ||--o{ HISTORI_PENGERJAAN : "laporan_hasil"
-    
-    DETAIL_JADWAL ||--o{ KEHADIRAN_SISWA : "presensi"
-    TOKEN_AKSES ||--o{ HISTORI_PENGERJAAN : "validasi_token"
-```
+### 1.2 Diagram Entitas Basis Data (ERD)
+Skema database terdiri dari 10 tabel yang telah disesuaikan ke bentuk normal **3NF** sesuai arahan guru pembimbing:
+
+![ERD ResikKita](erd_resikkita.png)
+
+### 1.3 Alur Kerja Sistem (Flowchart)
+Alur kerja operasional aplikasi untuk Staf (`Admin`, `Guru`, `Kesiswaan`), Siswa Petugas, dan Publik digambarkan pada bagan alir berikut:
+
+![Flowchart Sistem ResikKita](assets/alur_program_flowchart.png)
 
 ---
 
