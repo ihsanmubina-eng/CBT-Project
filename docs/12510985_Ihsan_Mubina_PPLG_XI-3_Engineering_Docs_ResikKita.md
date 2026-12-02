@@ -31,6 +31,17 @@ Alur kerja operasional aplikasi untuk Staf (`Admin`, `Guru`, `Kesiswaan`), Siswa
 
 ![Flowchart Sistem ResikKita](assets/alur_program_flowchart.png)
 
+#### Penjabaran Hak Akses Sistem (Role-Based Access Control / RBAC)
+Sistem membagi hak akses menjadi **5 tingkat aktor** yang dikontrol melalui middleware `auth` dan `role:...` pada `routes/web.php`:
+
+| Aktor / Role | Metode Masuk | Hak Akses & Wewenang Utama | Batasan |
+| :--- | :--- | :--- | :--- |
+| **Admin** | Login Akun (`users`) | Akses penuh: Manajemen User, CRUD + Hapus Master Gedung & Toilet, Master Siswa, Jadwal Piket, Generate Token, Koreksi Laporan Terkunci, & Rekap. | — |
+| **Kesiswaan** | Login Akun (`users`) | Mengelola Data Siswa & Mutasi, Tambah/Ubah Master Gedung & Toilet, Master Regu, Jadwal Piket 4-Mingguan, Import CSV, & Rekap Laporan. | Tidak dapat menghapus Master Gedung/Toilet dan tidak mengelola akun User. |
+| **Guru** | Login Akun (`users`) | Generate & kontrol Token Akses Harian, memantau Dashboard Kebersihan, serta melakukan Verifikasi/Koreksi Laporan yang Terkunci. | Tidak dapat mengubah Master Gedung, Toilet, Siswa, atau Jadwal Piket. |
+| **Siswa Petugas** | Portal Token Harian (`/portal`) | Memasukkan kode token aktif, memilih regu/jadwal hari ini, mengisi presensi anggota (`kehadiran_siswa`), dan mengirim laporan kebersihan (`histori_pengerjaan`). | Tidak memiliki akun login; laporan otomatis terkunci (`Terkunci`) setelah dikirim. |
+| **Publik (Tamu)** | Akses Langsung (`/`) | Melihat halaman Monitor Publik status kebersihan toilet secara *real-time* (*read-only*). | Tidak dapat mengubah data, mengisi laporan, maupun mengakses halaman internal. |
+
 ---
 
 ## 2. DOKUMENTASI RINCIAN FITUR
