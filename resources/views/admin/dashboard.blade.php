@@ -29,12 +29,12 @@
 <section class="surface surface-pad">
     <div class="surface-heading"><div><h2>Jadwal piket terbaru</h2><p>Penugasan yang perlu dipantau hari ini.</p></div><a class="button button-secondary button-small" href="{{ route('schedule.index') }}">Kelola jadwal <i data-lucide="arrow-right"></i></a></div>
     <div class="table-wrap"><table class="data-table">
-        <thead><tr><th>Lokasi</th><th>Tim piket</th><th>Rombel</th><th>Status pemeriksaan</th></tr></thead>
+        <thead><tr><th>Lokasi</th><th>Tim piket</th><th>Daftar nama</th><th>Rombel</th><th>Status pemeriksaan</th></tr></thead>
         <tbody>
         @forelse (array_slice($assignments, 0, 5) as $assignment)
-            <tr><td><strong>{{ $assignment['building'] }} · {{ $assignment['room'] }}</strong><small>{{ $assignment['day'] }} · Minggu {{ $assignment['week'] }}</small></td><td><span class="badge badge-blue">Regu {{ $assignment['team'] }}</span> {{ $assignment['students'] }}</td><td>{{ $assignment['class'] }}</td><td><span class="badge {{ $assignment['status'] === 'Selesai' ? '' : 'badge-warn' }}">{{ $assignment['status'] }}</span></td></tr>
+            <tr><td><strong>{{ $assignment['building'] }} · {{ $assignment['room'] }}</strong><small>{{ $assignment['day'] }} · Minggu {{ $assignment['week'] }}</small></td><td><span class="badge badge-blue">{{ $assignment['team'] }}</span></td><td>{{ $assignment['students'] }}</td><td>{{ $assignment['class'] }}</td><td><span class="badge {{ $assignment['status'] === 'Selesai' ? '' : 'badge-warn' }}">{{ $assignment['status'] }}</span></td></tr>
         @empty
-            <tr><td colspan="4"><div class="empty-state">Belum ada jadwal piket.</div></td></tr>
+            <tr><td colspan="5"><div class="empty-state">Belum ada jadwal piket.</div></td></tr>
         @endforelse
         </tbody>
     </table></div>
