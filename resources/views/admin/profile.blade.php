@@ -207,6 +207,7 @@
     const btnRemovePhoto = document.getElementById('btn-remove-photo');
     const inputRemovePhoto = document.getElementById('input-remove-photo');
 
+    {{-- [KHUSUS RESIKKITA] Kompresi & resize foto profil di sisi browser (maks 512px) via Canvas sebelum di-upload --}}
     avatarInput?.addEventListener('change', function () {
         const file = this.files[0];
         if (!file) return;

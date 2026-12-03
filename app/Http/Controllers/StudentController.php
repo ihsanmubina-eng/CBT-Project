@@ -121,6 +121,12 @@ class StudentController extends Controller
         return $this->spreadsheet->downloadXlsx('template-data-siswa.xlsx', $headers, $rows);
     }
 
+    /**
+     * [KHUSUS RESIKKITA - TIDAK ADA DI MINI GRAMEDIA]
+     * Arsip / Mutasi Siswa (Pindah Sekolah, Mutasi Kelas, Lulus).
+     * Siswa yang sudah punya histori piket tidak boleh dihapus permanen (destroy),
+     * melainkan dipindah ke arsip agar riwayatnya di `detail_jadwal` tetap utuh.
+     */
     public function archive(Request $request, int $id): RedirectResponse
     {
         $input = $request->validate([

@@ -6,6 +6,10 @@ use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
+/**
+ * Middleware autentikasi khusus panel Staf (Admin, Guru, Kesiswaan).
+ * Memastikan hanya pengguna yang login via tabel `users` yang bisa masuk ke panel manajemen.
+ */
 class StaffAuth
 {
     public function handle(Request $request, Closure $next): Response

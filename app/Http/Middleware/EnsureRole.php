@@ -6,6 +6,11 @@ use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
+/**
+ * Middleware otorisasi berbasis Role (Admin, Guru, Kesiswaan).
+ * Berbeda dari Mini Gramedia yang memakai middleware terpisah (IsAdmin),
+ * EnsureRole menerima parameter role dinamis langsung dari route (mis. role:Admin,Guru).
+ */
 class EnsureRole
 {
     public function handle(Request $request, Closure $next, string ...$roles): Response

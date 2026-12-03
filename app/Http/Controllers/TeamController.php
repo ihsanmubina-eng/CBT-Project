@@ -33,6 +33,11 @@ class TeamController extends Controller
         ]);
     }
 
+    /**
+     * [KHUSUS RESIKKITA]
+     * Menambahkan Regu Rombel ke gedung tertentu, atau memilih 'all' untuk otomatis
+     * membuatkan MasterRegu di seluruh gedung yang terdaftar sekaligus.
+     */
     public function store(Request $request): RedirectResponse
     {
         $isAllBuildings = $request->input('gedung_id') === 'all';

@@ -65,6 +65,12 @@ class AuthController extends Controller
         return redirect()->route('login')->with('success', 'Kamu sudah keluar dari panel.');
     }
 
+    /**
+     * [KHUSUS RESIKKITA - TIDAK ADA DI MINI GRAMEDIA]
+     * Login Portal Siswa Petugas tanpa akun/password:
+     * Siswa cukup memasukkan kode Token Harian dari guru dan memilih Regu Piket.
+     * Sistem memvalidasi token aktif hari ini + jadwal regu, lalu menyimpan ke session.
+     */
     public function loginStudent(Request $request): RedirectResponse
     {
         $input = $request->validate([

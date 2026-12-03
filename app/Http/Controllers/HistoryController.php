@@ -63,6 +63,11 @@ class HistoryController extends Controller
         return redirect()->route('history.index')->with('success', 'Arsip siswa diperbarui.');
     }
 
+    /**
+     * [KHUSUS RESIKKITA]
+     * Memulihkan siswa dari status arsip ('Mutasi'/'Lulus') kembali menjadi 'Aktif'
+     * dan mengosongkan kolom catatan mutasinya (tidak menghapus baris dari database).
+     */
     public function destroy(int $id): RedirectResponse
     {
         Siswa::findOrFail($id)->update([

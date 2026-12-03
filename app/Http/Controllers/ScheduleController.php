@@ -102,6 +102,12 @@ class ScheduleController extends Controller
         return back()->with('success', 'Jadwal berhasil ditambahkan.');
     }
 
+    /**
+     * [KHUSUS RESIKKITA - TIDAK ADA DI MINI GRAMEDIA]
+     * Import jadwal piket siklus 4-mingguan dari Excel/CSV (maks 500 baris).
+     * Sebelum menyimpan jadwal baru, jadwal 'Aktif' lama otomatis diubah ke 'Arsip'
+     * di dalam DB::transaction agar histori laporan lama tidak terputus.
+     */
     public function import(Request $request): RedirectResponse
     {
         $request->validate(['schedule_file' => ['required', 'file', 'mimes:xlsx,xls,csv,txt', 'max:5120']]);

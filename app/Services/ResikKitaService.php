@@ -12,6 +12,14 @@ use App\Models\Siswa;
 use App\Models\TokenAkses;
 use Illuminate\Support\Str;
 
+/**
+ * [KHUSUS RESIKKITA - TIDAK ADA DI MINI GRAMEDIA]
+ * Service pusat logika bisnis ResikKita (memisahkan logika berat dari Controller):
+ * - Perhitungan rotasi siklus 4-mingguan
+ * - Validasi Token Akses Harian & jam berlaku
+ * - Resolusi nama toilet & daftar siswa (titik koma)
+ * - Formatting array siap pakai untuk Blade
+ */
 class ResikKitaService
 {
     /**
