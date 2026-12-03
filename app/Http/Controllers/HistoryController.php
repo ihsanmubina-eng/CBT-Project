@@ -23,7 +23,9 @@ class HistoryController extends Controller
             ->withCount('details')
             ->orderByDesc('tanggal_mutasi')
             ->get()
-            ->map(fn (Siswa $s) => $this->service->formatHistory($s))
+            ->map(function (Siswa $s) {
+                return $this->service->formatHistory($s);
+            })
             ->all();
 
         return view('admin.history', [

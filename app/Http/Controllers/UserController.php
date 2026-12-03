@@ -16,12 +16,14 @@ class UserController extends Controller
     public function index(): View
     {
         $users = User::orderBy('nama_lengkap')->get()
-            ->map(fn (User $u) => [
-                'id' => $u->id,
-                'name' => $u->nama_lengkap,
-                'username' => $u->username,
-                'role' => $u->role,
-            ])->all();
+            ->map(function (User $u) {
+                return [
+                    'id' => $u->id,
+                    'name' => $u->nama_lengkap,
+                    'username' => $u->username,
+                    'role' => $u->role,
+                ];
+            })->all();
 
         return view('admin.users', compact('users'));
     }

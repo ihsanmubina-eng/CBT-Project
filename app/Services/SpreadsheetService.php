@@ -29,9 +29,13 @@ class SpreadsheetService
         foreach ($reader->getSheetIterator() as $sheet) {
             foreach ($sheet->getRowIterator() as $row) {
                 $cells = $row->toArray();
-                $stringCells = array_map(fn ($cell) => trim((string) ($cell ?? '')), $cells);
+                $stringCells = array_map(function ($cell) {
+                    return trim((string) ($cell ?? ''));
+                }, $cells);
                 // Skip empty lines
-                if (count(array_filter($stringCells, fn ($c) => $c !== '')) === 0) {
+                if (count(array_filter($stringCells, function ($c) {
+                    return $c !== '';
+                })) === 0) {
                     continue;
                 }
                 $rows[] = $stringCells;

@@ -27,14 +27,21 @@ class ToiletController extends Controller
 
         if ($request->filled('q')) {
             $term = Str::lower($request->string('q')->value());
-            $query->where(fn ($b) => $b->whereRaw('LOWER(nama_toilet) LIKE ?', ["%{$term}%"])
-                ->orWhereRaw('LOWER(lantai) LIKE ?', ["%{$term}%"]));
+            $query->where(function ($b) use ($term) {
+                return $b->whereRaw('LOWER(nama_toilet) LIKE ?', ["%{$term}%"])
+                    ->orWhereRaw('LOWER(lantai) LIKE ?', ["%{$term}%"]);
+            });
         }
 
-        $toilets = $query->get()->map(fn (MasterToilet $t) => $this->service->formatToilet($t))->all();
-        $buildings = MasterGedung::orderBy('nama_gedung')->get()->map(fn (MasterGedung $b) => [
-            'id' => $b->id, 'name' => $b->nama_gedung,
-        ])->all();
+        $toilets = $query->get()->map(function (MasterToilet $t) {
+            return $this->service->formatToilet($t);
+        })->all();
+        $buildings = MasterGedung::orderBy('nama_gedung')->get()->map(function (MasterGedung $b) {
+            return [
+                'id' => $b->id,
+                'name' => $b->nama_gedung,
+            ];
+        })->all();
 
         return view('admin.toilets', compact('toilets', 'buildings'));
     }
@@ -74,7 +81,9 @@ class ToiletController extends Controller
             return back()->withErrors(['toilet_file' => 'File kosong atau tidak memiliki baris data.']);
         }
 
-        $headers = array_map(fn ($h) => Str::lower(trim((string) $h)), array_shift($rawRows));
+        $headers = array_map(function ($h) {
+            return Str::lower(trim((string) $h));
+        }, array_shift($rawRows));
         $required = ['nama_toilet', 'nama_gedung', 'lantai'];
         if (array_diff($required, $headers)) {
             return back()->withErrors(['toilet_file' => 'Kolom file harus memuat minimal: nama_toilet, nama_gedung, lantai.']);
@@ -134,7 +143,9 @@ class ToiletController extends Controller
     public function edit(int $id): View
     {
         $toilet = $this->service->formatToilet(MasterToilet::with('building')->findOrFail($id));
-        $buildings = MasterGedung::orderBy('nama_gedung')->get()->map(fn (MasterGedung $b) => ['id' => $b->id, 'name' => $b->nama_gedung])->all();
+        $buildings = MasterGedung::orderBy('nama_gedung')->get()->map(function (MasterGedung $b) {
+            return ['id' => $b->id, 'name' => $b->nama_gedung];
+        })->all();
 
         return view('admin.toilet-edit', compact('toilet', 'buildings'));
     }

@@ -18,7 +18,9 @@ class TeamController extends Controller
             ->orderBy('id')
             ->get();
 
-        $teamsByRombel = $teams->groupBy(fn (MasterRegu $t) => $t->leader?->rombel ?? 'Umum / Tanpa Ketua');
+        $teamsByRombel = $teams->groupBy(function (MasterRegu $t) {
+            return $t->leader?->rombel ?? 'Umum / Tanpa Ketua';
+        });
 
         $buildings = MasterGedung::orderBy('nama_gedung')->get();
         $students = Siswa::where('status_siswa', 'Aktif')->orderBy('nama_lengkap')->get();
@@ -82,8 +84,13 @@ class TeamController extends Controller
             ? $filteredStudents
             : Siswa::where('status_siswa', 'Aktif')->orderBy('nama_lengkap')->get();
         $buildingTeams = MasterRegu::with(['leader', 'building'])
-            ->when($rombel, fn ($q) => $q->whereHas('leader', fn ($sq) => $sq->where('rombel', $rombel)),
-                fn ($q) => $q->where('nama_regu', $team->nama_regu))
+            ->when($rombel, function ($q) use ($rombel) {
+                return $q->whereHas('leader', function ($sq) use ($rombel) {
+                    return $sq->where('rombel', $rombel);
+                });
+            }, function ($q) use ($team) {
+                return $q->where('nama_regu', $team->nama_regu);
+            })
             ->orderBy('gedung_id')
             ->orderBy('id')
             ->get();

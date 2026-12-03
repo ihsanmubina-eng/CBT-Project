@@ -37,7 +37,7 @@ class HistoriPengerjaan extends Model
     }
 
     /**
-     * Akses lokasi toilet melalui relasi transitif jadwal_piket (Saran Pak Atjep: toilet_id di histori dihapus)
+     * Akses lokasi toilet melalui relasi transitif jadwal_piket 
      */
     public function getToiletAttribute(): ?MasterToilet
     {

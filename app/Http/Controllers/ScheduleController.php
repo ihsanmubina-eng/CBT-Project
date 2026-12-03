@@ -35,14 +35,18 @@ class ScheduleController extends Controller
         $schedules = $this->service->formatScheduleItems($rawSchedules);
 
         $buildings = MasterGedung::orderBy('nama_gedung')->get()
-            ->map(fn (MasterGedung $b) => [
-                'id' => $b->id,
-                'name' => $b->nama_gedung,
-                'description' => $b->deskripsi,
-            ])->all();
+            ->map(function (MasterGedung $b) {
+                return [
+                    'id' => $b->id,
+                    'name' => $b->nama_gedung,
+                    'description' => $b->deskripsi,
+                ];
+            })->all();
 
         $toilets = \App\Models\MasterToilet::with('building')->where('status_toilet', 'Aktif')->get()
-            ->map(fn (\App\Models\MasterToilet $t) => $this->service->formatToilet($t))->all();
+            ->map(function (\App\Models\MasterToilet $t) {
+                return $this->service->formatToilet($t);
+            })->all();
 
         return view('admin.schedule', compact('schedules', 'buildings', 'toilets', 'allowedDays'));
     }
@@ -117,7 +121,9 @@ class ScheduleController extends Controller
             return back()->withErrors(['schedule_file' => 'File kosong atau tidak memiliki baris data.']);
         }
 
-        $headers = array_map(fn ($h) => Str::lower(trim((string) $h)), array_shift($rawRows));
+        $headers = array_map(function ($h) {
+            return Str::lower(trim((string) $h));
+        }, array_shift($rawRows));
         $required = ['hari', 'minggu', 'regu', 'gedung', 'ruangan', 'siswa', 'rombel'];
         if (array_diff($required, $headers)) {
             return back()->withErrors(['schedule_file' => 'Kolom file harus memuat: '.implode(', ', $required).'.']);

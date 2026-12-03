@@ -25,22 +25,28 @@ class BuildingController extends Controller
     public function index(Request $request): View
     {
         $buildings = MasterGedung::withCount('toilets')->orderBy('nama_gedung')->get();
-        $toilets = MasterToilet::with('building')->get()->map(fn (MasterToilet $t) => $this->service->formatToilet($t))->all();
+        $toilets = MasterToilet::with('building')->get()->map(function (MasterToilet $t) {
+            return $this->service->formatToilet($t);
+        })->all();
 
         if ($request->filled('q')) {
             $term = Str::lower($request->string('q')->value());
-            $buildings = $buildings->filter(fn (MasterGedung $b) => Str::contains(
-                Str::lower($b->nama_gedung.' '.$b->deskripsi),
-                $term
-            ));
+            $buildings = $buildings->filter(function (MasterGedung $b) use ($term) {
+                return Str::contains(
+                    Str::lower($b->nama_gedung.' '.$b->deskripsi),
+                    $term
+                );
+            });
         }
 
-        $buildings = $buildings->map(fn (MasterGedung $b) => [
-            'id' => $b->id,
-            'name' => $b->nama_gedung,
-            'description' => $b->deskripsi,
-            'toilet_count' => $b->toilets_count,
-        ])->values()->all();
+        $buildings = $buildings->map(function (MasterGedung $b) {
+            return [
+                'id' => $b->id,
+                'name' => $b->nama_gedung,
+                'description' => $b->deskripsi,
+                'toilet_count' => $b->toilets_count,
+            ];
+        })->values()->all();
 
         return view('admin.buildings', compact('buildings', 'toilets'));
     }
@@ -67,7 +73,9 @@ class BuildingController extends Controller
             return back()->withErrors(['building_file' => 'File kosong atau tidak memiliki baris data.']);
         }
 
-        $headers = array_map(fn ($h) => Str::lower(trim((string) $h)), array_shift($rawRows));
+        $headers = array_map(function ($h) {
+            return Str::lower(trim((string) $h));
+        }, array_shift($rawRows));
         $required = ['nama_gedung'];
         if (array_diff($required, $headers)) {
             return back()->withErrors(['building_file' => 'Format file gedung harus memiliki kolom: nama_gedung, deskripsi.']);

@@ -44,7 +44,9 @@ class User extends Authenticatable
     {
         $parts = preg_split('/\s+/', trim((string) $this->nama_lengkap));
 
-        return collect($parts)->take(2)->map(fn ($p) => mb_substr($p, 0, 1))->implode('');
+        return collect($parts)->take(2)->map(function ($p) {
+            return mb_substr($p, 0, 1);
+        })->implode('');
     }
 
     public function tokens(): HasMany

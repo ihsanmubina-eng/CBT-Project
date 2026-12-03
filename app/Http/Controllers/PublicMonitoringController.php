@@ -30,7 +30,9 @@ class PublicMonitoringController extends Controller
             ->with(['toilet.building', 'students', 'details', 'report', 'team'])
             ->orderBy('regu_id')
             ->get()
-            ->map(fn (JadwalPiket $s) => $this->service->formatSchedule($s))
+            ->map(function (JadwalPiket $s) {
+                return $this->service->formatSchedule($s);
+            })
             ->all();
 
         return view('public.dashboard', compact('assignments'));

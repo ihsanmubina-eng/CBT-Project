@@ -32,25 +32,33 @@ class DashboardController extends Controller
             ->with(['toilet.building', 'students', 'details', 'report', 'team'])
             ->orderBy('regu_id')
             ->get()
-            ->map(fn (JadwalPiket $s) => $this->service->formatSchedule($s))
+            ->map(function (JadwalPiket $s) {
+                return $this->service->formatSchedule($s);
+            })
             ->all();
 
         $toilets = MasterToilet::with('building')->orderBy('gedung_id')->orderBy('nama_toilet')->get()
-            ->map(fn (MasterToilet $t) => $this->service->formatToilet($t))->all();
+            ->map(function (MasterToilet $t) {
+                return $this->service->formatToilet($t);
+            })->all();
 
         $buildings = MasterGedung::withCount('toilets')->orderBy('nama_gedung')->get()
-            ->map(fn (MasterGedung $b) => [
-                'id' => $b->id,
-                'name' => $b->nama_gedung,
-                'description' => $b->deskripsi,
-                'toilet_count' => $b->toilets_count,
-            ])->all();
+            ->map(function (MasterGedung $b) {
+                return [
+                    'id' => $b->id,
+                    'name' => $b->nama_gedung,
+                    'description' => $b->deskripsi,
+                    'toilet_count' => $b->toilets_count,
+                ];
+            })->all();
 
         $reports = HistoriPengerjaan::with(['schedule.toilet.building', 'schedule.team', 'reporter'])
             ->whereDate('tanggal', today())
             ->latest('created_at')
             ->get()
-            ->map(fn (HistoriPengerjaan $r) => $this->service->formatReport($r))
+            ->map(function (HistoriPengerjaan $r) {
+                return $this->service->formatReport($r);
+            })
             ->all();
 
         return view('admin.dashboard', [

@@ -119,7 +119,9 @@ class ResikKitaService
             : null;
         $complete = $schedule->report !== null || (
             $schedule->details->isNotEmpty() &&
-            $schedule->details->every(fn (DetailJadwal $d) => $d->status_penugasan === 'Selesai')
+            $schedule->details->every(function (DetailJadwal $d) {
+                return $d->status_penugasan === 'Selesai';
+            })
         );
 
         return [
@@ -278,21 +280,27 @@ class ResikKitaService
      */
     public function findToilet(string $buildingName, string $room): ?MasterToilet
     {
-        $normalize = fn (string $val) => Str::of($val)->lower()
-            ->replaceMatches('/\blt\.?\s*/', 'lantai ')
-            ->replace(['(', ')'], '')
-            ->squish()
-            ->value();
+        $normalize = function (string $val) {
+            return Str::of($val)->lower()
+                ->replaceMatches('/\blt\.?\s*/', 'lantai ')
+                ->replace(['(', ')'], '')
+                ->squish()
+                ->value();
+        };
 
         $roomKey = $normalize($room);
 
         return MasterToilet::with('building')
-            ->whereHas('building', fn ($q) => $q->where('nama_gedung', $buildingName))
+            ->whereHas('building', function ($q) use ($buildingName) {
+                return $q->where('nama_gedung', $buildingName);
+            })
             ->get()
-            ->first(fn (MasterToilet $t) => in_array($roomKey, [
-                $normalize($t->nama_toilet),
-                $normalize($t->nama_toilet.' '.$t->lantai),
-            ], true));
+            ->first(function (MasterToilet $t) use ($roomKey, $normalize) {
+                return in_array($roomKey, [
+                    $normalize($t->nama_toilet),
+                    $normalize($t->nama_toilet.' '.$t->lantai),
+                ], true);
+            });
     }
 
     /**
@@ -309,10 +317,12 @@ class ResikKitaService
             return null;
         }
 
-        $students = $studentNames->map(fn (string $name, int $i) => Siswa::where('nama_lengkap', $name)
-            ->where('rombel', $classes[$i])
-            ->where('status_siswa', 'Aktif')
-            ->first());
+        $students = $studentNames->map(function (string $name, int $i) use ($classes) {
+            return Siswa::where('nama_lengkap', $name)
+                ->where('rombel', $classes[$i])
+                ->where('status_siswa', 'Aktif')
+                ->first();
+        });
 
         return $students->contains(null) ? null : $students;
     }

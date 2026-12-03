@@ -22,7 +22,9 @@ class StudentController extends Controller
     public function index(): View
     {
         $students = Siswa::withCount('details')->orderBy('nama_lengkap')->get()
-            ->map(fn (Siswa $s) => $this->service->formatStudent($s))->all();
+            ->map(function (Siswa $s) {
+                return $this->service->formatStudent($s);
+            })->all();
 
         return view('admin.students', compact('students'));
     }
@@ -54,7 +56,9 @@ class StudentController extends Controller
             return back()->withErrors(['student_file' => 'File kosong atau tidak memiliki data.']);
         }
 
-        $headers = array_map(fn ($h) => Str::lower(trim((string) $h)), array_shift($rawRows));
+        $headers = array_map(function ($h) {
+            return Str::lower(trim((string) $h));
+        }, array_shift($rawRows));
         $required = ['nis', 'nama_lengkap', 'rombel'];
         if (array_diff($required, $headers)) {
             return back()->withErrors(['student_file' => 'Kolom file siswa harus memuat: nis, nama_lengkap, rombel.']);
