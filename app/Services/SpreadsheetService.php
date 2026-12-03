@@ -8,6 +8,9 @@ use OpenSpout\Reader\XLSX\Reader as XlsxReader;
 use OpenSpout\Writer\XLSX\Writer as XlsxWriter;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
+/**
+ * Pembaca file Excel/CSV (sheet pertama) dan pengekspor stream file .xlsx menggunakan library OpenSpout.
+ */
 class SpreadsheetService
 {
     /**

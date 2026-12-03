@@ -11,6 +11,9 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
+/**
+ * Mengelola profil pribadi staf: statistik aktivitas, update nama/username/foto avatar, dan ganti password.
+ */
 class ProfileController extends Controller
 {
     public function show(): View

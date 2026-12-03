@@ -1,3 +1,4 @@
+{{-- Manajemen Regu Rombel: tambah regu (bisa semua gedung), filter ketua per rombel, & daftar kartu per rombel --}}
 @extends('layouts.app')
 
 @section('title', 'Regu Rombel')

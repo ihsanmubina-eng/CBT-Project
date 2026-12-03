@@ -11,6 +11,9 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 
+/**
+ * Mengelola Master Toilet per gedung (CRUD, import Excel/CSV, template) dengan proteksi hapus jika punya jadwal/laporan.
+ */
 class ToiletController extends Controller
 {
     public function __construct(

@@ -8,6 +8,9 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 
+/**
+ * Manajemen akun staf (khusus Admin): tambah akun dan hapus akun (dicegah jika akun sendiri atau punya histori).
+ */
 class UserController extends Controller
 {
     public function index(): View

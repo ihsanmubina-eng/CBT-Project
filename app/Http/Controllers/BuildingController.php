@@ -12,6 +12,9 @@ use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
+/**
+ * Mengelola Master Gedung (CRUD, import Excel/CSV, download template) dengan proteksi hapus jika masih ada toilet.
+ */
 class BuildingController extends Controller
 {
     public function __construct(

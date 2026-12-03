@@ -8,6 +8,9 @@ use App\Services\ResikKitaService;
 use App\Services\SpreadsheetService;
 use Illuminate\View\View;
 
+/**
+ * Menampilkan papan monitor kebersihan publik (tanpa login) dan ekspor Excel arsip siswa mutasi/lulus.
+ */
 class PublicMonitoringController extends Controller
 {
     public function __construct(

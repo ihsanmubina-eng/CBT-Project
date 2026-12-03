@@ -1,3 +1,4 @@
+{{-- Portal kerja regu siswa: pilih lokasi toilet lewat dropdown, lalu isi laporan per 2 siswa petugas --}}
 <!doctype html>
 <html lang="id">
 <head>

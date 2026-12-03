@@ -1,3 +1,4 @@
+{{-- Dashboard utama staf: generator token harian, 4 metrik monitoring, 5 jadwal terbaru, & laporan terkunci --}}
 @extends('layouts.app')
 
 @section('title', 'Dashboard')

@@ -1,3 +1,4 @@
+{{-- Manajemen Master Toilet: statistik bilik, tambah manual, import Excel/CSV, & modal edit inline --}}
 @extends('layouts.app')
 
 @section('title', 'Master Toilet')

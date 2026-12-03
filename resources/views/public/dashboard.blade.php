@@ -1,3 +1,4 @@
+{{-- Papan monitor publik (read-only, tanpa login) untuk status piket & kehadiran hari ini --}}
 <!doctype html>
 <html lang="id">
 <head>

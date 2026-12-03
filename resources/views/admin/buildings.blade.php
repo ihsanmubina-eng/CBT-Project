@@ -1,3 +1,4 @@
+{{-- Manajemen Master Gedung: tambah manual, import Excel/CSV, tabel DataTable, & modal edit inline --}}
 @extends('layouts.app')
 
 @section('title', 'Master Gedung')

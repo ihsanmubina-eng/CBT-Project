@@ -1,3 +1,4 @@
+{{-- Manajemen Akun Staf (khusus Admin): tambah pengguna, panduan wewenang 3 role, & daftar akun --}}
 @extends('layouts.app')
 
 @section('title', 'Pengguna')

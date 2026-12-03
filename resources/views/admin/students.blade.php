@@ -1,3 +1,4 @@
+{{-- Manajemen Roster Siswa: tambah manual, import hingga 5.000 siswa, modal mutasi/lulus, & pulihkan/hapus --}}
 @extends('layouts.app')
 
 @section('title', 'Data Siswa')

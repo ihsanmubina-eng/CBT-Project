@@ -1,3 +1,4 @@
+{{-- Portal login 2 tab: Admin/Guru (username & password) dan Piket Siswa (token harian & regu) --}}
 <!doctype html>
 <html lang="id">
 <head>

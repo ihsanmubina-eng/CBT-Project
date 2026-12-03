@@ -1,3 +1,4 @@
+{{-- Arsip Siswa Mutasi & Lulus: ekspor .xlsx, ringkasan metrik, modal edit arsip, & pulihkan ke status aktif --}}
 @extends('layouts.app')
 
 @section('title', 'Histori Data')
