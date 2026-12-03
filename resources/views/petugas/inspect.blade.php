@@ -239,7 +239,7 @@
         const labelCatatan = document.getElementById('label_catatan');
         const textareaCatatan = document.getElementById('catatan');
 
-        {{-- [KHUSUS RESIKKITA] Otomatis sembunyikan pilihan kebersihan & set 'Tidak Bertugas' jika siswa dipilih Tidak Hadir --}}
+        {{-- Otomatis sembunyikan pilihan kebersihan & set 'Tidak Bertugas' jika siswa dipilih Tidak Hadir --}}
         function syncAttendanceState() {
             const isTidakHadir = document.querySelector('input[name="status_kehadiran"]:checked')?.value === 'Tidak Hadir';
             if (isTidakHadir) {

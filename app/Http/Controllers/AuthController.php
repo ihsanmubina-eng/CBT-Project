@@ -66,7 +66,6 @@ class AuthController extends Controller
     }
 
     /**
-     * [KHUSUS RESIKKITA - TIDAK ADA DI MINI GRAMEDIA]
      * Login Portal Siswa Petugas tanpa akun/password:
      * Siswa cukup memasukkan kode Token Harian dari guru dan memilih Regu Piket.
      * Sistem memvalidasi token aktif hari ini + jadwal regu, lalu menyimpan ke session.

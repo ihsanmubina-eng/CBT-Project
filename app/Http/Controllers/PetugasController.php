@@ -149,7 +149,6 @@ class PetugasController extends Controller
     }
 
     /**
-     * [KHUSUS RESIKKITA - TIDAK ADA DI MINI GRAMEDIA]
      * Menyimpan laporan kebersihan toilet sekaligus presensi siswa dalam 1 DB::transaction:
      * 1. Simpan laporan ke `histori_pengerjaan` dengan status 'Terkunci' (anti-manipulasi).
      * 2. Jika 'Tidak Hadir', otomatis memaksa status kebersihan = 'Tidak Bertugas'.

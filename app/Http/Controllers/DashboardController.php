@@ -66,7 +66,6 @@ class DashboardController extends Controller
     }
 
     /**
-     * [KHUSUS RESIKKITA - TIDAK ADA DI MINI GRAMEDIA]
      * Generator Token Akses Harian (format PKT-XXXX) untuk siklus minggu 1-4.
      * Token lama pada hari yang sama otomatis dicabut ('Dicabut') sebelum token baru aktif.
      */

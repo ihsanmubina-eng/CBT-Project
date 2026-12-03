@@ -122,7 +122,7 @@
         document.querySelectorAll('[data-confirm]').forEach((form) => form.addEventListener('submit', (event) => {
             if (!window.confirm(form.dataset.confirm)) event.preventDefault();
         }));
-        {{-- [KHUSUS RESIKKITA] Sistem modal <dialog> inline dengan sinkronisasi query URL ?edit=... --}}
+        {{-- Sistem modal <dialog> inline dengan sinkronisasi query URL ?edit=... --}}
         document.querySelectorAll('[data-open-dialog]').forEach((button) => button.addEventListener('click', () => {
             const dialog = document.getElementById(button.dataset.openDialog);
             if (!dialog) return;

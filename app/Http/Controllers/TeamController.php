@@ -34,7 +34,6 @@ class TeamController extends Controller
     }
 
     /**
-     * [KHUSUS RESIKKITA]
      * Menambahkan Regu Rombel ke gedung tertentu, atau memilih 'all' untuk otomatis
      * membuatkan MasterRegu di seluruh gedung yang terdaftar sekaligus.
      */

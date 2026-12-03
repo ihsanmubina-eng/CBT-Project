@@ -64,7 +64,6 @@ class HistoryController extends Controller
     }
 
     /**
-     * [KHUSUS RESIKKITA]
      * Memulihkan siswa dari status arsip ('Mutasi'/'Lulus') kembali menjadi 'Aktif'
      * dan mengosongkan kolom catatan mutasinya (tidak menghapus baris dari database).
      */
