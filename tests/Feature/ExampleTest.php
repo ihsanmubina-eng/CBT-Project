@@ -30,6 +30,7 @@ class ExampleTest extends TestCase
             'username' => 'guru.database',
             'password' => 'Rahasia123!',
             'role' => 'Guru',
+            'hari_piket' => app(\App\Services\ResikKitaService::class)->indonesianDay(today()->dayOfWeekIso),
         ]);
 
         $this->post(route('login.authenticate'), [

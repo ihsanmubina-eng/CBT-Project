@@ -243,10 +243,10 @@
                             </td>
                             <td>
                                 @if ($s['has_reported'])
-                                    <span class="badge"><i data-lucide="lock" style="width:12px; height:12px;"></i> Terkunci</span>
+                                    <span class="badge"><i data-lucide="lock" style="width:12px; height:12px;"></i> Laporan terkunci</span>
                                 @else
                                     <a href="{{ route('petugas.inspect', ['schedule_id' => $activeSchedule->id, 'student_id' => $s['id']]) }}" class="button button-primary button-small">
-                                        Periksa & Isi →
+                                        Periksa & Isi Laporan Siswa Ini →
                                     </a>
                                 @endif
                             </td>
