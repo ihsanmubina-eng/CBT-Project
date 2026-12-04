@@ -15,7 +15,7 @@ class User extends Authenticatable
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable;
 
-    protected $fillable = ['nama_lengkap', 'username', 'password', 'role', 'foto'];
+    protected $fillable = ['nama_lengkap', 'username', 'password', 'role', 'hari_piket', 'rombel', 'foto'];
 
     protected $hidden = ['password', 'remember_token'];
 

@@ -199,60 +199,61 @@
             </span>
         </div>
 
-        <div class="students-grid">
-            @foreach ($studentList as $idx => $s)
-                <div class="student-item-card {{ $s['has_reported'] ? 'is-done' : '' }}">
-                    <div>
-                        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px">
-                            <span style="font-size:11px; font-weight:800; color:var(--accent); text-transform:uppercase; letter-spacing:0.04em">
-                                PETUGAS #{{ $idx + 1 }}
-                            </span>
-                            @if ($s['has_reported'])
-                                @if ($s['report']['status_kehadiran'] === 'Hadir')
-                                    <span class="badge badge-success">Hadir</span>
+        <div class="table-wrap" style="margin-bottom:24px;">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th style="width:60px">No</th>
+                        <th>Nama Siswa</th>
+                        <th>Status Presensi</th>
+                        <th>Laporan / Kondisi Toilet</th>
+                        <th style="width:200px">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach ($studentList as $idx => $s)
+                        <tr>
+                            <td><strong>#{{ $idx + 1 }}</strong></td>
+                            <td>
+                                <strong>{{ $s['name'] }}</strong>
+                                <small>NIS: {{ $s['nis'] }} · {{ $s['rombel'] }}</small>
+                            </td>
+                            <td>
+                                @if ($s['has_reported'])
+                                    @if ($s['report']['status_kehadiran'] === 'Hadir')
+                                        <span class="badge badge-success">Hadir</span>
+                                    @else
+                                        <span class="badge badge-danger">Tidak Hadir</span>
+                                    @endif
                                 @else
-                                    <span class="badge badge-danger">Tidak Hadir</span>
+                                    <span class="badge badge-warn">Menunggu Input</span>
                                 @endif
-                            @else
-                                <span class="badge badge-warn">Menunggu Input</span>
-                            @endif
-                        </div>
-
-                        <div class="student-info-name">{{ $s['name'] }}</div>
-                        <div style="color:var(--text-muted); font-size:12.5px">NIS: {{ $s['nis'] }} · {{ $s['rombel'] }}</div>
-                    </div>
-
-                    @if ($s['has_reported'])
-                        <div class="report-summary-box">
-                            <div style="display:flex; justify-content:space-between; margin-bottom:4px">
-                                @if ($s['report']['status_kehadiran'] === 'Tidak Hadir')
-                                    <span style="color:var(--status-danger); font-weight:600; display:flex; align-items:center; gap:6px">
-                                        <i data-lucide="user-x" style="width:14px; height:14px"></i>
-                                        Siswa Tidak Masuk (Tidak Bertugas)
-                                    </span>
+                            </td>
+                            <td>
+                                @if ($s['has_reported'])
+                                    @if ($s['report']['status_kehadiran'] === 'Tidak Hadir')
+                                        <span style="color:var(--status-danger); font-weight:600;">Tidak Bertugas (Absen)</span>
+                                    @else
+                                        <strong>{{ $s['report']['status_kebersihan'] }}</strong>
+                                    @endif
+                                    <small>{{ $s['report']['waktu_kirim'] }} WIB @if($s['report']['catatan']) · "{{ $s['report']['catatan'] }}" @endif</small>
                                 @else
-                                    <span>Kondisi Toilet: <strong>{{ $s['report']['status_kebersihan'] }}</strong></span>
+                                    <span style="color:var(--text-muted)">Belum diisi</span>
                                 @endif
-                                <span style="color:var(--text-muted); font-size:11.5px">{{ $s['report']['waktu_kirim'] }} WIB</span>
-                            </div>
-                            @if ($s['report']['catatan'])
-                                <div style="color:var(--text-secondary); margin-top:4px">
-                                    <em>"{{ $s['report']['catatan'] }}"</em>
-                                </div>
-                            @endif
-                            <div style="display:flex; align-items:center; gap:4px; margin-top:8px; font-size:11.5px; color:var(--text-muted)">
-                                <i data-lucide="lock" style="width:12px; height:12px"></i>Laporan terkunci
-                            </div>
-                        </div>
-                    @else
-                        <div>
-                            <a href="{{ route('petugas.inspect', ['schedule_id' => $activeSchedule->id, 'student_id' => $s['id']]) }}" class="button button-primary" style="width:100%; justify-content:center; padding:12px 16px; font-size:13.5px">
-                                Periksa & Isi Laporan Siswa Ini →
-                            </a>
-                        </div>
-                    @endif
-                </div>
-            @endforeach
+                            </td>
+                            <td>
+                                @if ($s['has_reported'])
+                                    <span class="badge"><i data-lucide="lock" style="width:12px; height:12px;"></i> Terkunci</span>
+                                @else
+                                    <a href="{{ route('petugas.inspect', ['schedule_id' => $activeSchedule->id, 'student_id' => $s['id']]) }}" class="button button-primary button-small">
+                                        Periksa & Isi →
+                                    </a>
+                                @endif
+                            </td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
         </div>
 
         @if (collect($studentList)->every('has_reported', true))

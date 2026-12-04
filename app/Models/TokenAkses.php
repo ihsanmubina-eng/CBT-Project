@@ -12,7 +12,7 @@ class TokenAkses extends Model
 {
     protected $table = 'token_akses';
 
-    protected $fillable = ['kode_token', 'tanggal', 'minggu_ke', 'berlaku_mulai', 'berlaku_sampai', 'dibuat_oleh', 'status'];
+    protected $fillable = ['kode_token', 'tanggal', 'minggu_ke', 'rombel', 'berlaku_mulai', 'berlaku_sampai', 'dibuat_oleh', 'status'];
 
     protected function casts(): array
     {

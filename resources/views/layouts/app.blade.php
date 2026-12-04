@@ -24,15 +24,17 @@
         <nav class="side-nav" aria-label="Navigasi utama">
             <a class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}" href="{{ route('dashboard') }}"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></a>
             <a class="nav-link {{ request()->routeIs('profile.*') ? 'active' : '' }}" href="{{ route('profile.show') }}"><i data-lucide="user"></i><span>Profil Saya</span></a>
+            <a class="nav-link {{ request()->routeIs('reports.*') ? 'active' : '' }}" href="{{ route('reports.index') }}"><i data-lucide="file-bar-chart"></i><span>Rekap & Laporan PS</span></a>
+            <a class="nav-link {{ request()->routeIs('history.piket*') ? 'active' : '' }}" href="{{ route('history.piket') }}"><i data-lucide="clipboard-check"></i><span>History Piket</span></a>
             @if (auth()->user()?->role === 'Admin')
                 <a class="nav-link {{ request()->routeIs('users.*') ? 'active' : '' }}" href="{{ route('users.index') }}"><i data-lucide="user-round-plus"></i><span>Create User</span></a>
+                <a class="nav-link {{ request()->routeIs('students.*') ? 'active' : '' }}" href="{{ route('students.index') }}"><i data-lucide="graduation-cap"></i><span>Data Siswa</span></a>
+                <a class="nav-link {{ request()->routeIs('schedule.*') ? 'active' : '' }}" href="{{ route('schedule.index') }}"><i data-lucide="calendar-days"></i><span>Jadwal Piket</span></a>
+                <a class="nav-link {{ request()->routeIs('teams.*') ? 'active' : '' }}" href="{{ route('teams.index') }}"><i data-lucide="shield-check"></i><span>Regu Rombel</span></a>
+                <a class="nav-link {{ request()->routeIs('buildings.*') ? 'active' : '' }}" href="{{ route('buildings.index') }}"><i data-lucide="building-2"></i><span>Master Gedung</span></a>
+                <a class="nav-link {{ request()->routeIs('toilets.*') ? 'active' : '' }}" href="{{ route('toilets.index') }}"><i data-lucide="toilet"></i><span>Master Toilet</span></a>
+                <a class="nav-link {{ request()->routeIs('history.index') || request()->routeIs('history.edit') ? 'active' : '' }}" href="{{ route('history.index') }}"><i data-lucide="history"></i><span>Arsip Mutasi</span></a>
             @endif
-            <a class="nav-link {{ request()->routeIs('students.*') ? 'active' : '' }}" href="{{ route('students.index') }}"><i data-lucide="graduation-cap"></i><span>Data Siswa</span></a>
-            <a class="nav-link {{ request()->routeIs('schedule.*') ? 'active' : '' }}" href="{{ route('schedule.index') }}"><i data-lucide="calendar-days"></i><span>Jadwal Piket</span></a>
-            <a class="nav-link {{ request()->routeIs('teams.*') ? 'active' : '' }}" href="{{ route('teams.index') }}"><i data-lucide="shield-check"></i><span>Regu Rombel</span></a>
-            <a class="nav-link {{ request()->routeIs('buildings.*') ? 'active' : '' }}" href="{{ route('buildings.index') }}"><i data-lucide="building-2"></i><span>Master Gedung</span></a>
-            <a class="nav-link {{ request()->routeIs('toilets.*') ? 'active' : '' }}" href="{{ route('toilets.index') }}"><i data-lucide="toilet"></i><span>Master Toilet</span></a>
-            <a class="nav-link {{ request()->routeIs('history.*') ? 'active' : '' }}" href="{{ route('history.index') }}"><i data-lucide="history"></i><span>Histori Data</span></a>
         </nav>
         <div class="sidebar-bottom">
             <a class="public-link" href="{{ route('public.dashboard') }}"><i data-lucide="external-link"></i><span>Dashboard publik</span></a>

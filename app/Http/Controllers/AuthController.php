@@ -35,7 +35,19 @@ class AuthController extends Controller
             return redirect()->route('petugas.dashboard');
         }
 
-        $teams = MasterRegu::with(['leader', 'building'])->orderBy('id')->get();
+        $token = $this->service->todayToken();
+        $day = $this->service->indonesianDay(today()->dayOfWeekIso);
+        $week = $token?->minggu_ke ?? $this->service->currentRotationWeek();
+
+        // Hanya tampilkan regu yang memiliki jadwal piket aktif pada hari ini
+        $teams = MasterRegu::with(['leader', 'building'])
+            ->whereHas('schedules', function ($q) use ($day, $week) {
+                $q->where('status_jadwal', 'Aktif')
+                    ->where('hari', $day)
+                    ->where('minggu_ke', $week);
+            })
+            ->orderBy('id')
+            ->get();
 
         return view('auth.login', compact('teams'));
     }
@@ -49,6 +61,22 @@ class AuthController extends Controller
 
         if (! Auth::attempt($credentials)) {
             return back()->withErrors(['username' => 'Username atau kata sandi tidak cocok.'])->withInput($request->only('username'));
+        }
+
+        // Batasi login Guru hanya di hari yang dijadwalkan Admin
+        $user = Auth::user();
+        if ($user && $user->role === 'Guru') {
+            $todayName = $this->service->indonesianDay(today()->dayOfWeekIso);
+            if (empty($user->hari_piket)) {
+                Auth::logout();
+
+                return back()->withErrors(['username' => 'Akun Guru Anda belum memiliki jadwal hari piket. Hubungi Admin.'])->withInput($request->only('username'));
+            }
+            if ($user->hari_piket !== $todayName) {
+                Auth::logout();
+
+                return back()->withErrors(['username' => "Akun Guru Anda hanya terjadwal login pada hari {$user->hari_piket} (hari ini {$todayName})."])->withInput($request->only('username'));
+            }
         }
 
         $request->session()->regenerate();
@@ -92,6 +120,19 @@ class AuthController extends Controller
         $schedule = $this->service->activeScheduleForTeam($token, $team);
         if (! $schedule) {
             return back()->withErrors(['team' => "Belum ada jadwal untuk Regu {$team} pada hari ini."])->withInput();
+        }
+
+        // Jika token terikat ke rombel tertentu (mis. buatan Guru rombel tersebut), wajib cocok
+        if (! empty($token->rombel)) {
+            $schedule->loadMissing(['team.leader', 'students']);
+            $teamRombels = collect([
+                $schedule->team?->leader?->rombel,
+                $schedule->team?->nama_regu,
+            ])->merge($schedule->students->pluck('rombel'))->filter()->unique();
+
+            if (! $teamRombels->contains($token->rombel)) {
+                return back()->withErrors(['team' => "Token ini khusus untuk rombel {$token->rombel}."])->withInput();
+            }
         }
 
         $request->session()->regenerate();

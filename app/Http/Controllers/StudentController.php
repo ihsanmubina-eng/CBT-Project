@@ -25,8 +25,9 @@ class StudentController extends Controller
             ->map(function (Siswa $s) {
                 return $this->service->formatStudent($s);
             })->all();
+        $rayons = Siswa::RAYONS;
 
-        return view('admin.students', compact('students'));
+        return view('admin.students', compact('students', 'rayons'));
     }
 
     public function store(Request $request): RedirectResponse
@@ -35,12 +36,14 @@ class StudentController extends Controller
             'nis' => ['required', 'string', 'max:30', 'unique:siswa,nis'],
             'name' => ['required', 'string', 'max:100'],
             'class' => ['required', 'string', 'max:40'],
+            'rayon' => ['nullable', 'string', 'max:30'],
         ]);
 
         Siswa::create([
             'nis' => $input['nis'],
             'nama_lengkap' => $input['name'],
             'rombel' => $input['class'],
+            'rayon' => $input['rayon'] ?? null,
         ]);
 
         return back()->with('success', 'Data siswa berhasil disimpan.');
@@ -75,12 +78,14 @@ class StudentController extends Controller
                 'nis' => trim((string) ($values[$col['nis']] ?? '')),
                 'nama_lengkap' => trim((string) ($values[$col['nama_lengkap']] ?? '')),
                 'rombel' => trim((string) ($values[$col['rombel']] ?? '')),
+                'rayon' => isset($col['rayon']) ? trim((string) ($values[$col['rayon']] ?? '')) : null,
             ];
 
             $validator = Validator::make($row, [
                 'nis' => ['required', 'string', 'max:30'],
                 'nama_lengkap' => ['required', 'string', 'max:100'],
                 'rombel' => ['required', 'string', 'max:40'],
+                'rayon' => ['nullable', 'string', 'max:30'],
             ]);
 
             if ($validator->fails() || isset($seen[$row['nis']])) {
@@ -100,14 +105,18 @@ class StudentController extends Controller
 
         DB::transaction(function () use ($rows): void {
             foreach ($rows as $row) {
-                Siswa::updateOrCreate(['nis' => $row['nis']], [
+                $payload = [
                     'nama_lengkap' => $row['nama_lengkap'],
                     'rombel' => $row['rombel'],
                     'status_siswa' => 'Aktif',
                     'tanggal_mutasi' => null,
                     'jenis_mutasi' => null,
                     'catatan_mutasi' => null,
-                ]);
+                ];
+                if (! empty($row['rayon'])) {
+                    $payload['rayon'] = $row['rayon'];
+                }
+                Siswa::updateOrCreate(['nis' => $row['nis']], $payload);
             }
         });
 
@@ -116,10 +125,10 @@ class StudentController extends Controller
 
     public function template()
     {
-        $headers = ['nis', 'nama_lengkap', 'rombel'];
+        $headers = ['nis', 'nama_lengkap', 'rombel', 'rayon'];
         $rows = [
-            ['12400101', 'Ahmad Fauzan Pratama', 'XII PPLG 1'],
-            ['12400102', 'Alifia Zahra Khairunnisa', 'XII PPLG 1'],
+            ['12400101', 'Ahmad Fauzan Pratama', 'XII PPLG 1', 'Cia 1'],
+            ['12400102', 'Alifia Zahra Khairunnisa', 'XII PPLG 1', 'Wik 2'],
         ];
 
         return $this->spreadsheet->downloadXlsx('template-data-siswa.xlsx', $headers, $rows);

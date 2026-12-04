@@ -38,6 +38,15 @@
                 <span>Rombel (Rombongan Belajar)</span>
                 <input name="class" value="{{ old('class') }}" placeholder="Contoh: XII PPLG 1" required maxlength="40">
             </label>
+            <label class="field">
+                <span>Rayon (Pembimbing Siswa)</span>
+                <select name="rayon">
+                    <option value="">-- Pilih Rayon (Opsional) --</option>
+                    @foreach ($rayons as $rayon)
+                        <option value="{{ $rayon }}" @selected(old('rayon') === $rayon)>{{ $rayon }}</option>
+                    @endforeach
+                </select>
+            </label>
             <button class="button button-primary" type="submit">
                 <i data-lucide="user-plus"></i>Simpan Data Siswa
             </button>
@@ -48,7 +57,7 @@
         <div class="surface-heading">
             <div>
                 <h2>Impor Siswa (Excel / CSV)</h2>
-                <p>Kolom wajib: <code>nis, nama_lengkap, rombel</code>.</p>
+                <p>Kolom wajib: <code>nis, nama_lengkap, rombel</code> (opsional: <code>rayon</code>).</p>
             </div>
             <i data-lucide="file-spreadsheet"></i>
         </div>
@@ -81,6 +90,7 @@
                     <th style="width:110px">NIS</th>
                     <th>Nama Lengkap</th>
                     <th>Rombel</th>
+                    <th>Rayon</th>
                     <th>Status</th>
                     <th>Total Tugas</th>
                     <th style="width:100px">Aksi</th>
@@ -92,6 +102,7 @@
                         <td><code>{{ $student['nis'] }}</code></td>
                         <td><strong>{{ $student['name'] }}</strong></td>
                         <td>{{ $student['class'] }}</td>
+                        <td>{{ $student['rayon'] ?: '-' }}</td>
                         <td>
                             <span class="badge {{ $student['status'] === 'Aktif' ? 'badge-success' : 'badge-warn' }}">
                                 {{ $student['status'] }}
@@ -123,7 +134,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="6"><div class="empty-state">Belum ada data siswa. Tambahkan manual atau impor file roster.</div></td>
+                        <td colspan="7"><div class="empty-state">Belum ada data siswa. Tambahkan manual atau impor file roster.</div></td>
                     </tr>
                 @endforelse
             </tbody>

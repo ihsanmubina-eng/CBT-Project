@@ -7,6 +7,7 @@ use App\Http\Controllers\HistoryController;
 use App\Http\Controllers\PetugasController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PublicMonitoringController;
+use App\Http\Controllers\ReportController;
 use App\Http\Controllers\ScheduleController;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\TeamController;
@@ -54,62 +55,60 @@ Route::middleware(StaffAuth::class)->group(function (): void {
     Route::middleware('role:Admin')->group(function () {
         Route::get('/pengguna', [UserController::class, 'index'])->name('users.index');
         Route::post('/pengguna', [UserController::class, 'store'])->name('users.store');
+        Route::patch('/pengguna/{id}/hari', [UserController::class, 'updateScheduleDay'])->name('users.schedule-day');
         Route::delete('/pengguna/{id}', [UserController::class, 'destroy'])->name('users.delete');
-    });
 
-    // Data Siswa & Roster (Admin, Guru, Kesiswaan)
-    Route::get('/siswa', [StudentController::class, 'index'])->name('students.index');
-    Route::get('/siswa/template', [StudentController::class, 'template'])->name('students.template');
-    Route::post('/siswa', [StudentController::class, 'store'])->name('students.store');
-    Route::post('/siswa/import', [StudentController::class, 'import'])->name('students.import');
-    Route::patch('/siswa/{id}/mutasi', [StudentController::class, 'archive'])->name('students.archive');
-    Route::delete('/siswa/{id}', [StudentController::class, 'destroy'])->name('students.delete');
+        // Data Siswa & Roster (Khusus Admin)
+        Route::get('/siswa', [StudentController::class, 'index'])->name('students.index');
+        Route::get('/siswa/template', [StudentController::class, 'template'])->name('students.template');
+        Route::post('/siswa', [StudentController::class, 'store'])->name('students.store');
+        Route::post('/siswa/import', [StudentController::class, 'import'])->name('students.import');
+        Route::patch('/siswa/{id}/mutasi', [StudentController::class, 'archive'])->name('students.archive');
+        Route::delete('/siswa/{id}', [StudentController::class, 'destroy'])->name('students.delete');
 
-    // Master Regu (Lihat: semua staf, Atur/Ubah/Hapus: Admin & Guru)
-    Route::get('/regu', [TeamController::class, 'index'])->name('teams.index');
-    Route::middleware('role:Admin,Guru')->group(function () {
+        // Master Regu (Khusus Admin)
+        Route::get('/regu', [TeamController::class, 'index'])->name('teams.index');
         Route::post('/regu', [TeamController::class, 'store'])->name('teams.store');
         Route::get('/regu/{id}/edit', [TeamController::class, 'edit'])->name('teams.edit');
         Route::put('/regu/{id}', [TeamController::class, 'update'])->name('teams.update');
         Route::delete('/regu/{id}', [TeamController::class, 'destroy'])->name('teams.delete');
-    });
 
-    // Jadwal Piket & Presensi (Lihat: semua staf, Tambah/Ubah: Admin & Kesiswaan)
-    Route::get('/jadwal-piket', [ScheduleController::class, 'index'])->name('schedule.index');
-    Route::get('/jadwal-piket/template', [ScheduleController::class, 'template'])->name('schedule.template');
-    Route::middleware('role:Admin,Kesiswaan')->group(function () {
+        // Jadwal Piket & Presensi (Khusus Admin)
+        Route::get('/jadwal-piket', [ScheduleController::class, 'index'])->name('schedule.index');
+        Route::get('/jadwal-piket/template', [ScheduleController::class, 'template'])->name('schedule.template');
         Route::post('/jadwal-piket', [ScheduleController::class, 'store'])->name('schedule.store');
         Route::post('/jadwal-piket/import', [ScheduleController::class, 'import'])->name('schedule.import');
         Route::patch('/jadwal-piket/{id}', [ScheduleController::class, 'update'])->name('schedule.update');
-    });
 
-    // Master Gedung (Lihat: semua staf, Tambah/Ubah: Admin & Kesiswaan, Hapus: Admin)
-    Route::get('/gedung', [BuildingController::class, 'index'])->name('buildings.index');
-    Route::get('/gedung/template', [BuildingController::class, 'template'])->name('buildings.template');
-    Route::middleware('role:Admin,Kesiswaan')->group(function () {
+        // Master Gedung (Khusus Admin)
+        Route::get('/gedung', [BuildingController::class, 'index'])->name('buildings.index');
+        Route::get('/gedung/template', [BuildingController::class, 'template'])->name('buildings.template');
         Route::post('/gedung', [BuildingController::class, 'store'])->name('buildings.store');
         Route::post('/gedung/import', [BuildingController::class, 'import'])->name('buildings.import');
         Route::get('/gedung/{id}/edit', [BuildingController::class, 'edit'])->name('buildings.edit');
         Route::put('/gedung/{id}', [BuildingController::class, 'update'])->name('buildings.update');
-    });
-    Route::delete('/gedung/{id}', [BuildingController::class, 'destroy'])->middleware('role:Admin')->name('buildings.delete');
+        Route::delete('/gedung/{id}', [BuildingController::class, 'destroy'])->name('buildings.delete');
 
-    // Master Toilet (Lihat: semua staf, Tambah/Ubah: Admin & Kesiswaan, Hapus: Admin)
-    Route::get('/toilet', [ToiletController::class, 'index'])->name('toilets.index');
-    Route::get('/toilet/template', [ToiletController::class, 'template'])->name('toilets.template');
-    Route::middleware('role:Admin,Kesiswaan')->group(function () {
+        // Master Toilet (Khusus Admin)
+        Route::get('/toilet', [ToiletController::class, 'index'])->name('toilets.index');
+        Route::get('/toilet/template', [ToiletController::class, 'template'])->name('toilets.template');
         Route::post('/toilet', [ToiletController::class, 'store'])->name('toilets.store');
         Route::post('/toilet/import', [ToiletController::class, 'import'])->name('toilets.import');
         Route::get('/toilet/{id}/edit', [ToiletController::class, 'edit'])->name('toilets.edit');
         Route::put('/toilet/{id}', [ToiletController::class, 'update'])->name('toilets.update');
-    });
-    Route::delete('/toilet/{id}', [ToiletController::class, 'destroy'])->middleware('role:Admin')->name('toilets.delete');
+        Route::delete('/toilet/{id}', [ToiletController::class, 'destroy'])->name('toilets.delete');
 
-    // Histori Data & Mutasi (Lihat: semua staf, Koreksi/Hapus: Admin)
-    Route::get('/histori', [HistoryController::class, 'index'])->name('history.index');
-    Route::middleware('role:Admin')->group(function () {
+        // Arsip Mutasi & Koreksi Absen Lampau (Khusus Admin)
+        Route::get('/histori', [HistoryController::class, 'index'])->name('history.index');
         Route::get('/histori/{id}/edit', [HistoryController::class, 'edit'])->name('history.edit');
         Route::put('/histori/{id}', [HistoryController::class, 'update'])->name('history.update');
         Route::delete('/histori/{id}', [HistoryController::class, 'destroy'])->name('history.delete');
+        Route::patch('/histori-piket/{id}', [HistoryController::class, 'updatePiket'])->name('history.piket.update');
     });
+
+    // Menu Umum Staf (Admin, Guru, Kesiswaan): Rekap Laporan, Laporan PS & History Piket
+    Route::get('/rekap-laporan', [ReportController::class, 'index'])->name('reports.index');
+    Route::get('/rekap-laporan/ps-pdf', [ReportController::class, 'exportPsPdf'])->name('reports.ps-pdf');
+    Route::get('/rekap-laporan/rombel-pdf', [ReportController::class, 'exportRombelPdf'])->name('reports.rombel-pdf');
+    Route::get('/histori-piket', [HistoryController::class, 'piket'])->name('history.piket');
 });

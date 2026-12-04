@@ -6,6 +6,7 @@ use App\Models\HistoriPengerjaan;
 use App\Models\JadwalPiket;
 use App\Models\MasterGedung;
 use App\Models\MasterToilet;
+use App\Models\Siswa;
 use App\Models\TokenAkses;
 use App\Services\ResikKitaService;
 use Illuminate\Http\RedirectResponse;
@@ -61,44 +62,71 @@ class DashboardController extends Controller
             })
             ->all();
 
+        $rombels = Siswa::where('status_siswa', 'Aktif')->distinct()->orderBy('rombel')->pluck('rombel');
+
         return view('admin.dashboard', [
             'assignments' => $assignments,
             'buildings' => $buildings,
             'toilets' => $toilets,
             'reports' => $reports,
+            'rombels' => $rombels,
             'token' => $token?->kode_token,
             'tokenWeek' => $week,
+            'tokenRombel' => $token?->rombel,
             'finished' => collect($assignments)->where('status', 'Selesai')->count(),
             'activeToilets' => MasterToilet::where('status_toilet', 'Aktif')->count(),
         ]);
     }
 
     /**
-     * Generator Token Akses Harian (format PKT-XXXX) untuk siklus minggu 1-4.
-     * Token lama pada hari yang sama otomatis dicabut ('Dicabut') sebelum token baru aktif.
+     * Generator Token Akses Harian (format PKT-XXXX) untuk siklus Minggu 1-4.
+     * Token Guru otomatis terkunci ke rombelnya; Admin dapat membuat token semua/1 rombel.
      */
     public function generateToken(Request $request): RedirectResponse
     {
-        $input = $request->validate(['week' => ['required', 'integer', 'between:1,4']]);
+        $input = $request->validate([
+            'week' => ['required', 'integer', 'between:1,4'],
+            'rombel' => ['nullable', 'string', 'max:40'],
+        ]);
         $week = (int) $input['week'];
         $day = $this->service->indonesianDay(today()->dayOfWeekIso);
+        $user = Auth::user();
+
+        if ($user && $user->role === 'Guru') {
+            if (empty($user->rombel)) {
+                return back()->withErrors(['rombel' => 'Akun Guru Anda belum memiliki Rombel. Hubungi Admin.']);
+            }
+            $rombel = $user->rombel;
+        } else {
+            $rombel = ! empty($input['rombel']) ? $input['rombel'] : null;
+        }
 
         if (! JadwalPiket::where('status_jadwal', 'Aktif')->where('hari', $day)->where('minggu_ke', $week)->exists()) {
             return back()->withErrors(['week' => 'Belum ada jadwal aktif untuk minggu ini.']);
         }
 
-        TokenAkses::whereDate('tanggal', today())->where('status', 'Aktif')->update(['status' => 'Dicabut']);
+        TokenAkses::whereDate('tanggal', today())
+            ->where('status', 'Aktif')
+            ->when($rombel, function ($q) use ($rombel) {
+                $q->where('rombel', $rombel);
+            }, function ($q) {
+                $q->whereNull('rombel');
+            })
+            ->update(['status' => 'Dicabut']);
 
         $token = TokenAkses::create([
             'kode_token' => 'PKT-'.random_int(1000, 9999),
             'tanggal' => today(),
             'minggu_ke' => $week,
+            'rombel' => $rombel,
             'berlaku_mulai' => now()->format('H:i:s'),
             'berlaku_sampai' => '23:59:59',
             'dibuat_oleh' => Auth::id(),
             'status' => 'Aktif',
         ]);
 
-        return back()->with('success', "Token {$token->kode_token} aktif untuk jadwal minggu {$week} sampai akhir hari ini.");
+        $scopeLabel = $rombel ? "khusus rombel {$rombel}" : 'untuk semua rombel';
+
+        return back()->with('success', "Token {$token->kode_token} aktif {$scopeLabel} (Minggu {$week}) sampai akhir hari ini.");
     }
 }

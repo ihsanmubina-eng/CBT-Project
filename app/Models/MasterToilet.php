@@ -30,8 +30,8 @@ class MasterToilet extends Model
         return $this->hasMany(JadwalPiket::class, 'toilet_id');
     }
 
-    public function reports(): HasMany
+    public function reports(): \Illuminate\Database\Eloquent\Relations\HasManyThrough
     {
-        return $this->hasMany(HistoriPengerjaan::class, 'toilet_id');
+        return $this->hasManyThrough(HistoriPengerjaan::class, JadwalPiket::class, 'toilet_id', 'jadwal_id');
     }
 }

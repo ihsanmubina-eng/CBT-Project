@@ -14,7 +14,9 @@
             <label class="field"><span>Nama lengkap</span><input name="name" value="{{ old('name') }}" placeholder="Contoh: Sri Wahyuni, S.Pd." required maxlength="100"></label>
             <label class="field"><span>Username</span><input name="username" value="{{ old('username') }}" placeholder="nama.pengguna" required maxlength="40"></label>
             <label class="field"><span>Password awal</span><input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
-            <label class="field"><span>Role / jabatan</span><select name="role" required><option value="Guru">Guru</option><option value="Kesiswaan">Kesiswaan</option><option value="Admin">Admin</option></select></label>
+            <label class="field"><span>Role / jabatan</span><select name="role" id="user-role-select" required><option value="Guru">Guru</option><option value="Kesiswaan">Kesiswaan</option><option value="Admin">Admin</option></select></label>
+            <label class="field" id="user-hari-piket-field"><span>Jadwal Hari Login (Khusus Guru)</span><select name="hari_piket"><option value="">-- Belum Dijadwalkan --</option>@foreach ($days as $day)<option value="{{ $day }}" @selected(old('hari_piket') === $day)>{{ $day }}</option>@endforeach</select></label>
+            <label class="field" id="user-rombel-field"><span>Rombel Ampuan (Khusus Guru)</span><select name="rombel"><option value="">-- Pilih Rombel --</option>@foreach ($rombels as $r)<option value="{{ $r }}" @selected(old('rombel') === $r)>{{ $r }}</option>@endforeach</select></label>
             <div class="notice"><i data-lucide="info"></i><span>Password disimpan dalam bentuk hash dan tidak dapat dilihat kembali.</span></div>
             <button class="button button-primary" type="submit"><i data-lucide="plus"></i>Simpan pengguna</button>
         </form>
@@ -95,11 +97,38 @@
 </section>
 <section class="surface surface-pad" style="margin-top:16px">
     <div class="surface-heading"><div><h2>Akun terdaftar</h2><p>{{ count($users) }} pengguna terdaftar.</p></div></div>
-    <div class="table-wrap"><table class="data-table js-datatable"><thead><tr><th>Nama</th><th>Username</th><th>Role</th><th>Aksi</th></tr></thead><tbody>
+    <div class="table-wrap"><table class="data-table js-datatable"><thead><tr><th>Nama</th><th>Username</th><th>Role</th><th>Jadwal & Rombel (Guru)</th><th>Aksi</th></tr></thead><tbody>
         @forelse ($users as $user)
-            <tr><td><strong>{{ $user['name'] }}</strong></td><td>{{ $user['username'] }}</td><td><span class="badge badge-blue">{{ $user['role'] }}</span></td><td><div class="table-actions"><form method="post" action="{{ route('users.delete', $user['id']) }}" data-confirm="Hapus pengguna {{ $user['name'] }}?">@csrf @method('DELETE')<button class="row-link" type="submit" aria-label="Hapus pengguna"><i data-lucide="trash-2"></i></button></form></div></td></tr>
+            <tr>
+                <td><strong>{{ $user['name'] }}</strong></td>
+                <td>{{ $user['username'] }}</td>
+                <td><span class="badge badge-blue">{{ $user['role'] }}</span></td>
+                <td>
+                    @if ($user['role'] === 'Guru')
+                        <form class="row-form" method="post" action="{{ route('users.schedule-day', $user['id']) }}">
+                            @csrf @method('PATCH')
+                            <select name="hari_piket" aria-label="Jadwal hari login">
+                                <option value="">Belum diatur</option>
+                                @foreach ($days as $day)
+                                    <option value="{{ $day }}" @selected($user['hari_piket'] === $day)>{{ $day }}</option>
+                                @endforeach
+                            </select>
+                            <select name="rombel" aria-label="Rombel ampu">
+                                <option value="">Belum diset</option>
+                                @foreach ($rombels as $r)
+                                    <option value="{{ $r }}" @selected($user['rombel'] === $r)>{{ $r }}</option>
+                                @endforeach
+                            </select>
+                            <button class="row-link" type="submit" title="Simpan jadwal & rombel"><i data-lucide="check"></i></button>
+                        </form>
+                    @else
+                        <span class="badge badge-success">Setiap Hari</span>
+                    @endif
+                </td>
+                <td><div class="table-actions"><form method="post" action="{{ route('users.delete', $user['id']) }}" data-confirm="Hapus pengguna {{ $user['name'] }}?">@csrf @method('DELETE')<button class="row-link" type="submit" aria-label="Hapus pengguna"><i data-lucide="trash-2"></i></button></form></div></td>
+            </tr>
         @empty
-            <tr><td colspan="4"><div class="empty-state">Belum ada pengguna.</div></td></tr>
+            <tr><td colspan="5"><div class="empty-state">Belum ada pengguna.</div></td></tr>
         @endforelse
     </tbody></table></div>
 </section>

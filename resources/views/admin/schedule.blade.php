@@ -105,6 +105,11 @@
     </div>
 </section>
 
+<div class="notice" style="margin-bottom:16px">
+    <i data-lucide="info"></i>
+    <span><strong>Keterangan:</strong> Jadwal menggunakan siklus rotasi <strong>Minggu 1–4</strong>. <strong>Arsip</strong> berarti siklus jadwal lama yang sudah digantikan.</span>
+</div>
+
 <section class="surface surface-pad">
     <div class="surface-heading">
         <div>

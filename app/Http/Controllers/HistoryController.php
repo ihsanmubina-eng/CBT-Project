@@ -2,11 +2,16 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\DetailJadwal;
+use App\Models\HistoriPengerjaan;
+use App\Models\KehadiranSiswa;
 use App\Models\Siswa;
 use App\Services\ResikKitaService;
 use App\Services\SpreadsheetService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -79,5 +84,80 @@ class HistoryController extends Controller
         ]);
 
         return back()->with('success', 'Siswa dikembalikan ke status aktif.');
+    }
+
+    /**
+     * Menampilkan riwayat piket & presensi lampau (histori_pengerjaan + kehadiran_siswa).
+     */
+    public function piket(Request $request): View
+    {
+        $startDate = $request->input('start_date', today()->subDays(30)->toDateString());
+        $endDate = $request->input('end_date', today()->toDateString());
+
+        $piketLogs = HistoriPengerjaan::with(['schedule.toilet.building', 'schedule.team', 'reporter', 'correctedBy'])
+            ->whereBetween('tanggal', [$startDate, $endDate])
+            ->orderByDesc('tanggal')
+            ->orderByDesc('created_at')
+            ->get()
+            ->map(function (HistoriPengerjaan $r) {
+                $row = $this->service->formatReport($r);
+                $row['tanggal'] = $r->tanggal?->toDateString() ?? '-';
+                $row['tanggal_fmt'] = $r->tanggal?->format('d M Y') ?? '-';
+                $row['dikoreksi_oleh'] = $r->correctedBy?->nama_lengkap;
+                $row['alasan_koreksi'] = $r->alasan_koreksi;
+                $row['waktu_koreksi'] = $r->waktu_koreksi?->format('d M Y H:i');
+
+                return $row;
+            })->all();
+
+        return view('admin.history-piket', compact('piketLogs', 'startDate', 'endDate'));
+    }
+
+    /**
+     * Koreksi absen lampau & status kebersihan (Khusus Admin, wajib alasan koreksi).
+     */
+    public function updatePiket(Request $request, int $id): RedirectResponse
+    {
+        $input = $request->validate([
+            'status_kehadiran' => ['required', 'in:Hadir,Izin,Sakit,Tidak Hadir'],
+            'status_kebersihan' => ['required', 'in:Bersih,Perlu dibersihkan,Rusak,Tidak Bertugas'],
+            'catatan' => ['nullable', 'string', 'max:500'],
+            'alasan_koreksi' => ['required', 'string', 'max:255'],
+        ]);
+
+        if ($input['status_kehadiran'] !== 'Hadir') {
+            $input['status_kebersihan'] = 'Tidak Bertugas';
+        }
+
+        $report = HistoriPengerjaan::findOrFail($id);
+
+        DB::transaction(function () use ($report, $input): void {
+            $report->update([
+                'status_kebersihan' => $input['status_kebersihan'],
+                'catatan' => $input['catatan'] ?? $report->catatan,
+                'dikoreksi_oleh' => Auth::id(),
+                'alasan_koreksi' => $input['alasan_koreksi'],
+                'waktu_koreksi' => now(),
+            ]);
+
+            if ($report->jadwal_id && $report->pelapor_id) {
+                $detail = DetailJadwal::where('jadwal_id', $report->jadwal_id)
+                    ->where('siswa_id', $report->pelapor_id)
+                    ->first();
+
+                if ($detail) {
+                    $detail->update([
+                        'status_penugasan' => $input['status_kehadiran'] === 'Hadir' ? 'Selesai' : $input['status_kehadiran'],
+                    ]);
+
+                    KehadiranSiswa::updateOrCreate(
+                        ['tanggal' => $report->tanggal, 'detail_jadwal_id' => $detail->id],
+                        ['status_kehadiran' => $input['status_kehadiran']],
+                    );
+                }
+            }
+        });
+
+        return back()->with('success', 'Riwayat piket dan absen lampau berhasil dikoreksi.');
     }
 }

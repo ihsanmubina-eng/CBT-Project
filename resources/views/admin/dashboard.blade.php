@@ -11,8 +11,44 @@
 </div>
 
 <section class="token-banner" aria-label="Kode akses piket">
-    <div><div class="token-label">Kode akses piket siswa</div><div class="token-code">{{ $token ?? 'Belum dibuat' }}</div><div class="token-meta"><i data-lucide="radio"></i>{{ $token ? 'Aktif hari ini sampai 23.59 WIB · Minggu '.$tokenWeek : 'Buat token setelah jadwal hari ini tersedia' }}</div></div>
-    <form class="token-create-form" method="post" action="{{ route('token.generate') }}">@csrf<label class="sr-only" for="token-week">Minggu jadwal token</label><select id="token-week" name="week" aria-label="Minggu jadwal token" required>@foreach (range(1, 4) as $week)<option value="{{ $week }}" @selected($week === $tokenWeek)>Minggu {{ $week }}</option>@endforeach</select><button class="button button-light" type="submit"><i data-lucide="key-round"></i>{{ $token ? 'Ganti token' : 'Buat token' }}</button></form>
+    <div>
+        <div class="token-label">Kode akses piket siswa</div>
+        <div class="token-code" id="active-token-code">{{ $token ?? 'Belum dibuat' }}</div>
+        <div class="token-meta"><i data-lucide="radio"></i>{{ $token ? 'Aktif hari ini sampai 23.59 WIB · Minggu '.$tokenWeek . ($tokenRombel ? ' · Khusus '.$tokenRombel : ' · Semua Rombel') : 'Buat token setelah jadwal hari ini tersedia' }}</div>
+        @if ($token)
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+                <button class="button button-light button-small" type="button" id="btn-copy-token" data-token="{{ $token }}">
+                    <i data-lucide="copy"></i><span>Salin Token</span>
+                </button>
+                <button class="button button-light button-small" type="button" id="btn-copy-wa" data-wa="Assalamu'alaikum, berikut *Token Piket Toilet ResikKita* hari ini ({{ now()->translatedFormat('l, d F Y') }} - Minggu {{ $tokenWeek }}{{ $tokenRombel ? ' · Khusus '.$tokenRombel : '' }}):%0A%0AKode Token: *{{ $token }}*%0ALink Portal Siswa: {{ route('login', ['tab' => 'siswa']) }}%0A%0ASilakan pilih Regu masing-masing dan laporkan kebersihan toilet. Terima kasih.">
+                    <i data-lucide="message-circle"></i><span>Salin Pesan Siap Kirim (WA)</span>
+                </button>
+            </div>
+        @endif
+    </div>
+    @if (in_array(auth()->user()?->role, ['Admin', 'Guru'], true))
+        <form class="token-create-form" method="post" action="{{ route('token.generate') }}">
+            @csrf
+            <label class="sr-only" for="token-week">Minggu jadwal token</label>
+            <select id="token-week" name="week" aria-label="Minggu jadwal token" required>
+                @foreach (range(1, 4) as $week)
+                    <option value="{{ $week }}" @selected($week === $tokenWeek)>Minggu {{ $week }}</option>
+                @endforeach
+            </select>
+            @if (auth()->user()?->role === 'Admin')
+                <label class="sr-only" for="token-rombel">Target Rombel</label>
+                <select id="token-rombel" name="rombel" aria-label="Target Rombel">
+                    <option value="">Semua Rombel</option>
+                    @foreach ($rombels as $r)
+                        <option value="{{ $r }}" @selected($r === $tokenRombel)>{{ $r }}</option>
+                    @endforeach
+                </select>
+            @else
+                <span class="badge badge-blue" style="align-self:center;">Rombel: {{ auth()->user()?->rombel ?: 'Belum diset' }}</span>
+            @endif
+            <button class="button button-light" type="submit"><i data-lucide="key-round"></i>{{ $token ? 'Ganti token' : 'Buat token' }}</button>
+        </form>
+    @endif
 </section>
 
 @php
@@ -76,4 +112,30 @@
         @endforelse
     </tbody></table></div>
 </section>
+
+<div class="notice" style="margin-top:16px">
+    <i data-lucide="info"></i>
+    <span><strong>Keterangan Status:</strong> <strong>Minggu 1–4</strong> = siklus rotasi piket mingguan · <strong>Terkunci</strong> = laporan sudah final dan tidak bisa diubah siswa · <strong>Tidak Bertugas</strong> = siswa tidak hadir sehingga tidak menjalankan piket.</span>
+</div>
+
+<script>
+    (function () {
+        const copyText = async (text, btn, defaultLabel) => {
+            try {
+                await navigator.clipboard.writeText(text);
+                const span = btn.querySelector('span');
+                if (span) {
+                    span.textContent = 'Tersalin';
+                    setTimeout(function () { span.textContent = defaultLabel; }, 2000);
+                }
+            } catch (e) {
+                alert('Gagal menyalin otomatis. Silakan salin manual.');
+            }
+        };
+        const btnToken = document.getElementById('btn-copy-token');
+        const btnWa = document.getElementById('btn-copy-wa');
+        btnToken?.addEventListener('click', function () { copyText(btnToken.dataset.token, btnToken, 'Salin Token'); });
+        btnWa?.addEventListener('click', function () { copyText(decodeURIComponent(btnWa.dataset.wa), btnWa, 'Salin Pesan Siap Kirim (WA)'); });
+    })();
+</script>
 @endsection
