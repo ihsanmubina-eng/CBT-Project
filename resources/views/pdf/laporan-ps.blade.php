@@ -15,7 +15,7 @@
 </head>
 <body>
     <h1>Laporan Rekap Kebersihan & Presensi Piket — Pembimbing Siswa (PS)</h1>
-    <div class="meta">SMK Wikrama Bogor · Rayon: {{ $rayon }} · Periode: {{ $startDate }} s.d. {{ $endDate }}</div>
+    <div class="meta">SMK Wikrama Bogor · Rayon: {{ $rayon }} · Periode: {{ $periodLabel }}</div>
     <table>
         <thead>
             <tr>

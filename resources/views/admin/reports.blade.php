@@ -12,7 +12,7 @@
         <p>Filter rekap kebersihan toilet & presensi per Rayon (untuk Pembimbing Siswa / PS) atau cetak PDF jadwal per Rombel.</p>
     </div>
     <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <a class="button button-secondary" href="{{ route('reports.ps-pdf', ['start_date' => $startDate, 'end_date' => $endDate, 'rayon' => $selectedRayon]) }}">
+        <a class="button button-secondary" href="{{ route('reports.ps-pdf', ['bulan' => $selectedMonth, 'minggu_ke' => $selectedWeek, 'rayon' => $selectedRayon]) }}">
             <i data-lucide="file-text"></i>Download PDF Laporan PS ({{ $selectedRayon ?: 'Semua Rayon' }})
         </a>
         <a class="button button-primary" href="{{ route('reports.rombel-pdf', ['rombel' => $selectedRombel]) }}">
@@ -37,12 +37,22 @@
     </div>
     <form class="form-grid" method="get" action="{{ route('reports.index') }}">
         <label class="field">
-            <span>Tanggal Mulai</span>
-            <input type="date" name="start_date" value="{{ $startDate }}">
+            <span>Bulan</span>
+            <select name="bulan">
+                <option value="">-- Semua Bulan --</option>
+                @foreach ($months as $num => $name)
+                    <option value="{{ $num }}" @selected((string) $selectedMonth === (string) $num)>{{ $name }}</option>
+                @endforeach
+            </select>
         </label>
         <label class="field">
-            <span>Tanggal Selesai</span>
-            <input type="date" name="end_date" value="{{ $endDate }}">
+            <span>Minggu Ke (1–4)</span>
+            <select name="minggu_ke">
+                <option value="">-- Semua Minggu --</option>
+                @foreach (range(1, 4) as $w)
+                    <option value="{{ $w }}" @selected((string) $selectedWeek === (string) $w)>Minggu {{ $w }}</option>
+                @endforeach
+            </select>
         </label>
         <label class="field">
             <span>Rayon (Laporan Pembimbing Siswa / PS)</span>
@@ -71,15 +81,6 @@
                 @endforeach
             </select>
         </label>
-        <label class="field">
-            <span>Minggu Ke (1–4)</span>
-            <select name="minggu_ke">
-                <option value="">-- Semua Minggu --</option>
-                @foreach (range(1, 4) as $w)
-                    <option value="{{ $w }}" @selected((string) $selectedWeek === (string) $w)>Minggu {{ $w }}</option>
-                @endforeach
-            </select>
-        </label>
         <div class="form-actions" style="display:flex; align-items:flex-end; gap:8px;">
             <button class="button button-primary" type="submit"><i data-lucide="filter"></i>Terapkan Filter</button>
             <a class="button button-secondary" href="{{ route('reports.index') }}">Reset</a>
@@ -91,7 +92,7 @@
     <div class="surface-heading">
         <div>
             <h2>Detail Rekap Laporan</h2>
-            <p>{{ count($reports) }} data ditemukan pada periode {{ $startDate }} s.d. {{ $endDate }}.</p>
+            <p>{{ count($reports) }} data ditemukan ({{ $periodLabel }}).</p>
         </div>
     </div>
     <div class="table-wrap">

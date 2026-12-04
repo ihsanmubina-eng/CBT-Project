@@ -17,23 +17,32 @@ use Illuminate\View\View;
  */
 class ReportController extends Controller
 {
+    public const MONTHS = [
+        1 => 'Januari', 2 => 'Februari', 3 => 'Maret', 4 => 'April',
+        5 => 'Mei', 6 => 'Juni', 7 => 'Juli', 8 => 'Agustus',
+        9 => 'September', 10 => 'Oktober', 11 => 'November', 12 => 'Desember',
+    ];
+
     public function __construct(
         protected ResikKitaService $service,
     ) {}
 
     public function index(Request $request): View
     {
-        $startDate = $request->input('start_date', today()->startOfMonth()->toDateString());
-        $endDate = $request->input('end_date', today()->toDateString());
+        $selectedMonth = $request->has('bulan') ? $request->input('bulan') : (string) today()->month;
+        $selectedWeek = $request->input('minggu_ke');
         $selectedRayon = $request->input('rayon');
         $selectedRombel = $request->input('rombel');
         $selectedBuilding = $request->input('gedung_id');
-        $selectedWeek = $request->input('minggu_ke');
 
         $query = HistoriPengerjaan::with(['schedule.toilet.building', 'schedule.team', 'reporter'])
-            ->whereBetween('tanggal', [$startDate, $endDate])
+            ->whereYear('tanggal', today()->year)
             ->orderByDesc('tanggal')
             ->orderByDesc('created_at');
+
+        if ($selectedMonth !== null && $selectedMonth !== '') {
+            $query->whereMonth('tanggal', (int) $selectedMonth);
+        }
 
         if ($selectedRayon) {
             $query->whereHas('reporter', function ($q) use ($selectedRayon) {
@@ -67,6 +76,7 @@ class ReportController extends Controller
             return $row;
         })->all();
 
+        $months = self::MONTHS;
         $rayons = Siswa::RAYONS;
         $rombels = Siswa::where('status_siswa', 'Aktif')->distinct()->orderBy('rombel')->pluck('rombel');
         $buildings = MasterGedung::orderBy('nama_gedung')->get();
@@ -80,22 +90,35 @@ class ReportController extends Controller
             'rusak' => collect($reports)->where('status_kebersihan', 'Rusak')->count(),
         ];
 
+        $periodLabel = ($selectedMonth ? (self::MONTHS[(int) $selectedMonth] ?? '') . ' ' . today()->year : 'Semua Bulan')
+            . ($selectedWeek ? " · Minggu {$selectedWeek}" : '');
+
         return view('admin.reports', compact(
-            'reports', 'rayons', 'rombels', 'buildings', 'summary',
-            'startDate', 'endDate', 'selectedRayon', 'selectedRombel', 'selectedBuilding', 'selectedWeek'
+            'reports', 'months', 'rayons', 'rombels', 'buildings', 'summary', 'periodLabel',
+            'selectedMonth', 'selectedRayon', 'selectedRombel', 'selectedBuilding', 'selectedWeek'
         ));
     }
 
     public function exportPsPdf(Request $request)
     {
-        $startDate = $request->input('start_date', today()->startOfMonth()->toDateString());
-        $endDate = $request->input('end_date', today()->toDateString());
+        $selectedMonth = $request->has('bulan') ? $request->input('bulan') : (string) today()->month;
+        $selectedWeek = $request->input('minggu_ke');
         $selectedRayon = $request->input('rayon');
 
         $query = HistoriPengerjaan::with(['schedule.toilet.building', 'schedule.team', 'reporter'])
-            ->whereBetween('tanggal', [$startDate, $endDate])
+            ->whereYear('tanggal', today()->year)
             ->orderBy('tanggal')
             ->orderBy('id');
+
+        if ($selectedMonth !== null && $selectedMonth !== '') {
+            $query->whereMonth('tanggal', (int) $selectedMonth);
+        }
+
+        if ($selectedWeek) {
+            $query->whereHas('schedule', function ($q) use ($selectedWeek) {
+                $q->where('minggu_ke', (int) $selectedWeek);
+            });
+        }
 
         if ($selectedRayon) {
             $query->whereHas('reporter', function ($q) use ($selectedRayon) {
@@ -110,10 +133,12 @@ class ReportController extends Controller
             return $row;
         })->all();
 
+        $periodLabel = ($selectedMonth ? (self::MONTHS[(int) $selectedMonth] ?? '') . ' ' . today()->year : 'Semua Bulan')
+            . ($selectedWeek ? " · Minggu {$selectedWeek}" : '');
+
         $pdf = Pdf::loadView('pdf.laporan-ps', [
             'reports' => $reports,
-            'startDate' => $startDate,
-            'endDate' => $endDate,
+            'periodLabel' => $periodLabel,
             'rayon' => $selectedRayon ?: 'Semua Rayon',
         ])->setPaper('a4', 'landscape');
 
