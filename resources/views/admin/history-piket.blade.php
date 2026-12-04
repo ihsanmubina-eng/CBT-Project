@@ -16,12 +16,22 @@
 <section class="surface surface-pad" style="margin-bottom:20px">
     <form class="form-grid" method="get" action="{{ route('history.piket') }}">
         <label class="field">
-            <span>Tanggal Mulai</span>
-            <input type="date" name="start_date" value="{{ $startDate }}">
+            <span>Bulan</span>
+            <select name="bulan">
+                <option value="">-- Semua Bulan --</option>
+                @foreach ($months as $num => $name)
+                    <option value="{{ $num }}" @selected((string) $selectedMonth === (string) $num)>{{ $name }}</option>
+                @endforeach
+            </select>
         </label>
         <label class="field">
-            <span>Tanggal Selesai</span>
-            <input type="date" name="end_date" value="{{ $endDate }}">
+            <span>Minggu Ke (1–4)</span>
+            <select name="minggu_ke">
+                <option value="">-- Semua Minggu --</option>
+                @foreach (range(1, 4) as $w)
+                    <option value="{{ $w }}" @selected((string) $selectedWeek === (string) $w)>Minggu {{ $w }}</option>
+                @endforeach
+            </select>
         </label>
         <div class="form-actions" style="display:flex; align-items:flex-end; gap:8px;">
             <button class="button button-primary" type="submit"><i data-lucide="filter"></i>Tampilkan</button>

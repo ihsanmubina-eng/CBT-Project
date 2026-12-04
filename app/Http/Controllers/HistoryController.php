@@ -91,14 +91,25 @@ class HistoryController extends Controller
      */
     public function piket(Request $request): View
     {
-        $startDate = $request->input('start_date', today()->subDays(30)->toDateString());
-        $endDate = $request->input('end_date', today()->toDateString());
+        $selectedMonth = $request->has('bulan') ? $request->input('bulan') : (string) today()->month;
+        $selectedWeek = $request->input('minggu_ke');
 
-        $piketLogs = HistoriPengerjaan::with(['schedule.toilet.building', 'schedule.team', 'reporter', 'correctedBy'])
-            ->whereBetween('tanggal', [$startDate, $endDate])
+        $query = HistoriPengerjaan::with(['schedule.toilet.building', 'schedule.team', 'reporter', 'correctedBy'])
+            ->whereYear('tanggal', today()->year)
             ->orderByDesc('tanggal')
-            ->orderByDesc('created_at')
-            ->get()
+            ->orderByDesc('created_at');
+
+        if ($selectedMonth !== null && $selectedMonth !== '') {
+            $query->whereMonth('tanggal', (int) $selectedMonth);
+        }
+
+        if ($selectedWeek) {
+            $query->whereHas('schedule', function ($q) use ($selectedWeek) {
+                $q->where('minggu_ke', (int) $selectedWeek);
+            });
+        }
+
+        $piketLogs = $query->get()
             ->map(function (HistoriPengerjaan $r) {
                 $row = $this->service->formatReport($r);
                 $row['tanggal'] = $r->tanggal?->toDateString() ?? '-';
@@ -110,7 +121,9 @@ class HistoryController extends Controller
                 return $row;
             })->all();
 
-        return view('admin.history-piket', compact('piketLogs', 'startDate', 'endDate'));
+        $months = ReportController::MONTHS;
+
+        return view('admin.history-piket', compact('piketLogs', 'months', 'selectedMonth', 'selectedWeek'));
     }
 
     /**
