@@ -28,7 +28,7 @@ class UserController extends Controller
                 ];
             })->all();
 
-        $days = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
+        $days = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat'];
         $rombels = Siswa::where('status_siswa', 'Aktif')->distinct()->orderBy('rombel')->pluck('rombel');
 
         return view('admin.users', compact('users', 'days', 'rombels'));
@@ -41,7 +41,7 @@ class UserController extends Controller
             'username' => ['required', 'string', 'max:40', 'unique:users,username'],
             'password' => ['required', 'string', 'min:8', 'max:100'],
             'role' => ['required', 'in:Admin,Guru,Kesiswaan'],
-            'hari_piket' => ['nullable', 'in:Senin,Selasa,Rabu,Kamis,Jumat,Sabtu,Minggu'],
+            'hari_piket' => ['nullable', 'in:Senin,Selasa,Rabu,Kamis,Jumat'],
             'rombel' => ['nullable', 'string', 'max:40'],
         ]);
 
@@ -60,7 +60,7 @@ class UserController extends Controller
     public function updateScheduleDay(Request $request, int $id): RedirectResponse
     {
         $input = $request->validate([
-            'hari_piket' => ['nullable', 'in:Senin,Selasa,Rabu,Kamis,Jumat,Sabtu,Minggu'],
+            'hari_piket' => ['nullable', 'in:Senin,Selasa,Rabu,Kamis,Jumat'],
             'rombel' => ['nullable', 'string', 'max:40'],
         ]);
 
